@@ -1,6 +1,7 @@
 package in.gov.gujarat.bailiff;
 
 import android.annotation.SuppressLint;
+import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -30,7 +31,6 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,6 +43,8 @@ import androidx.webkit.WebViewAssetLoader;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.Calendar;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -320,6 +322,43 @@ public class MainActivity extends AppCompatActivity {
                     printManager.print(jobName, adapter, attrs);
                 } catch (Exception e) {
                     Toast.makeText(MainActivity.this, "PDF પ્રિન્ટ કરવામાં ભૂલ: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void pickDate(final String dayId, final String currentDate) {
+            runOnUiThread(() -> {
+                try {
+                    Calendar cal = Calendar.getInstance();
+                    int year = cal.get(Calendar.YEAR);
+                    int month = cal.get(Calendar.MONTH);
+                    int day = cal.get(Calendar.DAY_OF_MONTH);
+                    if (currentDate != null && currentDate.matches("\\d{4}-\\d{2}-\\d{2}")) {
+                        String[] parts = currentDate.split("-");
+                        year = Integer.parseInt(parts[0]);
+                        month = Integer.parseInt(parts[1]) - 1;
+                        day = Integer.parseInt(parts[2]);
+                    }
+                    final String safeDayId = (dayId == null ? "" : dayId).replaceAll("[^a-zA-Z0-9_-]", "");
+                    DatePickerDialog dialog = new DatePickerDialog(
+                            MainActivity.this,
+                            android.R.style.Theme_DeviceDefault_Light_Dialog_Alert,
+                            (view, y, m, d) -> {
+                                String picked = String.format(Locale.US, "%04d-%02d-%02d", y, m + 1, d);
+                                if (webView != null) {
+                                    webView.evaluateJavascript(
+                                            "window.onNativeDatePicked && window.onNativeDatePicked('" + safeDayId + "','" + picked + "');",
+                                            null
+                                    );
+                                }
+                            },
+                            year, month, day
+                    );
+                    dialog.setTitle("તારીખ પસંદ કરો");
+                    dialog.show();
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "તારીખ પસંદ કરવામાં ભૂલ: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 }
             });
         }
