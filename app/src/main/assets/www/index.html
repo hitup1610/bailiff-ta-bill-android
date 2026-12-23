@@ -25,6 +25,130 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 .pdf-render-root td input:not(.underline-input),
 .pdf-render-root td select:not(.underline-input),
 .pdf-render-root td textarea:not(.underline-input) { text-decoration: none !important; border-bottom: 0 !important; }
+
+/* Ensure PDF capture from mobile ALWAYS renders official desktop A4 layout */
+.pdf-render-root .mobile-only-ui,
+.pdf-render-root #mobile-journeys-section,
+.pdf-render-root #mobile-view-toggle { display: none !important; }
+.pdf-render-root #bailiff-table-wrap { display: block !important; overflow: visible !important; }
+.pdf-render-root #tab-cert > div,
+.pdf-render-root #tab-closing > div,
+.pdf-render-root #tab-gtr > div { min-width: 0 !important; }
+.pdf-render-root #tab-bailiff .bailiff-heading-inputs input {
+  display: inline-block !important;
+  width: auto !important;
+  margin: 0 2px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #000 !important;
+  border-radius: 0 !important;
+  padding: 0 4px !important;
+  background: transparent !important;
+  text-align: center !important;
+  font-size: inherit !important;
+}
+.pdf-render-root .desktop-table-header-row { display: flex !important; }
+.pdf-render-root .desktop-sign-row { display: grid !important; }
+
+/* Default visibility for mobile-only UI (hidden on PC/desktop >= 768px) */
+.mobile-only-ui { display: none; }
+#mobile-bottom-nav { display: none; }
+#mobile-top-bar { display: none; }
+
+/* Native Mobile App View (< 768px screen only; never affects print) */
+@media screen and (max-width: 767px) {
+  html, body { height: auto !important; min-height: 100%; }
+  body { padding-bottom: 108px !important; background: #eef2f7 !important; }
+  .desktop-header-wrap { display: none !important; }
+  #mobile-top-bar { display: flex !important; }
+  #mobile-bottom-nav { display: grid !important; }
+  .mobile-only-ui { display: block; }
+  .mobile-only-flex { display: flex; }
+  .mobile-only-grid { display: grid; }
+
+  main { max-width: 100% !important; padding: 10px 10px 28px 10px !important; }
+
+  /* Card mode on mobile: hide cramped 12-col table unless user toggles table view */
+  body:not(.show-mobile-table) #bailiff-table-wrap { display: none; }
+  body.show-mobile-table #mobile-journeys-section { display: none; }
+
+  /* Clean mobile touch targets inside forms */
+  .mobile-card-input {
+    font-size: 15px !important;
+    min-height: 42px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    padding: 6px 10px;
+    width: 100%;
+    color: #0f172a;
+  }
+  .mobile-card-input:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+  }
+  #tab-bailiff:not(.pdf-capture) {
+    padding: 12px !important;
+    border-radius: 14px !important;
+  }
+  #tab-bailiff .bailiff-heading-inputs input {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 4px 0 8px 0;
+    padding: 8px 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+    background: #f8fafc !important;
+    text-align: left !important;
+  }
+  #tab-bailiff .bailiff-heading-inputs .text-lg { font-size: 15px !important; }
+  .desktop-table-header-row { display: none !important; }
+  .desktop-sign-row { display: none !important; }
+
+  #mobile-settings-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #334155;
+  }
+  #mobile-settings-card input {
+    width: 100% !important;
+    min-height: 38px;
+    font-size: 15px !important;
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+
+  .mob-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #64748b;
+    border-radius: 10px;
+    position: relative;
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mob-nav-btn.mob-active {
+    color: #0284c7;
+    background: #e0f2fe;
+  }
+  .mob-nav-btn.mob-active-saved {
+    color: #b45309;
+    background: #fef3c7;
+  }
+  .mob-nav-icon { font-size: 18px; line-height: 1.1; }
+  #tab-cert, #tab-closing, #tab-gtr { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #tab-cert > div, #tab-closing > div, #tab-gtr > div { min-width: 640px; }
+}
 .char-box { width: 20px; height: 22px; border: 1.5px solid #000; text-align: center; font-weight: 700; font-size: 11px; display: inline-block; margin-right: -1.5px; background: #fff; }
 .edp-cell { width: 20px; text-align: center; border-left: 1px solid #000; border-right: 1px solid #000; font-weight: 600; }
 .col-11-17-grid { background-image: linear-gradient(to right, transparent 13.5%, #000 13.5%, #000 13.7%, transparent 13.7%, transparent 27%, #000 27%, #000 27.2%, transparent 27.2%, transparent 41%, #000 41%, #000 41.2%, transparent 41.2%, transparent 55%, #000 55%, #000 55.2%, transparent 55.2%, transparent 69%, #000 69%, #000 69.2%, transparent 69.2%, transparent 79%, #000 79%, #000 79.2%, transparent 79.2%, transparent 84%, #000 84%, #000 84.2%, transparent 84.2%); }
@@ -39,6 +163,11 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
 @media print {
   .no-print,
+  .mobile-only-ui,
+  #mobile-top-bar,
+  #mobile-bottom-nav,
+  #mobile-journeys-section,
+  #mobile-view-toggle,
   button,
   header,
   nav,
@@ -46,6 +175,19 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
   input[type="button"],
   input[type="submit"] {
     display: none !important;
+  }
+  #bailiff-table-wrap { display: block !important; overflow: visible !important; }
+  .desktop-table-header-row { display: flex !important; }
+  .desktop-sign-row { display: grid !important; }
+  #tab-bailiff .bailiff-heading-inputs input {
+    display: inline-block !important;
+    width: auto !important;
+    border: 0 !important;
+    border-bottom: 1px solid #000 !important;
+    border-radius: 0 !important;
+    padding: 0 4px !important;
+    background: transparent !important;
+    text-align: center !important;
   }
 
   body {
@@ -120,6 +262,11 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
   #tab-bailiff table select {
     display: none !important;
   }
+  #tab-cert > div,
+  #tab-closing > div,
+  #tab-gtr > div {
+    min-width: 0 !important;
+  }
   .print-mirror {
     display: inline-block !important;
     font-size: 8.5pt !important;
@@ -176,7 +323,18 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 </head>
 <body class="h-full flex flex-col bg-slate-100">
 
-<header class="no-print bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+<!-- MOBILE APP TOP BAR (< 768px only) -->
+<div id="mobile-top-bar" class="no-print sticky top-0 z-50 bg-slate-900 text-white px-3 py-2.5 items-center justify-between gap-2 shadow-md">
+  <div class="min-w-0">
+    <div class="text-sm font-extrabold truncate">⚖️ બેલીફ T.A. બિલ</div>
+    <div class="text-[11px] text-emerald-400 truncate">🟢 Google Sheet લાઈવ સિંક</div>
+  </div>
+  <button type="button" onclick="saveBillData()" class="mobile-save-btn bg-emerald-600 active:bg-emerald-700 px-3.5 py-2 rounded-xl text-xs font-extrabold shadow shrink-0 flex items-center gap-1">
+    💾 સેવ
+  </button>
+</div>
+
+<header class="desktop-header-wrap no-print bg-slate-900 text-white sticky top-0 z-50 shadow-md">
   <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
     <div>
       <h1 class="text-base sm:text-lg font-bold">ગુજરાત સરકાર - કોર્ટ બેલીફ T.A. બિલ પોર્ટલ (સંપૂર્ણ 5 પેજ)</h1>
@@ -210,25 +368,35 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
 <main class="flex-1 max-w-[98%] w-full mx-auto p-2 sm:p-4 space-y-4">
 
-  <div class="no-print bg-white p-3 rounded-xl shadow-sm border border-slate-300 flex flex-wrap items-center justify-between gap-2 text-xs">
-    <div class="flex flex-wrap items-center gap-3">
+  <!-- MOBILE QUICK PRINT / SHARE ACTIONS (< 768px only) -->
+  <div class="mobile-only-ui no-print bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 space-y-2">
+    <div class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="printAllPages()" class="mobile-print-all-btn bg-indigo-600 active:bg-indigo-700 text-white py-2.5 px-2 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1">🖨️ બધા 5 પેજ પ્રિન્ટ</button>
+      <button type="button" onclick="shareOrDownloadFivePagePdf()" class="mobile-share-btn bg-teal-600 active:bg-teal-700 text-white py-2.5 px-2 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1">📤 PDF શેર / સેવ</button>
+      <button type="button" onclick="printLandscapeCombined()" class="bg-amber-600 active:bg-amber-700 text-white py-2.5 px-2 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1">📄 Page 2 (Landscape)</button>
+      <button type="button" onclick="printPortraitPage()" class="bg-sky-600 active:bg-sky-700 text-white py-2.5 px-2 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1">🧾 ચાલુ પેજ પ્રિન્ટ</button>
+    </div>
+  </div>
+
+  <div id="mobile-settings-card" class="no-print bg-white p-3 rounded-2xl shadow-sm border border-slate-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
       <label class="font-bold">કિ.મી. દર (₹): <input type="number" id="km-rate" value="2.50" step="0.5" oninput="recalculateAll()" autocomplete="off" class="w-14 border border-slate-400 rounded px-1 py-0.5 font-bold text-center"></label>
       <label class="font-bold">૧૦૦% D.A. (₹): <input type="number" id="full-da-rate" value="300" step="10" oninput="recalculateAll()" autocomplete="off" class="w-16 border border-slate-400 rounded px-1 py-0.5 font-bold text-center"></label>
-      <label class="font-bold text-sky-900 bg-sky-50 px-2 py-0.5 rounded border">કુલ પ્રોસેસ: <input type="number" id="proc-total" value="0" oninput="calcProcessPct()" autocomplete="off" class="w-14 border rounded px-1 font-bold text-center bg-white"></label>
-      <label class="font-bold text-emerald-900 bg-emerald-50 px-2 py-0.5 rounded border">બજાવેલ: <input type="number" id="proc-served" value="0" oninput="calcProcessPct()" autocomplete="off" class="w-14 border rounded px-1 font-bold text-center bg-white"></label>
-      <span class="font-bold">વગર બજે: <b id="proc-unserved-disp">0</b> | ટકાવારી: <b id="proc-pct-disp" class="text-emerald-700">0%</b></span>
+      <label class="font-bold text-sky-900 bg-sky-50 px-2 py-1 rounded-lg border border-sky-200">કુલ પ્રોસેસ: <input type="number" id="proc-total" value="0" oninput="calcProcessPct()" autocomplete="off" class="w-14 border rounded px-1 font-bold text-center bg-white"></label>
+      <label class="font-bold text-emerald-900 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-200">બજાવેલ: <input type="number" id="proc-served" value="0" oninput="calcProcessPct()" autocomplete="off" class="w-14 border rounded px-1 font-bold text-center bg-white"></label>
+      <span class="font-bold col-span-2 sm:col-span-1 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 text-center sm:text-left">વગર બજે: <b id="proc-unserved-disp">0</b> | ટકાવારી: <b id="proc-pct-disp" class="text-emerald-700">0%</b></span>
     </div>
-    <button onclick="resetNewBill()" class="bg-rose-50 text-rose-700 border border-rose-300 px-3 py-1 rounded-lg font-bold">+ નવું કોરું ફોર્મ</button>
+    <button onclick="resetNewBill()" class="w-full sm:w-auto bg-rose-50 text-rose-700 border border-rose-300 px-3 py-2 sm:py-1 rounded-xl sm:rounded-lg font-bold">+ નવું કોરું ફોર્મ</button>
   </div>
 
   <!-- PAGE 1: BAILIFF PROCESS REPORT -->
   <section id="tab-bailiff" class="tab-content print-container bg-white rounded-xl shadow-md border border-slate-300 p-4 sm:p-6 space-y-4">
-    <div class="text-center space-y-2 border-b-2 border-black pb-3">
-      <div class="flex items-center justify-center gap-2">
-        <span class="font-bold text-lg">મે.</span>
+    <div class="bailiff-heading-inputs text-center space-y-2 border-b-2 border-black pb-3">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-1 sm:gap-2">
+        <span class="font-bold text-lg text-left sm:text-center">મે.</span>
         <input type="text" id="court-title" value="પ્રિન્સિપાલ સિવિલ જજ સાહેબશ્રી, ગાંધીનગર, મુ. ગાંધીનગર" oninput="syncAllForms()" autocomplete="off" class="underline-input text-center font-bold text-lg w-full sm:w-4/5 border-b border-dashed border-black">
       </div>
-      <div class="text-sm leading-relaxed pt-1">
+      <div class="text-sm leading-relaxed pt-1 text-left sm:text-center">
         આપ સાહેબશ્રીના કોર્ટના બેલીફ 
         <input type="text" id="bailiff-name" value="" placeholder="બેલીફનું નામ દાખલ કરો" oninput="syncAllForms()" autocomplete="off" class="underline-input font-bold border-b border-black px-2 text-center min-w-[200px]">
         નો નમ્રતાપુર્વક રીપોર્ટ કે, માહે 
@@ -241,12 +409,52 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
       </div>
     </div>
 
-    <div class="space-y-2">
-      <div class="flex justify-between items-center">
+    <div class="space-y-3">
+      <div class="desktop-table-header-row flex justify-between items-center">
         <h3 class="text-sm font-bold">પ્રોસેસ બજવણી મુસાફરી પત્રક</h3>
         <button type="button" onclick="addNewDayGroup()" class="no-print bg-sky-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow hover:bg-sky-800">+ નવી તારીખ / દિવસ ઉમેરો</button>
       </div>
-      <div class="overflow-x-auto">
+
+      <!-- MOBILE VIEW MODE TOGGLE (< 768px only) -->
+      <div id="mobile-view-toggle" class="mobile-only-ui no-print">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h3 class="text-sm font-extrabold text-slate-800">મુસાફરી પત્રક</h3>
+          <div class="inline-flex rounded-xl bg-slate-200 p-0.5 text-[11px] font-bold">
+            <button type="button" id="btn-mode-cards" onclick="setMobileBailiffMode('cards')" class="px-2.5 py-1.5 rounded-lg bg-white text-sky-700 shadow-sm">📱 કાર્ડ વ્યૂ</button>
+            <button type="button" id="btn-mode-table" onclick="setMobileBailiffMode('table')" class="px-2.5 py-1.5 rounded-lg text-slate-600">📋 ટેબલ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE JOURNEY CARDS (< 768px only, 2-way synced with real table) -->
+      <div id="mobile-journeys-section" class="mobile-only-ui no-print space-y-3">
+        <div id="mobile-journeys-container" class="space-y-3"></div>
+        <button type="button" onclick="addNewDayGroup()" class="w-full bg-sky-700 active:bg-sky-800 text-white py-3 rounded-xl text-sm font-extrabold shadow-md flex items-center justify-center gap-1.5">
+          ➕ નવી તારીખ / દિવસ ઉમેરો
+        </button>
+        <div class="bg-slate-900 text-white rounded-2xl p-3.5 shadow-md">
+          <div class="grid grid-cols-3 gap-2 text-center pb-2.5 border-b border-slate-700">
+            <div>
+              <div class="text-[10px] text-slate-400">કુલ કિ.મી.</div>
+              <div id="mob-sum-km" class="text-base font-extrabold">0</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400">કુલ ભાડું</div>
+              <div class="text-base font-extrabold">₹<span id="mob-sum-fare">0.00</span></div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400">કુલ ભથ્થું</div>
+              <div class="text-base font-extrabold">₹<span id="mob-sum-da">0.00</span></div>
+            </div>
+          </div>
+          <div class="pt-2.5 flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-300">કુલ સરવાળો (Total)</span>
+            <span class="text-xl font-black text-emerald-400">₹<span id="mob-sum-grand">0.00</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="bailiff-table-wrap" class="overflow-x-auto">
         <table class="w-full text-xs border-collapse border border-black">
           <thead>
             <tr class="bg-slate-200 font-bold text-center">
@@ -279,7 +487,7 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
         </table>
       </div>
     </div>
-    <div class="pt-8 grid grid-cols-2 gap-8 text-center text-xs font-bold">
+    <div class="desktop-sign-row pt-8 grid grid-cols-2 gap-8 text-center text-xs font-bold">
       <div><p class="mb-8">તારીખ: _______________</p><p>તપાસનાર ક્લાર્ક ની સહી</p></div>
       <div><p class="mb-8">સ્થળ: ગાંધીનગર</p><p>બેલીફની સહી</p></div>
     </div>
@@ -287,6 +495,9 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
   <!-- PAGE 2: COMBINED LANDSCAPE TA BILL -->
   <section id="tab-ta" class="tab-content page-break print-container bg-white rounded-xl shadow-md border border-slate-300 p-3 sm:p-6 hidden space-y-3">
+    <div class="mobile-only-ui no-print bg-sky-50 border border-sky-200 text-sky-900 rounded-xl px-3 py-2 text-[11px] font-bold text-center">
+      👈 ડાબે-જમણે સ્ક્રોલ / પિંચ-ઝૂમ કરીને જુઓ • પ્રિન્ટ/PDF માં સંપૂર્ણ A4 Landscape આવશે 👉
+    </div>
     <div class="flex justify-between items-center border-b border-black pb-2">
       <div>
         <h2 class="text-sm font-bold">Travelling allowance Bill of the Establishment/Gazetted</h2>
@@ -553,6 +764,29 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
 </main>
 
+<!-- MOBILE BOTTOM APP NAVIGATION BAR (< 768px only) -->
+<nav id="mobile-bottom-nav" class="no-print fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-300 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] grid-cols-6 gap-0.5 px-1 py-1.5">
+  <button type="button" onclick="switchTab('bailiff')" id="mob-nav-bailiff" class="mob-nav-btn mob-active">
+    <span class="mob-nav-icon">📋</span><span>રીપોર્ટ</span>
+  </button>
+  <button type="button" onclick="switchTab('ta')" id="mob-nav-ta" class="mob-nav-btn">
+    <span class="mob-nav-icon">📊</span><span>T.A. (2)</span>
+  </button>
+  <button type="button" onclick="switchTab('cert')" id="mob-nav-cert" class="mob-nav-btn">
+    <span class="mob-nav-icon">📜</span><span>પ્રમાણ.</span>
+  </button>
+  <button type="button" onclick="switchTab('closing')" id="mob-nav-closing" class="mob-nav-btn">
+    <span class="mob-nav-icon">🔏</span><span>મંજૂરી</span>
+  </button>
+  <button type="button" onclick="switchTab('gtr')" id="mob-nav-gtr" class="mob-nav-btn">
+    <span class="mob-nav-icon">🧾</span><span>GTR 35</span>
+  </button>
+  <button type="button" onclick="switchTab('saved')" id="mob-nav-saved" class="mob-nav-btn">
+    <span class="mob-nav-icon">📁</span><span>સેવ</span>
+    <span id="mob-saved-count" class="absolute top-0.5 right-1 bg-amber-500 text-slate-950 text-[9px] font-black rounded-full min-w-[16px] h-[16px] px-1 flex items-center justify-center leading-none">0</span>
+  </button>
+</nav>
+
 <script>
 let dayCounter = 0, currentBillId = null;
 
@@ -632,7 +866,7 @@ function switchTab(tabId) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Highlight active button
+    // Highlight active button (Desktop + Mobile Bottom Bar)
     const activeBtn = document.getElementById(`tab-btn-${tabId}`);
     if (activeBtn) {
       if (tabId === 'saved') {
@@ -640,6 +874,13 @@ function switchTab(tabId) {
       } else {
         activeBtn.className = "tab-btn px-2.5 py-2 text-xs font-black rounded-lg bg-sky-600 text-white shadow-md border-2 border-white flex items-center justify-center cursor-pointer transition select-none";
       }
+    }
+    document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+      btn.classList.remove('mob-active', 'mob-active-saved');
+    });
+    const activeMobBtn = document.getElementById(`mob-nav-${tabId}`);
+    if (activeMobBtn) {
+      activeMobBtn.classList.add(tabId === 'saved' ? 'mob-active-saved' : 'mob-active');
     }
 
     // Refresh data
@@ -821,6 +1062,7 @@ function addNewDayGroup(dateStr = "", pct = "30", customDa = null, journeys = []
     addJourneyRow(dayId, "ગાંધીનગર", "10:00", "", "", "મોટર સાઈકલ", "", dateStr);
   }
   recalculateAll();
+  renderMobileJourneyCards();
 }
 
 function addJourneyRow(dayId, from="", outTime="", to="", inTime="", veh="મોટર સાઈકલ", km="", dateVal="") {
@@ -849,6 +1091,7 @@ function addJourneyRow(dayId, from="", outTime="", to="", inTime="", veh="મો
     <td class="border border-black p-1 text-center no-print"><button onclick="removeJourneyRow(this, '${dayId}')" class="text-slate-400 hover:text-rose-600 font-bold">✕</button></td>`;
   allowanceRow.parentNode.insertBefore(tr, allowanceRow);
   recalculateAll();
+  renderMobileJourneyCards();
 }
 
 function addReturnGandhinagar(dayId) {
@@ -875,12 +1118,14 @@ function removeJourneyRow(btn, dayId) {
     if (newFirst) newFirst.cells[0].innerHTML = `<input type="date" value="${savedDate}" onchange="recalculateAll()" autocomplete="off" class="day-date w-full text-center font-bold bg-transparent">`;
   }
   recalculateAll();
+  renderMobileJourneyCards();
 }
 
 function removeEntireDay(dayId) {
   document.querySelectorAll(`.${dayId}-row`).forEach(r => r.remove());
   document.getElementById(`${dayId}-allowance`)?.remove();
   recalculateAll();
+  renderMobileJourneyCards();
 }
 
 function onPctChange(selectEl) {
@@ -888,6 +1133,217 @@ function onPctChange(selectEl) {
   const pct = parseInt(selectEl.value) || 0;
   selectEl.closest('tr').querySelector('.day-da-input').value = Math.round((fullDa * pct) / 100);
   recalculateAll();
+}
+
+function setMobileBailiffMode(mode) {
+  const btnCards = document.getElementById('btn-mode-cards');
+  const btnTable = document.getElementById('btn-mode-table');
+  if (mode === 'table') {
+    document.body.classList.add('show-mobile-table');
+    if (btnTable) btnTable.className = 'px-2.5 py-1.5 rounded-lg bg-white text-sky-700 shadow-sm';
+    if (btnCards) btnCards.className = 'px-2.5 py-1.5 rounded-lg text-slate-600';
+  } else {
+    document.body.classList.remove('show-mobile-table');
+    if (btnCards) btnCards.className = 'px-2.5 py-1.5 rounded-lg bg-white text-sky-700 shadow-sm';
+    if (btnTable) btnTable.className = 'px-2.5 py-1.5 rounded-lg text-slate-600';
+    renderMobileJourneyCards();
+  }
+}
+
+function renderMobileJourneyCards() {
+  const container = document.getElementById('mobile-journeys-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const allowRows = Array.from(document.querySelectorAll('tr[id$="-allowance"]'));
+  if (!allowRows.length) {
+    container.innerHTML = '<div class="text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-xl p-4">કોઈ તારીખ ઉમેરેલ નથી. નીચેનું બટન દબાવો.</div>';
+    updateMobileCardTotals();
+    return;
+  }
+
+  allowRows.forEach((allowRow, dayIdx) => {
+    const dayId = allowRow.dataset.dayid;
+    const rows = Array.from(document.querySelectorAll(`.${dayId}-row`));
+    const firstDateEl = rows[0]?.querySelector('.day-date');
+    const dateVal = firstDateEl ? firstDateEl.value : '';
+    const pctSel = allowRow.querySelector('.day-pct');
+    const pctVal = pctSel ? pctSel.value : '30';
+    const daInput = allowRow.querySelector('.day-da-input');
+    const daVal = daInput ? daInput.value : '0';
+
+    const card = document.createElement('div');
+    card.className = 'mob-day-card bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden';
+    card.dataset.dayid = dayId;
+
+    // Day Header
+    const header = document.createElement('div');
+    header.className = 'bg-slate-800 text-white px-3 py-2 flex items-center justify-between gap-2';
+    header.innerHTML = `
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <span class="bg-sky-500 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-lg shrink-0">દિવસ ${dayIdx + 1}</span>
+        <input type="date" value="${escapeHtml(dateVal)}" style="color-scheme: dark;" class="mob-date-input bg-slate-700 text-white border border-slate-600 rounded-lg px-2 py-1 text-xs font-bold flex-1 min-w-0">
+      </div>
+      <button type="button" class="mob-del-day bg-rose-600/90 text-white px-2 py-1 rounded-lg text-xs font-bold shrink-0" title="આખો દિવસ કાઢો">🗑</button>
+    `;
+    header.querySelector('.mob-date-input').addEventListener('change', (e) => {
+      const targetDate = document.querySelector(`.${dayId}-row .day-date`);
+      if (targetDate) { targetDate.value = e.target.value; recalculateAll(); }
+    });
+    header.querySelector('.mob-del-day').addEventListener('click', () => {
+      if (confirm(`દિવસ ${dayIdx + 1} ની બધી એન્ટ્રી કાઢી નાખવી છે?`)) removeEntireDay(dayId);
+    });
+    card.appendChild(header);
+
+    // Journey Legs
+    const legsWrap = document.createElement('div');
+    legsWrap.className = 'p-2.5 space-y-2.5 bg-slate-50';
+    rows.forEach((row, rIdx) => {
+      const leg = document.createElement('div');
+      leg.className = 'bg-white border border-slate-200 rounded-xl p-2.5 space-y-2 shadow-sm';
+      const fromV = row.querySelector('.from-input')?.value || '';
+      const outV = row.querySelector('.out-input')?.value || '';
+      const toV = row.querySelector('.to-input')?.value || '';
+      const inV = row.querySelector('.in-input')?.value || '';
+      const vehV = row.querySelector('.veh-input')?.value || '';
+      const kmV = row.querySelector('.km-input')?.value || '';
+
+      leg.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-md">મુસાફરી ${rIdx + 1}</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold text-emerald-700">ભાડું: ₹<span class="mob-leg-fare" data-dayid="${dayId}" data-ridx="${rIdx}">0.00</span></span>
+            <button type="button" class="mob-del-leg text-rose-500 font-extrabold text-sm px-1">✕</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ક્યા ગામથી નીકળ્યા</label>
+            <input type="text" list="village-list" value="${escapeHtml(fromV)}" placeholder="ગામનું નામ" class="mobile-card-input mob-from">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">સમય (Out)</label>
+            <input type="time" value="${escapeHtml(outV)}" class="mobile-card-input mob-out px-1.5">
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ક્યા ગામે પહોંચ્યા</label>
+            <input type="text" list="village-list" value="${escapeHtml(toV)}" placeholder="ગામનું નામ" class="mobile-card-input mob-to">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">સમય (In)</label>
+            <input type="time" value="${escapeHtml(inV)}" class="mobile-card-input mob-in px-1.5">
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">સાધન નં.</label>
+            <input type="text" value="${escapeHtml(vehV)}" class="mobile-card-input mob-veh">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-amber-700 mb-0.5">કિ.મી.</label>
+            <input type="number" inputmode="decimal" value="${escapeHtml(kmV)}" placeholder="0" class="mobile-card-input mob-km bg-yellow-50 border-amber-300 font-extrabold text-center">
+          </div>
+        </div>
+      `;
+
+      const bindField = (mobSel, tblSel) => {
+        const mobEl = leg.querySelector(mobSel);
+        mobEl.addEventListener('input', () => {
+          const tblEl = row.querySelector(tblSel);
+          if (tblEl) tblEl.value = mobEl.value;
+          recalculateAll();
+        });
+      };
+      bindField('.mob-from', '.from-input');
+      bindField('.mob-out', '.out-input');
+      bindField('.mob-to', '.to-input');
+      bindField('.mob-in', '.in-input');
+      bindField('.mob-veh', '.veh-input');
+      bindField('.mob-km', '.km-input');
+
+      leg.querySelector('.mob-del-leg').addEventListener('click', () => {
+        const realBtn = row.querySelector('button[onclick*="removeJourneyRow"]');
+        if (realBtn) removeJourneyRow(realBtn, dayId);
+      });
+      legsWrap.appendChild(leg);
+    });
+
+    // Quick add leg buttons
+    const addBtns = document.createElement('div');
+    addBtns.className = 'grid grid-cols-2 gap-2 pt-0.5';
+    addBtns.innerHTML = `
+      <button type="button" class="mob-add-leg bg-sky-100 active:bg-sky-200 text-sky-900 border border-sky-300 py-2.5 rounded-xl text-xs font-extrabold">+ ગામ ઉમેરો</button>
+      <button type="button" class="mob-ret-gnr bg-emerald-100 active:bg-emerald-200 text-emerald-900 border border-emerald-300 py-2.5 rounded-xl text-xs font-extrabold">↩ રિટર્ન ગાંધીનગર</button>
+    `;
+    addBtns.querySelector('.mob-add-leg').addEventListener('click', () => addJourneyRow(dayId));
+    addBtns.querySelector('.mob-ret-gnr').addEventListener('click', () => addReturnGandhinagar(dayId));
+    legsWrap.appendChild(addBtns);
+    card.appendChild(legsWrap);
+
+    // D.A. Footer
+    const daFooter = document.createElement('div');
+    daFooter.className = 'bg-amber-50 border-t border-amber-200 px-3 py-2.5 flex items-center justify-between gap-2';
+    daFooter.innerHTML = `
+      <div class="flex items-center gap-2 flex-1">
+        <span class="text-[11px] font-extrabold text-amber-900 shrink-0">D.A. %</span>
+        <select class="mob-pct-select border border-amber-300 bg-white rounded-lg px-2 py-1.5 text-sm font-extrabold text-center">
+          <option value="0" ${pctVal=="0"?"selected":""}>0%</option>
+          <option value="30" ${pctVal=="30"?"selected":""}>30%</option>
+          <option value="50" ${pctVal=="50"?"selected":""}>50%</option>
+          <option value="70" ${pctVal=="70"?"selected":""}>70%</option>
+          <option value="100" ${pctVal=="100"?"selected":""}>100%</option>
+        </select>
+        <input type="number" inputmode="decimal" value="${escapeHtml(daVal)}" class="mob-da-input border border-amber-300 bg-white rounded-lg px-2 py-1.5 text-sm font-extrabold text-right w-24" placeholder="₹">
+      </div>
+      <div class="text-right shrink-0">
+        <div class="text-[9px] font-bold text-slate-500">દિવસ કુલ</div>
+        <div class="text-xs font-black text-slate-900">₹<span class="mob-day-total" data-dayid="${dayId}">0.00</span></div>
+      </div>
+    `;
+    const mobPct = daFooter.querySelector('.mob-pct-select');
+    const mobDa = daFooter.querySelector('.mob-da-input');
+    mobPct.addEventListener('change', () => {
+      if (pctSel) {
+        pctSel.value = mobPct.value;
+        onPctChange(pctSel);
+        if (daInput) mobDa.value = daInput.value;
+      }
+    });
+    mobDa.addEventListener('input', () => {
+      if (daInput) daInput.value = mobDa.value;
+      recalculateAll();
+    });
+    card.appendChild(daFooter);
+    container.appendChild(card);
+  });
+
+  updateMobileCardTotals();
+}
+
+function updateMobileCardTotals() {
+  const rate = parseFloat(document.getElementById('km-rate')?.value) || 2.5;
+  document.querySelectorAll('tr[id$="-allowance"]').forEach(allowRow => {
+    const dayId = allowRow.dataset.dayid;
+    const rows = Array.from(document.querySelectorAll(`.${dayId}-row`));
+    let dayFare = 0;
+    rows.forEach((r, rIdx) => {
+      const km = parseFloat(r.querySelector('.km-input')?.value) || 0;
+      const fare = km * rate;
+      dayFare += fare;
+      const badge = document.querySelector(`.mob-leg-fare[data-dayid="${dayId}"][data-ridx="${rIdx}"]`);
+      if (badge) badge.textContent = fare.toFixed(2);
+    });
+    const da = parseFloat(allowRow.querySelector('.day-da-input')?.value) || 0;
+    const dayTot = document.querySelector(`.mob-day-total[data-dayid="${dayId}"]`);
+    if (dayTot) dayTot.textContent = (dayFare + da).toFixed(2);
+  });
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt('mob-sum-km', document.getElementById('bailiff-total-km')?.innerText || '0');
+  setTxt('mob-sum-fare', document.getElementById('bailiff-total-fare')?.innerText || '0.00');
+  setTxt('mob-sum-da', document.getElementById('bailiff-total-da')?.innerText || '0.00');
+  setTxt('mob-sum-grand', document.getElementById('bailiff-grand-total')?.innerText || '0.00');
 }
 
 function recalculateAll() {
@@ -912,6 +1368,7 @@ function recalculateAll() {
   document.getElementById('bailiff-total-fare').innerText = totalFare.toFixed(2);
   document.getElementById('bailiff-total-da').innerText = totalDa.toFixed(2);
   document.getElementById('bailiff-grand-total').innerText = grand.toFixed(2);
+  updateMobileCardTotals();
   syncAllForms();
 }
 
@@ -1069,7 +1526,13 @@ async function createFivePagePdfBase64() {
   for (let i = 0; i < ids.length; i++) {
     const original = document.getElementById(ids[i]);
     const clone = original.cloneNode(true);
-    clone.querySelectorAll('.no-print, .print-mirror').forEach(el => el.remove());
+    clone.querySelectorAll('.no-print, .print-mirror, .mobile-only-ui, #mobile-journeys-section, #mobile-view-toggle').forEach(el => el.remove());
+    const tblWrap = clone.querySelector('#bailiff-table-wrap');
+    if (tblWrap) { tblWrap.style.display = 'block'; tblWrap.style.overflow = 'visible'; }
+    const desktopHead = clone.querySelector('.desktop-table-header-row');
+    if (desktopHead) desktopHead.style.display = 'flex';
+    const desktopSign = clone.querySelector('.desktop-sign-row');
+    if (desktopSign) desktopSign.style.display = 'grid';
     clone.classList.remove('hidden');
     clone.classList.remove('shadow-md');
     clone.style.display = 'block';
@@ -1204,11 +1667,16 @@ async function saveBillData() {
     return;
   }
   const button = document.querySelector('button[onclick="saveBillData()"]');
-  if (button) { button.disabled = true; button.textContent = 'PDF બનાવી રહ્યા છે...'; }
+  const mobBtn = document.querySelector('.mobile-save-btn');
+  const setSaveState = (disabled, desktopTxt, mobTxt) => {
+    if (button) { button.disabled = disabled; button.textContent = desktopTxt; }
+    if (mobBtn) { mobBtn.disabled = disabled; mobBtn.textContent = mobTxt; }
+  };
+  setSaveState(true, 'PDF બનાવી રહ્યા છે...', 'PDF...');
   setSyncStatus('પાંચેય પેજનું PDF તૈયાર થઈ રહ્યું છે...');
   try {
     bill.pdfBase64 = await createFivePagePdfBase64();
-    if (button) { button.textContent = 'Google Sheet માં સેવ થાય છે...'; }
+    setSaveState(true, 'Google Sheet માં સેવ થાય છે...', 'સેવ...');
     const result = await runGoogleScript('saveBill', bill);
     if (!result || result.ok !== true) throw new Error(result?.message || 'બિલ સેવ થયું નથી.');
     bill.pdfUrl = result.pdfUrl || '';
@@ -1224,7 +1692,7 @@ async function saveBillData() {
     setSyncStatus('સેવ કરવામાં ભૂલ: ' + e.message, true);
     alert('બિલ સેવ થઈ શક્યું નથી: ' + e.message);
   } finally {
-    if (button) { button.disabled = false; button.textContent = '💾 બિલ સેવ (Google Sheet)'; }
+    setSaveState(false, '💾 બિલ સેવ (Google Sheet)', '💾 સેવ');
   }
 }
 
@@ -1261,6 +1729,8 @@ function renderSavedBillsUI() {
   
   const badge = document.getElementById('saved-count');
   if (badge) badge.innerText = list.length;
+  const mobBadge = document.getElementById('mob-saved-count');
+  if (mobBadge) mobBadge.innerText = list.length;
 
   const container = document.getElementById('saved-bills-container');
   if (!container) return;
