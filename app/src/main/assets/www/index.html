@@ -325,22 +325,26 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
 <!-- MOBILE APP TOP BAR (< 768px only) -->
 <div id="mobile-top-bar" class="no-print sticky top-0 z-50 bg-slate-900 text-white px-3 py-2.5 items-center justify-between gap-2 shadow-md">
-  <div class="min-w-0">
+  <div class="min-w-0 flex-1">
     <div class="text-sm font-extrabold truncate">⚖️ બેલીફ T.A. બિલ</div>
-    <div class="text-[11px] text-emerald-400 truncate">🟢 Google Sheet લાઈવ સિંક</div>
+    <div id="mob-auth-subtitle" class="text-[11px] text-amber-300 truncate">🔒 પ્રાઈવેટ લૉગિન જરૂરી</div>
   </div>
-  <button type="button" onclick="saveBillData()" class="mobile-save-btn bg-emerald-600 active:bg-emerald-700 px-3.5 py-2 rounded-xl text-xs font-extrabold shadow shrink-0 flex items-center gap-1">
-    💾 સેવ
-  </button>
+  <div class="flex items-center gap-1.5 shrink-0">
+    <button type="button" onclick="openAuthModal()" class="auth-status-btn bg-slate-700 active:bg-slate-600 text-amber-200 border border-slate-600 px-2.5 py-2 rounded-xl text-[11px] font-bold">🔒 લૉગિન</button>
+    <button type="button" onclick="saveBillData()" class="mobile-save-btn bg-emerald-600 active:bg-emerald-700 px-3 py-2 rounded-xl text-xs font-extrabold shadow flex items-center gap-1">
+      💾 સેવ
+    </button>
+  </div>
 </div>
 
 <header class="desktop-header-wrap no-print bg-slate-900 text-white sticky top-0 z-50 shadow-md">
   <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
     <div>
       <h1 class="text-base sm:text-lg font-bold">ગુજરાત સરકાર - કોર્ટ બેલીફ T.A. બિલ પોર્ટલ (સંપૂર્ણ 5 પેજ)</h1>
-      <p class="text-xs text-emerald-400">🟢 Google Sheet લાઈવ ઓનલાઈન સિંક + તમામ 5 સરકારી પેજ</p>
+      <p class="text-xs text-emerald-400">🔒 પ્રાઈવેટ Google Sheet સિંક + PIN સુરક્ષા + તમામ 5 સરકારી પેજ</p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
+      <button type="button" onclick="openAuthModal()" class="auth-status-btn bg-slate-700 hover:bg-slate-600 text-amber-200 border border-slate-500 px-3 py-1.5 rounded-lg text-xs font-bold">🔒 લૉગિન</button>
       <button onclick="saveBillData()" class="bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg text-xs font-bold shadow">💾 બિલ સેવ (Google Sheet)</button>
       <button onclick="shareOrDownloadFivePagePdf()" class="bg-teal-600 hover:bg-teal-700 px-3 py-1.5 rounded-lg text-xs font-bold shadow">📤 PDF શેર / સેવ</button>
       <button onclick="printAllPages()" class="bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded-lg text-xs font-bold shadow">🖨️ બધા 5 પેજ પ્રિન્ટ</button>
@@ -749,11 +753,18 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
   <!-- SAVED BILLS TAB -->
   <section id="tab-saved" class="tab-content no-print bg-white rounded-xl shadow-md border border-slate-200 p-4 hidden space-y-4">
-    <div class="flex justify-between items-center border-b pb-2">
-      <h2 class="text-lg font-bold">સેવ કરેલા તમામ બિલ</h2>
+    <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
+      <h2 class="text-lg font-bold">સેવ કરેલા બિલ</h2>
       <button onclick="syncFromGoogleSheet(false)" class="bg-sky-700 hover:bg-sky-800 text-white rounded-lg px-3 py-1.5 text-xs font-bold shadow flex items-center gap-1">
-        <span>🔄</span> <span>ગૂગલ શીટમાંથી તાજા રેકોર્ડ લાવો</span>
+        <span>🔄</span> <span>તાજા રેકોર્ડ લાવો</span>
       </button>
+    </div>
+    <div id="saved-account-bar" class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span id="saved-account-label" class="font-bold text-slate-700">🔒 બિલ જોવા માટે કૃપા કરીને લૉગિન કરો.</span>
+      <div class="flex gap-2">
+        <button type="button" id="btn-saved-login" onclick="openAuthModal()" class="bg-sky-600 text-white px-3 py-1.5 rounded-lg font-bold">લૉગિન કરો</button>
+        <button type="button" id="btn-saved-logout" onclick="logoutUser()" class="hidden bg-rose-100 text-rose-700 border border-rose-300 px-3 py-1.5 rounded-lg font-bold">લૉગઆઉટ</button>
+      </div>
     </div>
     <div class="flex flex-wrap gap-2 items-center">
       <input id="saved-search" type="search" oninput="renderSavedBillsUI()" placeholder="નામ / મહિનો / તારીખથી શોધો..." class="border rounded-lg px-3 py-2 text-sm flex-1 min-w-[220px]">
@@ -864,20 +875,236 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
   </div>
 </div>
 
+<!-- SECURE PIN LOGIN / REGISTER MODAL -->
+<div id="auth-modal" class="no-print fixed inset-0 z-[110] hidden items-end sm:items-center justify-center bg-black/60 p-2 sm:p-4" onclick="if(event.target===this) closeAuthModal()">
+  <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden">
+    <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+      <span class="font-extrabold text-sm">🔒 પ્રાઈવેટ એકાઉન્ટ લૉગિન</span>
+      <button type="button" onclick="closeAuthModal()" class="text-slate-300 font-bold text-lg leading-none px-1">✕</button>
+    </div>
+    <div class="p-4 space-y-3">
+      <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-sky-700 shadow-sm">બેલીફ લૉગિન</button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600">નવું એકાઉન્ટ</button>
+        <button type="button" id="auth-tab-admin" onclick="switchAuthTab('admin')" class="py-2 rounded-lg text-slate-600">👑 Admin</button>
+      </div>
+
+      <p id="auth-error-msg" class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-xl px-3 py-2 text-xs font-bold"></p>
+
+      <!-- Bailiff Login Form -->
+      <div id="auth-pane-login" class="space-y-2.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">મોબાઈલ નંબર / યુઝર ID</label>
+          <input type="text" id="login-userid" inputmode="tel" placeholder="દા.ત. 9876543210" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">તમારો PIN (4-6 અંક)</label>
+          <input type="password" id="login-pin" inputmode="numeric" maxlength="6" placeholder="••••" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm tracking-widest">
+        </div>
+        <button type="button" id="btn-do-login" onclick="submitUserLogin()" class="w-full bg-sky-600 active:bg-sky-700 text-white py-3 rounded-xl text-sm font-extrabold shadow">લૉગિન કરો</button>
+        <p class="text-[11px] text-slate-500 text-center">દરેક બેલીફને ફક્ત પોતાના જ બિલ દેખાશે.</p>
+      </div>
+
+      <!-- Bailiff Register Form -->
+      <div id="auth-pane-register" class="hidden space-y-2.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">તમારું પૂરું નામ</label>
+          <input type="text" id="reg-name" placeholder="દા.ત. શ્રી હરેશભાઈ રાઠોડ" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">મોબાઈલ નંબર (10 અંક)</label>
+          <input type="text" id="reg-userid" inputmode="tel" placeholder="દા.ત. 9876543210" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">નવો PIN બનાવો (4-6 અંક)</label>
+          <input type="password" id="reg-pin" inputmode="numeric" maxlength="6" placeholder="દા.ત. 4580" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm tracking-widest">
+        </div>
+        <button type="button" id="btn-do-register" onclick="submitUserRegister()" class="w-full bg-emerald-600 active:bg-emerald-700 text-white py-3 rounded-xl text-sm font-extrabold shadow">નવું એકાઉન્ટ બનાવો</button>
+      </div>
+
+      <!-- Admin Login Form -->
+      <div id="auth-pane-admin" class="hidden space-y-2.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Admin ગુપ્ત PIN</label>
+          <input type="password" id="admin-pin" inputmode="numeric" maxlength="10" placeholder="••••" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm tracking-widest">
+        </div>
+        <button type="button" id="btn-do-admin" onclick="submitAdminLogin()" class="w-full bg-amber-600 active:bg-amber-700 text-white py-3 rounded-xl text-sm font-extrabold shadow">👑 Admin લૉગિન</button>
+        <p class="text-[11px] text-slate-500 text-center">Admin બધા બેલીફોના બિલ અને Google Drive PDF જોઈ શકે છે.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 let dayCounter = 0, currentBillId = null;
+let pendingAfterLoginAction = null;
+const AUTH_STORAGE_KEY = 'bailiff_auth_session';
 
 // તમારી Google Apps Script Web App લિંક:
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBCW2JHltXHmRceZ345Z6OTGgAkbXD3MX2TJYOrSKg0GUdQGM9FMYrwwFn1NafVbRa/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFMGegF9L_BfxCEe9fOiEV3yguhbVaOUSl73V6KL-WwQ3CcmqbR14OnxftPIERfLt6/exec";
 
-// પેજ ખૂલતાં જ હંમેશા ફ્રેશ ફોર્મ શરૂ કરવું અને Google Sheet માંથી ઓટોમેટિક બિલ લાવી લેવા
-// Fresh form only initializes once on DOMContentLoaded
+function getAuthSession() {
+  try { return JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || 'null'); }
+  catch (e) { return null; }
+}
+function saveAuthSession(session) {
+  localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
+  updateAuthUI();
+}
+function logoutUser() {
+  if (!confirm('શું તમે લૉગઆઉટ કરવા માંગો છો?')) return;
+  localStorage.removeItem(AUTH_STORAGE_KEY);
+  localStorage.removeItem('bailiff_saved_bills');
+  updateAuthUI();
+  renderSavedBillsUI();
+  setSyncStatus('તમે લૉગઆઉટ થઈ ગયા છો.');
+}
+function updateAuthUI() {
+  const sess = getAuthSession();
+  const shortName = sess
+    ? (sess.mode === 'admin' ? '👑 Admin' : '👤 ' + String(sess.name || sess.userId).slice(0, 12))
+    : '🔒 લૉગિન';
+  document.querySelectorAll('.auth-status-btn').forEach(btn => {
+    btn.textContent = shortName;
+    if (sess) {
+      btn.classList.add('text-emerald-300');
+      btn.classList.remove('text-amber-200');
+    } else {
+      btn.classList.add('text-amber-200');
+      btn.classList.remove('text-emerald-300');
+    }
+  });
+  const sub = document.getElementById('mob-auth-subtitle');
+  if (sub) {
+    sub.textContent = sess
+      ? (sess.mode === 'admin' ? '👑 Admin (બધા બિલ)' : '🟢 ' + (sess.name || sess.userId))
+      : '🔒 પ્રાઈવેટ લૉગિન જરૂરી';
+    sub.className = 'text-[11px] truncate ' + (sess ? 'text-emerald-400' : 'text-amber-300');
+  }
+  const lbl = document.getElementById('saved-account-label');
+  const loginBtn = document.getElementById('btn-saved-login');
+  const logoutBtn = document.getElementById('btn-saved-logout');
+  if (lbl) {
+    lbl.textContent = sess
+      ? (sess.mode === 'admin'
+          ? '👑 Admin મોડ: બધા બેલીફોના બિલ અને Drive PDF ઉપલબ્ધ છે.'
+          : `👤 લૉગિન: ${sess.name || sess.userId} (ફક્ત તમારા જ બિલ દેખાશે)`)
+      : '🔒 બિલ સેવ અથવા જોવા માટે કૃપા કરીને લૉગિન કરો.';
+  }
+  if (loginBtn) loginBtn.classList.toggle('hidden', !!sess);
+  if (logoutBtn) logoutBtn.classList.toggle('hidden', !sess);
+
+  // Auto-fill bailiff name if empty
+  const nameInp = document.getElementById('bailiff-name');
+  if (sess && sess.mode === 'user' && nameInp && !nameInp.value.trim()) {
+    nameInp.value = sess.name || '';
+    syncAllForms();
+  }
+}
+function openAuthModal(afterAction = null) {
+  pendingAfterLoginAction = afterAction;
+  const errEl = document.getElementById('auth-error-msg');
+  if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+  const sess = getAuthSession();
+  switchAuthTab(sess && sess.mode === 'admin' ? 'admin' : 'login');
+  const modal = document.getElementById('auth-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+function closeAuthModal() {
+  const modal = document.getElementById('auth-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  pendingAfterLoginAction = null;
+}
+function showAuthError(msg) {
+  const errEl = document.getElementById('auth-error-msg');
+  if (!errEl) return;
+  errEl.textContent = msg;
+  errEl.classList.remove('hidden');
+}
+function switchAuthTab(tab) {
+  ['login', 'register', 'admin'].forEach(t => {
+    document.getElementById(`auth-pane-${t}`)?.classList.toggle('hidden', t !== tab);
+    const b = document.getElementById(`auth-tab-${t}`);
+    if (b) {
+      b.className = (t === tab)
+        ? 'py-2 rounded-lg bg-white text-sky-700 shadow-sm font-extrabold'
+        : 'py-2 rounded-lg text-slate-600 font-bold';
+    }
+  });
+  const errEl = document.getElementById('auth-error-msg');
+  if (errEl) errEl.classList.add('hidden');
+}
+async function completeAuthSuccess(sess) {
+  saveAuthSession(sess);
+  const nextAct = pendingAfterLoginAction;
+  pendingAfterLoginAction = null;
+  document.getElementById('auth-modal').classList.add('hidden');
+  document.getElementById('auth-modal').classList.remove('flex');
+  if (nextAct === 'saveBill') {
+    await saveBillData();
+  } else {
+    await syncFromGoogleSheet(false);
+  }
+}
+async function submitUserLogin() {
+  const userId = (document.getElementById('login-userid')?.value || '').trim();
+  const pin = (document.getElementById('login-pin')?.value || '').trim();
+  if (!userId || !pin) return showAuthError('મોબાઈલ નંબર અને PIN દાખલ કરો.');
+  const btn = document.getElementById('btn-do-login');
+  btn.disabled = true; btn.textContent = 'ચકાસાઈ રહ્યું છે...';
+  try {
+    const auth = { mode: 'user', userId, pin };
+    const res = await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'login', auth })
+    }).then(r => r.json());
+    if (!res || !res.ok) throw new Error(res?.message || 'લૉગિન નિષ્ફળ.');
+    await completeAuthSuccess({ mode: 'user', userId: res.user.userId, name: res.user.name, pin, allowUserDelete: res.allowUserDelete !== false });
+  } catch (e) { showAuthError(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'લૉગિન કરો'; }
+}
+async function submitUserRegister() {
+  const name = (document.getElementById('reg-name')?.value || '').trim();
+  const userId = (document.getElementById('reg-userid')?.value || '').trim();
+  const pin = (document.getElementById('reg-pin')?.value || '').trim();
+  if (!name || !userId || !/^\d{4,6}$/.test(pin)) return showAuthError('નામ, મોબાઈલ નંબર અને 4-6 અંકનો PIN દાખલ કરો.');
+  const btn = document.getElementById('btn-do-register');
+  btn.disabled = true; btn.textContent = 'એકાઉન્ટ બને છે...';
+  try {
+    const res = await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'registerUser', userId, name, pin })
+    }).then(r => r.json());
+    if (!res || !res.ok) throw new Error(res?.message || 'રજીસ્ટ્રેશન નિષ્ફળ.');
+    await completeAuthSuccess({ mode: 'user', userId: res.user.userId, name: res.user.name, pin, allowUserDelete: res.allowUserDelete !== false });
+  } catch (e) { showAuthError(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'નવું એકાઉન્ટ બનાવો'; }
+}
+async function submitAdminLogin() {
+  const pin = (document.getElementById('admin-pin')?.value || '').trim();
+  if (!pin) return showAuthError('Admin PIN દાખલ કરો.');
+  const btn = document.getElementById('btn-do-admin');
+  btn.disabled = true; btn.textContent = 'ચકાસાઈ રહ્યું છે...';
+  try {
+    const auth = { mode: 'admin', pin };
+    const res = await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'login', auth })
+    }).then(r => r.json());
+    if (!res || !res.ok) throw new Error(res?.message || 'ખોટો Admin PIN.');
+    await completeAuthSuccess({ mode: 'admin', userId: 'admin', name: 'Admin', pin, allowUserDelete: true });
+  } catch (e) { showAuthError(e.message); }
+  finally { btn.disabled = false; btn.textContent = '👑 Admin લૉગિન'; }
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   try {
     if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+    updateAuthUI();
     initFreshPageEveryTime();
-    syncFromGoogleSheet(true); // background silent auto-sync
+    if (getAuthSession()) syncFromGoogleSheet(true); // silent sync only when logged in
   } catch (error) {
     console.error("પેજ શરૂ કરવામાં સમસ્યા:", error);
   }
@@ -962,8 +1189,9 @@ function switchTab(tabId) {
 
     // Refresh data
     if (tabId === 'saved') {
+      updateAuthUI();
       renderSavedBillsUI();
-      syncFromGoogleSheet(false);
+      if (getAuthSession()) syncFromGoogleSheet(false);
     } else {
       syncAllForms();
     }
@@ -1957,7 +2185,15 @@ async function runGoogleScript(method, ...args) {
     throw new Error("કૃપા કરીને પહેલા તમારી Google Apps Script Web App લિંક (GOOGLE_SCRIPT_URL) સેટ કરો.");
   }
 
-  const payload = { action: method, args: args };
+  const sess = getAuthSession();
+  if (!sess) {
+    throw new Error('કૃપા કરીને પહેલા લૉગિન કરો.');
+  }
+  const auth = sess.mode === 'admin'
+    ? { mode: 'admin', pin: sess.pin }
+    : { mode: 'user', userId: sess.userId, pin: sess.pin };
+
+  const payload = { action: method, auth: auth, args: args };
   if (method === 'saveBill' && args[0]) {
     payload.bill = args[0];
     payload.id = args[0].id;
@@ -1974,12 +2210,20 @@ async function runGoogleScript(method, ...args) {
 
   const result = await response.json();
   if (!result || result.ok !== true) {
+    if (result && result.authError) {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      updateAuthUI();
+    }
     throw new Error(result?.message || 'Google Sheet તરફથી કોઈ યોગ્ય જવાબ મળ્યો નથી.');
   }
   return result;
 }
 
 async function saveBillData() {
+  if (!getAuthSession()) {
+    openAuthModal('saveBill');
+    return;
+  }
   const bill = collectBillObject();
   if (!bill.bailiffName || bill.bailiffName === 'અનામી બેલીફ') {
     alert('કૃપા કરીને બેલીફનું નામ દાખલ કરો.');
@@ -2019,24 +2263,27 @@ async function saveBillData() {
  * Fast Live Sync directly from Google Sheet (Accessible on Mobile & PC simultaneously)
  */
 async function syncFromGoogleSheet(silent = false) {
-  if (!silent) setSyncStatus('Google Sheet માંથી તમામ બિલ લાવી રહ્યા છે...');
+  const sess = getAuthSession();
+  if (!sess) {
+    if (!silent) openAuthModal('sync');
+    return;
+  }
+  if (!silent) setSyncStatus('સુરક્ષિત રીતે તમારા બિલ લાવી રહ્યા છે...');
   try {
-    // Fast GET request with cache-buster to prevent mobile caching
-    const fetchUrl = `${GOOGLE_SCRIPT_URL}?action=getBills&t=${Date.now()}`;
-    const response = await fetch(fetchUrl);
-    const payload = await response.json();
-
+    const payload = await runGoogleScript('getBills');
     if (!payload || payload.ok !== true || !Array.isArray(payload.bills)) {
       throw new Error(payload?.message || 'Google Sheet તરફથી યોગ્ય જવાબ મળ્યો નથી.');
     }
-
-    // Save fetched bills to local memory of this device
+    if (typeof payload.allowUserDelete === 'boolean') {
+      sess.allowUserDelete = payload.allowUserDelete;
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sess));
+    }
     localStorage.setItem('bailiff_saved_bills', JSON.stringify(payload.bills));
     renderSavedBillsUI();
-    if (!silent) setSyncStatus(`Google Sheet માંથી ${payload.bills.length} બિલ સફળતાપૂર્વક મળ્યા.`);
+    if (!silent) setSyncStatus(`કુલ ${payload.bills.length} બિલ સફળતાપૂર્વક મળ્યા.`);
   } catch (e) {
     console.error('Sync error:', e);
-    if (!silent) setSyncStatus('Google Sheet Sync નિષ્ફળ: ' + e.message, true);
+    if (!silent) setSyncStatus('Sync નિષ્ફળ: ' + e.message, true);
   }
 }
 
@@ -2074,21 +2321,33 @@ function renderSavedBillsUI() {
     const open = document.createElement('button'); open.className = 'flex-1 bg-sky-600 hover:bg-sky-700 text-white py-1.5 rounded text-xs font-bold';
     open.textContent = 'ખોલો'; open.onclick = () => openSavedBill(b.id);
     
-    if (b.pdfUrl) {
+    const curSess = getAuthSession();
+    if (b.pdfUrl && curSess && curSess.mode === 'admin') {
       const pdf = document.createElement('a');
       pdf.className = 'bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded text-xs font-bold text-center flex items-center';
-      pdf.textContent = 'PDF';
+      pdf.textContent = 'Drive PDF';
       pdf.href = b.pdfUrl;
       pdf.target = '_blank';
       pdf.rel = 'noopener';
       actions.appendChild(pdf);
     }
     
-    const del = document.createElement('button'); del.className = 'bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-1.5 rounded text-xs font-bold';
-    del.textContent = 'ડિલીટ'; del.onclick = () => deleteSavedBill(b.id);
-    
+    const canDelete = !curSess || curSess.mode === 'admin' || curSess.allowUserDelete !== false;
     actions.prepend(open);
-    actions.append(del); card.append(heading, sub, amount, actions); container.appendChild(card);
+    if (canDelete) {
+      const del = document.createElement('button'); del.className = 'bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-1.5 rounded text-xs font-bold';
+      del.textContent = 'ડિલીટ'; del.onclick = () => deleteSavedBill(b.id);
+      actions.append(del);
+    }
+    if (curSess && curSess.mode === 'admin' && b.ownerId) {
+      const ownerTag = document.createElement('span');
+      ownerTag.className = 'inline-block text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full';
+      ownerTag.textContent = 'યુઝર: ' + b.ownerId;
+      card.append(heading, ownerTag, sub, amount, actions);
+    } else {
+      card.append(heading, sub, amount, actions);
+    }
+    container.appendChild(card);
   });
 }
 
