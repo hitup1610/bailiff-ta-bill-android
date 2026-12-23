@@ -787,6 +787,83 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
   </button>
 </nav>
 
+<!-- CUSTOM GUJARATI DATE PICKER MODAL (Fallback for Browser / Zero WebView Bug) -->
+<div id="custom-date-modal" class="no-print fixed inset-0 z-[100] hidden items-end sm:items-center justify-center bg-black/50 p-2 sm:p-4" onclick="if(event.target===this) closeDateModal()">
+  <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden">
+    <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+      <span class="font-extrabold text-sm">📅 તારીખ પસંદ કરો</span>
+      <button type="button" onclick="closeDateModal()" class="text-slate-300 font-bold text-lg leading-none px-1">✕</button>
+    </div>
+    <div class="p-4 space-y-3">
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="setDateModalQuick(-1)" class="bg-slate-100 active:bg-slate-200 border border-slate-300 py-2 rounded-xl text-xs font-bold">ગઈકાલ</button>
+        <button type="button" onclick="setDateModalQuick(0)" class="bg-sky-50 active:bg-sky-100 border border-sky-300 text-sky-900 py-2 rounded-xl text-xs font-bold">આજ</button>
+        <button type="button" onclick="setDateModalQuick(1)" class="bg-emerald-50 active:bg-emerald-100 border border-emerald-300 text-emerald-900 py-2 rounded-xl text-xs font-bold">+1 દિવસ</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 mb-1">દિવસ</label>
+          <select id="cd-day" class="w-full border border-slate-300 rounded-xl p-2.5 text-base font-extrabold text-center bg-slate-50"></select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 mb-1">મહિનો</label>
+          <select id="cd-month" class="w-full border border-slate-300 rounded-xl p-2.5 text-base font-extrabold text-center bg-slate-50"></select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 mb-1">વર્ષ</label>
+          <select id="cd-year" class="w-full border border-slate-300 rounded-xl p-2.5 text-base font-extrabold text-center bg-slate-50"></select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeDateModal()" class="bg-slate-200 text-slate-800 py-3 rounded-xl text-sm font-bold">રદ કરો</button>
+        <button type="button" onclick="applyDateModal()" class="bg-emerald-600 active:bg-emerald-700 text-white py-3 rounded-xl text-sm font-extrabold shadow">✓ સેટ કરો</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOM GUJARATI TIME PICKER BOTTOM SHEET (Zero WebView Bug!) -->
+<div id="custom-time-modal" class="no-print fixed inset-0 z-[100] hidden items-end sm:items-center justify-center bg-black/50 p-2 sm:p-4" onclick="if(event.target===this) closeTimeModal()">
+  <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+    <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between shrink-0">
+      <span id="ct-title" class="font-extrabold text-sm">🕒 સમય પસંદ કરો (24-Hour)</span>
+      <button type="button" onclick="closeTimeModal()" class="text-slate-300 font-bold text-lg leading-none px-1">✕</button>
+    </div>
+    <div class="p-3.5 space-y-3 overflow-y-auto">
+      <div class="flex items-center justify-center gap-2 bg-slate-100 rounded-2xl p-2.5 border border-slate-200">
+        <div class="text-center">
+          <label class="block text-[10px] font-bold text-slate-500">કલાક (00-23)</label>
+          <input type="number" id="ct-hour-inp" inputmode="numeric" min="0" max="23" oninput="syncTimeChipHighlight()" class="w-20 border-2 border-sky-400 bg-white rounded-xl py-2 text-center text-2xl font-black text-slate-900">
+        </div>
+        <span class="text-3xl font-black text-slate-400 pt-4">:</span>
+        <div class="text-center">
+          <label class="block text-[10px] font-bold text-slate-500">મિનિટ (00-59)</label>
+          <input type="number" id="ct-min-inp" inputmode="numeric" min="0" max="59" oninput="syncTimeChipHighlight()" class="w-20 border-2 border-sky-400 bg-white rounded-xl py-2 text-center text-2xl font-black text-slate-900">
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-1.5">
+        <button type="button" onclick="shiftModalTime(-30)" class="bg-slate-100 active:bg-slate-200 border border-slate-300 py-1.5 rounded-lg text-[11px] font-bold">-30 મિ</button>
+        <button type="button" onclick="shiftModalTime(-15)" class="bg-slate-100 active:bg-slate-200 border border-slate-300 py-1.5 rounded-lg text-[11px] font-bold">-15 મિ</button>
+        <button type="button" onclick="shiftModalTime(15)" class="bg-sky-50 active:bg-sky-100 border border-sky-300 text-sky-900 py-1.5 rounded-lg text-[11px] font-bold">+15 મિ</button>
+        <button type="button" onclick="shiftModalTime(30)" class="bg-sky-50 active:bg-sky-100 border border-sky-300 text-sky-900 py-1.5 rounded-lg text-[11px] font-bold">+30 મિ</button>
+      </div>
+      <div>
+        <div class="text-[10px] font-extrabold text-slate-500 mb-1">કલાક પસંદ કરો (1 ટેપ):</div>
+        <div id="ct-hour-grid" class="grid grid-cols-6 gap-1.5"></div>
+      </div>
+      <div>
+        <div class="text-[10px] font-extrabold text-slate-500 mb-1">મિનિટ પસંદ કરો (1 ટેપ):</div>
+        <div id="ct-min-grid" class="grid grid-cols-6 gap-1.5"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <button type="button" onclick="clearTimeModal()" class="bg-rose-50 text-rose-700 border border-rose-200 py-2.5 rounded-xl text-xs font-bold">સાફ કરો</button>
+        <button type="button" onclick="closeTimeModal()" class="bg-slate-200 text-slate-800 py-2.5 rounded-xl text-xs font-bold">રદ</button>
+        <button type="button" onclick="applyTimeModal()" class="bg-emerald-600 active:bg-emerald-700 text-white py-2.5 rounded-xl text-sm font-extrabold shadow">✓ સેટ કરો</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 let dayCounter = 0, currentBillId = null;
 
@@ -835,7 +912,7 @@ function initFreshPageEveryTime() {
   const tbody = document.getElementById('bailiff-tbody');
   if (tbody) tbody.innerHTML = "";
 
-  const todayStr = now.toISOString().split('T')[0];
+  const todayStr = formatLocalYMD(now);
   addNewDayGroup(todayStr, "30", null, []);
 
   calcProcessPct();
@@ -1020,7 +1097,236 @@ function calcProcessPct() {
   document.getElementById('cert-pct-proc').innerText = pct + "%";
 }
 
+function formatLocalYMD(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function addDaysToYMD(ymd, delta) {
+  let d = new Date();
+  if (ymd && /^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
+    const [y, m, day] = ymd.split('-').map(Number);
+    d = new Date(y, m - 1, day);
+  }
+  d.setDate(d.getDate() + delta);
+  return formatLocalYMD(d);
+}
+
+function getNextAutoDate() {
+  const allowRows = document.querySelectorAll('tr[id$="-allowance"]');
+  if (allowRows.length > 0) {
+    const lastId = allowRows[allowRows.length - 1].dataset.dayid;
+    const lastVal = document.querySelector(`.${lastId}-row .day-date`)?.value || '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(lastVal)) return addDaysToYMD(lastVal, 1);
+  }
+  return formatLocalYMD(new Date());
+}
+
+function shiftDayDate(dayId, delta) {
+  const targetDate = document.querySelector(`.${dayId}-row .day-date`);
+  if (!targetDate) return;
+  const next = addDaysToYMD(targetDate.value || formatLocalYMD(new Date()), delta);
+  targetDate.value = next;
+  recalculateAll();
+  renderMobileJourneyCards();
+}
+
+window.onNativeDatePicked = function(dayId, pickedYmd) {
+  if (!dayId || !pickedYmd) return;
+  const targetDate = document.querySelector(`.${dayId}-row .day-date`);
+  if (targetDate) {
+    targetDate.value = pickedYmd;
+    recalculateAll();
+    renderMobileJourneyCards();
+  }
+};
+
+let _activeDateDayId = null;
+function openDatePicker(dayId) {
+  _activeDateDayId = dayId;
+  const current = document.querySelector(`.${dayId}-row .day-date`)?.value || formatLocalYMD(new Date());
+  if (window.AndroidBridge && typeof window.AndroidBridge.pickDate === 'function') {
+    window.AndroidBridge.pickDate(dayId, current);
+    return;
+  }
+  populateDateModal(current);
+  const modal = document.getElementById('custom-date-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function populateDateModal(ymd) {
+  const daySel = document.getElementById('cd-day');
+  const monSel = document.getElementById('cd-month');
+  const yrSel = document.getElementById('cd-year');
+  const [y, m, d] = /^\d{4}-\d{2}-\d{2}$/.test(ymd) ? ymd.split('-').map(Number) : [new Date().getFullYear(), new Date().getMonth()+1, new Date().getDate()];
+  daySel.innerHTML = Array.from({length: 31}, (_, i) => `<option value="${i+1}" ${i+1===d?'selected':''}>${String(i+1).padStart(2,'0')}</option>`).join('');
+  const months = ['01 - જાન્યુ','02 - ફેબ્રુ','03 - માર્ચ','04 - એપ્રિલ','05 - મે','06 - જૂન','07 - જુલાઈ','08 - ઓગસ્ટ','09 - સપ્ટે','10 - ઓક્ટો','11 - નવે','12 - ડિસે'];
+  monSel.innerHTML = months.map((lbl, i) => `<option value="${i+1}" ${i+1===m?'selected':''}>${lbl}</option>`).join('');
+  const curY = new Date().getFullYear();
+  yrSel.innerHTML = Array.from({length: 8}, (_, i) => curY - 3 + i).map(yv => `<option value="${yv}" ${yv===y?'selected':''}>${yv}</option>`).join('');
+}
+
+function setDateModalQuick(mode) {
+  if (mode === 1) {
+    const y = parseInt(document.getElementById('cd-year').value, 10);
+    const m = parseInt(document.getElementById('cd-month').value, 10);
+    const d = parseInt(document.getElementById('cd-day').value, 10);
+    populateDateModal(addDaysToYMD(`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`, 1));
+  } else {
+    populateDateModal(addDaysToYMD(formatLocalYMD(new Date()), mode));
+  }
+}
+
+function applyDateModal() {
+  const y = parseInt(document.getElementById('cd-year').value, 10);
+  const m = parseInt(document.getElementById('cd-month').value, 10);
+  const d = parseInt(document.getElementById('cd-day').value, 10);
+  const maxD = new Date(y, m, 0).getDate();
+  const safeD = Math.min(d, maxD);
+  const ymd = `${y}-${String(m).padStart(2,'0')}-${String(safeD).padStart(2,'0')}`;
+  window.onNativeDatePicked(_activeDateDayId, ymd);
+  closeDateModal();
+}
+
+function closeDateModal() {
+  const modal = document.getElementById('custom-date-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+let _activeTimeTarget = null;
+function initTimePickerGrids() {
+  const hg = document.getElementById('ct-hour-grid');
+  const mg = document.getElementById('ct-min-grid');
+  if (!hg || !mg || hg.dataset.ready) return;
+  hg.dataset.ready = '1';
+  const hours = [6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23];
+  hg.innerHTML = hours.map(h => {
+    const hs = String(h).padStart(2,'0');
+    return `<button type="button" data-hour="${h}" onclick="selectModalHour(${h})" class="ct-h-btn border border-slate-300 bg-slate-50 rounded-lg py-2 text-sm font-extrabold">${hs}</button>`;
+  }).join('');
+  const mins = [0,5,10,15,20,25,30,35,40,45,50,55];
+  mg.innerHTML = mins.map(mn => {
+    const ms = String(mn).padStart(2,'0');
+    return `<button type="button" data-min="${mn}" onclick="selectModalMin(${mn})" class="ct-m-btn border border-slate-300 bg-slate-50 rounded-lg py-2 text-sm font-extrabold">${ms}</button>`;
+  }).join('');
+}
+
+function openTimePicker(dayId, rIdx, field) {
+  initTimePickerGrids();
+  const rows = document.querySelectorAll(`.${dayId}-row`);
+  const row = rows[rIdx];
+  if (!row) return;
+  const sel = field === 'out' ? '.out-input' : '.in-input';
+  const curVal = row.querySelector(sel)?.value || '';
+  _activeTimeTarget = { dayId, rIdx, field };
+  document.getElementById('ct-title').textContent = field === 'out' ? '🕒 નીકળવાનો સમય (Out)' : '🕒 પહોંચવાનો સમય (In)';
+  let h = 10, mn = 0;
+  if (/^\d{1,2}:\d{2}$/.test(curVal)) {
+    const parts = curVal.split(':').map(Number);
+    h = parts[0]; mn = parts[1];
+  } else if (field === 'in') {
+    const outVal = row.querySelector('.out-input')?.value || '';
+    if (/^\d{1,2}:\d{2}$/.test(outVal)) {
+      const [oh, om] = outVal.split(':').map(Number);
+      const total = (oh * 60 + om + 30) % 1440;
+      h = Math.floor(total / 60); mn = total % 60;
+    }
+  }
+  document.getElementById('ct-hour-inp').value = String(h).padStart(2, '0');
+  document.getElementById('ct-min-inp').value = String(mn).padStart(2, '0');
+  syncTimeChipHighlight();
+  const modal = document.getElementById('custom-time-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function selectModalHour(h) {
+  document.getElementById('ct-hour-inp').value = String(h).padStart(2, '0');
+  syncTimeChipHighlight();
+}
+function selectModalMin(mn) {
+  document.getElementById('ct-min-inp').value = String(mn).padStart(2, '0');
+  syncTimeChipHighlight();
+}
+function shiftModalTime(deltaMin) {
+  let h = Math.max(0, Math.min(23, parseInt(document.getElementById('ct-hour-inp').value, 10) || 0));
+  let mn = Math.max(0, Math.min(59, parseInt(document.getElementById('ct-min-inp').value, 10) || 0));
+  const total = ((h * 60 + mn + deltaMin) % 1440 + 1440) % 1440;
+  document.getElementById('ct-hour-inp').value = String(Math.floor(total / 60)).padStart(2, '0');
+  document.getElementById('ct-min-inp').value = String(total % 60).padStart(2, '0');
+  syncTimeChipHighlight();
+}
+function syncTimeChipHighlight() {
+  const h = parseInt(document.getElementById('ct-hour-inp').value, 10);
+  const mn = parseInt(document.getElementById('ct-min-inp').value, 10);
+  document.querySelectorAll('.ct-h-btn').forEach(b => {
+    const active = parseInt(b.dataset.hour, 10) === h;
+    b.className = active
+      ? 'ct-h-btn border-2 border-sky-600 bg-sky-600 text-white rounded-lg py-2 text-sm font-black shadow-sm'
+      : 'ct-h-btn border border-slate-300 bg-slate-50 text-slate-800 rounded-lg py-2 text-sm font-extrabold';
+  });
+  document.querySelectorAll('.ct-m-btn').forEach(b => {
+    const active = parseInt(b.dataset.min, 10) === mn;
+    b.className = active
+      ? 'ct-m-btn border-2 border-emerald-600 bg-emerald-600 text-white rounded-lg py-2 text-sm font-black shadow-sm'
+      : 'ct-m-btn border border-slate-300 bg-slate-50 text-slate-800 rounded-lg py-2 text-sm font-extrabold';
+  });
+}
+function applyTimeModal() {
+  if (!_activeTimeTarget) return closeTimeModal();
+  const h = Math.max(0, Math.min(23, parseInt(document.getElementById('ct-hour-inp').value, 10) || 0));
+  const mn = Math.max(0, Math.min(59, parseInt(document.getElementById('ct-min-inp').value, 10) || 0));
+  const formatted = `${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')}`;
+  setTargetTime(formatted);
+  closeTimeModal();
+}
+function clearTimeModal() {
+  setTargetTime('');
+  closeTimeModal();
+}
+function setTargetTime(val) {
+  if (!_activeTimeTarget) return;
+  const { dayId, rIdx, field } = _activeTimeTarget;
+  const row = document.querySelectorAll(`.${dayId}-row`)[rIdx];
+  if (!row) return;
+  const el = row.querySelector(field === 'out' ? '.out-input' : '.in-input');
+  if (el) el.value = val;
+  recalculateAll();
+  renderMobileJourneyCards();
+}
+function closeTimeModal() {
+  const modal = document.getElementById('custom-time-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+// Intercept table date/time clicks inside Android APK / mobile so table view also uses reliable pickers
+document.addEventListener('click', (e) => {
+  if (!(window.AndroidBridge || window.innerWidth < 768)) return;
+  const t = e.target;
+  if (!t || !t.closest('#bailiff-tbody')) return;
+  const row = t.closest('tr.journey-row');
+  if (!row) return;
+  const dayCls = Array.from(row.classList).find(c => /^day-\d+-row$/.test(c));
+  if (!dayCls) return;
+  const dayId = dayCls.replace(/-row$/, '');
+  const rIdx = Array.from(document.querySelectorAll(`.${dayId}-row`)).indexOf(row);
+  if (t.classList.contains('day-date')) {
+    e.preventDefault(); t.blur(); openDatePicker(dayId);
+  } else if (t.classList.contains('out-input')) {
+    e.preventDefault(); t.blur(); openTimePicker(dayId, rIdx, 'out');
+  } else if (t.classList.contains('in-input')) {
+    e.preventDefault(); t.blur(); openTimePicker(dayId, rIdx, 'in');
+  }
+}, true);
+
 function addNewDayGroup(dateStr = "", pct = "30", customDa = null, journeys = []) {
+  const isManualAdd = (dateStr === "" && journeys.length === 0);
+  if (isManualAdd) dateStr = getNextAutoDate();
   dayCounter++;
   const dayId = `day-${dayCounter}`;
   const tbody = document.getElementById('bailiff-tbody');
@@ -1063,6 +1369,10 @@ function addNewDayGroup(dateStr = "", pct = "30", customDa = null, journeys = []
   }
   recalculateAll();
   renderMobileJourneyCards();
+  if (isManualAdd && window.innerWidth < 768) {
+    const newCard = document.querySelector(`.mob-day-card[data-dayid="${dayId}"]`);
+    if (newCard) setTimeout(() => newCard.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+  }
 }
 
 function addJourneyRow(dayId, from="", outTime="", to="", inTime="", veh="મોટર સાઈકલ", km="", dateVal="") {
@@ -1176,20 +1486,24 @@ function renderMobileJourneyCards() {
     card.className = 'mob-day-card bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden';
     card.dataset.dayid = dayId;
 
-    // Day Header
+    // Day Header (Easy Date Controls: Prev Day / Native-or-Modal Picker / Next Day)
     const header = document.createElement('div');
-    header.className = 'bg-slate-800 text-white px-3 py-2 flex items-center justify-between gap-2';
+    header.className = 'bg-slate-800 text-white px-2.5 py-2 flex items-center justify-between gap-1.5';
+    const dispDate = dateVal ? formatDateDDMMYYYY(dateVal) : 'તારીખ પસંદ કરો';
     header.innerHTML = `
-      <div class="flex items-center gap-2 min-w-0 flex-1">
-        <span class="bg-sky-500 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-lg shrink-0">દિવસ ${dayIdx + 1}</span>
-        <input type="date" value="${escapeHtml(dateVal)}" style="color-scheme: dark;" class="mob-date-input bg-slate-700 text-white border border-slate-600 rounded-lg px-2 py-1 text-xs font-bold flex-1 min-w-0">
+      <div class="flex items-center gap-1.5 min-w-0 flex-1">
+        <span class="bg-sky-500 text-white text-[11px] font-extrabold px-2 py-1 rounded-lg shrink-0">દિવસ ${dayIdx + 1}</span>
+        <button type="button" class="mob-prev-day bg-slate-700 active:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-black shrink-0" title="આગળનો દિવસ">◀</button>
+        <button type="button" class="mob-date-btn bg-white active:bg-sky-50 text-slate-900 rounded-lg px-2 py-1.5 text-xs font-extrabold flex-1 min-w-0 flex items-center justify-center gap-1 shadow-sm truncate">
+          <span>📅</span><span>${escapeHtml(dispDate)}</span>
+        </button>
+        <button type="button" class="mob-next-day bg-slate-700 active:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-black shrink-0" title="પછીનો દિવસ">▶</button>
       </div>
-      <button type="button" class="mob-del-day bg-rose-600/90 text-white px-2 py-1 rounded-lg text-xs font-bold shrink-0" title="આખો દિવસ કાઢો">🗑</button>
+      <button type="button" class="mob-del-day bg-rose-600 active:bg-rose-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0" title="આખો દિવસ કાઢો">🗑</button>
     `;
-    header.querySelector('.mob-date-input').addEventListener('change', (e) => {
-      const targetDate = document.querySelector(`.${dayId}-row .day-date`);
-      if (targetDate) { targetDate.value = e.target.value; recalculateAll(); }
-    });
+    header.querySelector('.mob-prev-day').addEventListener('click', () => shiftDayDate(dayId, -1));
+    header.querySelector('.mob-next-day').addEventListener('click', () => shiftDayDate(dayId, 1));
+    header.querySelector('.mob-date-btn').addEventListener('click', () => openDatePicker(dayId));
     header.querySelector('.mob-del-day').addEventListener('click', () => {
       if (confirm(`દિવસ ${dayIdx + 1} ની બધી એન્ટ્રી કાઢી નાખવી છે?`)) removeEntireDay(dayId);
     });
@@ -1223,7 +1537,9 @@ function renderMobileJourneyCards() {
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">સમય (Out)</label>
-            <input type="time" value="${escapeHtml(outV)}" class="mobile-card-input mob-out px-1.5">
+            <button type="button" class="mobile-card-input mob-out-btn flex items-center justify-center gap-1 font-extrabold ${outV ? 'text-slate-900' : 'text-slate-400'}">
+              <span>🕒</span><span>${escapeHtml(outV || '--:--')}</span>
+            </button>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2">
@@ -1233,7 +1549,9 @@ function renderMobileJourneyCards() {
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">સમય (In)</label>
-            <input type="time" value="${escapeHtml(inV)}" class="mobile-card-input mob-in px-1.5">
+            <button type="button" class="mobile-card-input mob-in-btn flex items-center justify-center gap-1 font-extrabold ${inV ? 'text-slate-900' : 'text-slate-400'}">
+              <span>🕒</span><span>${escapeHtml(inV || '--:--')}</span>
+            </button>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2">
@@ -1250,6 +1568,7 @@ function renderMobileJourneyCards() {
 
       const bindField = (mobSel, tblSel) => {
         const mobEl = leg.querySelector(mobSel);
+        if (!mobEl) return;
         mobEl.addEventListener('input', () => {
           const tblEl = row.querySelector(tblSel);
           if (tblEl) tblEl.value = mobEl.value;
@@ -1257,11 +1576,11 @@ function renderMobileJourneyCards() {
         });
       };
       bindField('.mob-from', '.from-input');
-      bindField('.mob-out', '.out-input');
       bindField('.mob-to', '.to-input');
-      bindField('.mob-in', '.in-input');
       bindField('.mob-veh', '.veh-input');
       bindField('.mob-km', '.km-input');
+      leg.querySelector('.mob-out-btn').addEventListener('click', () => openTimePicker(dayId, rIdx, 'out'));
+      leg.querySelector('.mob-in-btn').addEventListener('click', () => openTimePicker(dayId, rIdx, 'in'));
 
       leg.querySelector('.mob-del-leg').addEventListener('click', () => {
         const realBtn = row.querySelector('button[onclick*="removeJourneyRow"]');
