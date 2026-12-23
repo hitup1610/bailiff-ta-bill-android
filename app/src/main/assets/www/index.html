@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="gu" class="h-full bg-slate-100">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Strict No-Cache Meta Tags -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<title>કોર્ટ બેલીફ રીપોર્ટ અને FORM G.T.R. No. 35 - સંપૂર્ણ 5 પેજ પોર્ટલ</title>
+<script src="./vendor/tailwindcss.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./vendor/lucide.min.js"></script>
+<script src="./vendor/html2canvas.min.js"></script>
+<script src="./vendor/jspdf.umd.min.js"></script>
+<style>
+body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
+.pdf-render-root .from-input, .pdf-render-root .to-input,
+.pdf-render-root .village-cell { font-size: 12.5px !important; }
+.pdf-render-root .out-input, .pdf-render-root .in-input,
+.pdf-render-root .day-date { font-size: inherit !important; }
+.pdf-render-root .pdf-no-line { border-bottom: 0 !important; text-decoration: none !important; }
+.pdf-render-root td input:not(.underline-input),
+.pdf-render-root td select:not(.underline-input),
+.pdf-render-root td textarea:not(.underline-input) { text-decoration: none !important; border-bottom: 0 !important; }
+.char-box { width: 20px; height: 22px; border: 1.5px solid #000; text-align: center; font-weight: 700; font-size: 11px; display: inline-block; margin-right: -1.5px; background: #fff; }
+.edp-cell { width: 20px; text-align: center; border-left: 1px solid #000; border-right: 1px solid #000; font-weight: 600; }
+.col-11-17-grid { background-image: linear-gradient(to right, transparent 13.5%, #000 13.5%, #000 13.7%, transparent 13.7%, transparent 27%, #000 27%, #000 27.2%, transparent 27.2%, transparent 41%, #000 41%, #000 41.2%, transparent 41.2%, transparent 55%, #000 55%, #000 55.2%, transparent 55.2%, transparent 69%, #000 69%, #000 69.2%, transparent 69.2%, transparent 79%, #000 79%, #000 79.2%, transparent 79.2%, transparent 84%, #000 84%, #000 84.2%, transparent 84.2%); }
+@page {
+  size: A4 portrait;
+  margin: 6mm 6mm;
+}
+@page page-landscape {
+  size: A4 landscape;
+  margin: 5mm 5mm;
+}
+
+@media print {
+  .no-print,
+  button,
+  header,
+  nav,
+  #tab-saved,
+  input[type="button"],
+  input[type="submit"] {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 8.5pt;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Multi-page vs Single page */
+  .print-all-mode .tab-content:not(#tab-saved):not(.no-print) {
+    display: block !important;
+    visibility: visible !important;
+  }
+  body:not(.print-all-mode) .tab-content {
+    display: none !important;
+  }
+  body:not(.print-all-mode) .tab-content:not(.hidden):not(#tab-saved) {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  #tab-bailiff {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+  #tab-ta {
+    page: page-landscape !important;
+    page-break-before: always !important;
+    page-break-after: always !important;
+    break-before: page !important;
+    break-after: page !important;
+  }
+  #tab-cert {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  #tab-closing {
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  #tab-gtr {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 2mm !important;
+    box-sizing: border-box !important;
+  }
+
+  .overflow-x-auto, .overflow-y-auto, .overflow-auto {
+    overflow: visible !important;
+  }
+
+  /* Tab 1 Print Mirror */
+  #tab-bailiff table input,
+  #tab-bailiff table select {
+    display: none !important;
+  }
+  .print-mirror {
+    display: inline-block !important;
+    font-size: 8.5pt !important;
+    line-height: 1.25 !important;
+    word-break: break-word !important;
+    white-space: normal !important;
+  }
+
+  #tab-bailiff table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 8.5pt !important;
+  }
+  #tab-bailiff table th,
+  #tab-bailiff table td {
+    padding: 3px 2px !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+
+  #tab-ta table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 7.5pt !important;
+    border-collapse: collapse !important;
+  }
+  #tab-ta table th,
+  #tab-ta table td {
+    padding: 2.5px 2px !important;
+    word-break: break-word !important;
+  }
+  #tab-ta .ta-amount-cell {
+    white-space: nowrap !important;
+    padding-left: 1px !important;
+    padding-right: 2px !important;
+  }
+
+  #tab-closing {
+    padding: 0 !important;
+    font-size: 8pt !important;
+  }
+
+  #tab-gtr {
+    padding: 1mm !important;
+    font-size: 8pt !important;
+  }
+
+  .char-box { border: 1.5px solid #000 !important; }
+  .underline-input { border-bottom: 1px solid #000 !important; }
+}
+</style>
+<style id="page-orientation-style"></style>
+</head>
+<body class="h-full flex flex-col bg-slate-100">
+
+<header class="no-print bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <h1 class="text-base sm:text-lg font-bold">ગુજરાત સરકાર - કોર્ટ બેલીફ T.A. બિલ પોર્ટલ (સંપૂર્ણ 5 પેજ)</h1>
+      <p class="text-xs text-emerald-400">🟢 Google Sheet લાઈવ ઓનલાઈન સિંક + તમામ 5 સરકારી પેજ</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button onclick="saveBillData()" class="bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg text-xs font-bold shadow">💾 બિલ સેવ (Google Sheet)</button>
+      <button onclick="shareOrDownloadFivePagePdf()" class="bg-teal-600 hover:bg-teal-700 px-3 py-1.5 rounded-lg text-xs font-bold shadow">📤 PDF શેર / સેવ</button>
+      <button onclick="printAllPages()" class="bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded-lg text-xs font-bold shadow">🖨️ બધા 5 પેજ પ્રિન્ટ</button>
+      <button onclick="printLandscapeCombined()" class="bg-amber-600 hover:bg-amber-700 px-3 py-1.5 rounded-lg text-xs font-bold shadow">📄 Landscape (Page 2)</button>
+      <button onclick="printPortraitPage()" class="bg-sky-600 hover:bg-sky-700 px-3 py-1.5 rounded-lg text-xs font-bold">ચાલુ પેજ પ્રિન્ટ</button>
+    </div>
+  </div>
+    <div class="bg-slate-800 px-2 sm:px-4 border-t border-slate-700 py-2">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 text-center">
+      <button type="button" onclick="switchTab('bailiff')" id="tab-btn-bailiff" class="tab-btn px-2.5 py-2 text-xs font-bold rounded-lg bg-sky-600 text-white shadow-sm flex items-center justify-center cursor-pointer transition select-none">૧. બેલીફ રીપોર્ટ</button>
+      <button type="button" onclick="switchTab('ta')" id="tab-btn-ta" class="tab-btn px-2.5 py-2 text-xs font-bold rounded-lg bg-slate-700 text-slate-200 hover:bg-slate-600 flex items-center justify-center cursor-pointer transition select-none">૨. કમ્બાઈન T.A. (1-16)</button>
+      <button type="button" onclick="switchTab('cert')" id="tab-btn-cert" class="tab-btn px-2.5 py-2 text-xs font-bold rounded-lg bg-slate-700 text-slate-200 hover:bg-slate-600 flex items-center justify-center cursor-pointer transition select-none">૩. પ્રમાણપત્ર પેજ</button>
+      <button type="button" onclick="switchTab('closing')" id="tab-btn-closing" class="tab-btn px-2.5 py-2 text-xs font-bold rounded-lg bg-slate-700 text-slate-200 hover:bg-slate-600 flex items-center justify-center cursor-pointer transition select-none">૪. મંજૂરી & Stamp</button>
+      <button type="button" onclick="switchTab('gtr')" id="tab-btn-gtr" class="tab-btn px-2.5 py-2 text-xs font-bold rounded-lg bg-slate-700 text-slate-200 hover:bg-slate-600 flex items-center justify-center cursor-pointer transition select-none">૫. FORM G.T.R. 35</button>
+      <button type="button" onclick="switchTab('saved')" id="tab-btn-saved" class="tab-btn px-2.5 py-2 text-xs font-bold rounded-lg bg-amber-950/60 text-amber-300 border border-amber-500/50 hover:bg-amber-900/70 flex items-center justify-center gap-1 cursor-pointer transition select-none">📁 સેવ કરેલા બિલ (<span id="saved-count">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<datalist id="village-list">
+  <option value="ગાંધીનગર"><option value="હાઈકોર્ટ"><option value="માધવગઢ"><option value="સારાબપુરા">
+  <option value="ચંદ્રાળા"><option value="મગોડી"><option value="પેથાપુર"><option value="હરીપુરા">
+  <option value="ખારીયા"><option value="કલોલ"><option value="દહેગામ"><option value="માણસા"><option value="અડાલજ">
+</datalist>
+
+<main class="flex-1 max-w-[98%] w-full mx-auto p-2 sm:p-4 space-y-4">
+
+  <div class="no-print bg-white p-3 rounded-xl shadow-sm border border-slate-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="font-bold">કિ.મી. દર (₹): <input type="number" id="km-rate" value="2.50" step="0.5" oninput="recalculateAll()" autocomplete="off" class="w-14 border border-slate-400 rounded px-1 py-0.5 font-bold text-center"></label>
+      <label class="font-bold">૧૦૦% D.A. (₹): <input type="number" id="full-da-rate" value="300" step="10" oninput="recalculateAll()" autocomplete="off" class="w-16 border border-slate-400 rounded px-1 py-0.5 font-bold text-center"></label>
+      <label class="font-bold text-sky-900 bg-sky-50 px-2 py-0.5 rounded border">કુલ પ્રોસેસ: <input type="number" id="proc-total" value="0" oninput="calcProcessPct()" autocomplete="off" class="w-14 border rounded px-1 font-bold text-center bg-white"></label>
+      <label class="font-bold text-emerald-900 bg-emerald-50 px-2 py-0.5 rounded border">બજાવેલ: <input type="number" id="proc-served" value="0" oninput="calcProcessPct()" autocomplete="off" class="w-14 border rounded px-1 font-bold text-center bg-white"></label>
+      <span class="font-bold">વગર બજે: <b id="proc-unserved-disp">0</b> | ટકાવારી: <b id="proc-pct-disp" class="text-emerald-700">0%</b></span>
+    </div>
+    <button onclick="resetNewBill()" class="bg-rose-50 text-rose-700 border border-rose-300 px-3 py-1 rounded-lg font-bold">+ નવું કોરું ફોર્મ</button>
+  </div>
+
+  <!-- PAGE 1: BAILIFF PROCESS REPORT -->
+  <section id="tab-bailiff" class="tab-content print-container bg-white rounded-xl shadow-md border border-slate-300 p-4 sm:p-6 space-y-4">
+    <div class="text-center space-y-2 border-b-2 border-black pb-3">
+      <div class="flex items-center justify-center gap-2">
+        <span class="font-bold text-lg">મે.</span>
+        <input type="text" id="court-title" value="પ્રિન્સિપાલ સિવિલ જજ સાહેબશ્રી, ગાંધીનગર, મુ. ગાંધીનગર" oninput="syncAllForms()" autocomplete="off" class="underline-input text-center font-bold text-lg w-full sm:w-4/5 border-b border-dashed border-black">
+      </div>
+      <div class="text-sm leading-relaxed pt-1">
+        આપ સાહેબશ્રીના કોર્ટના બેલીફ 
+        <input type="text" id="bailiff-name" value="" placeholder="બેલીફનું નામ દાખલ કરો" oninput="syncAllForms()" autocomplete="off" class="underline-input font-bold border-b border-black px-2 text-center min-w-[200px]">
+        નો નમ્રતાપુર્વક રીપોર્ટ કે, માહે 
+        <input type="text" id="from-month" value="" placeholder="માસ" oninput="syncAllForms()" autocomplete="off" class="underline-input font-bold border-b border-black w-28 text-center">
+        થી માહે 
+        <input type="text" id="to-month" value="" placeholder="માસ" oninput="syncAllForms()" autocomplete="off" class="underline-input font-bold border-b border-black w-28 text-center">
+        દરમિયાન અમો પ્રોસેસ બજાવવા સારુ ગયેલા. જેનો રીપોર્ટ નીચે મુજબ છે. મારે બેઝીક પગાર રૂ. 
+        <input type="number" id="basic-pay" value="" placeholder="પગાર" oninput="syncAllForms()" autocomplete="off" class="underline-input font-bold border-b border-black w-24 text-center">
+        પ્રતિ માસ છે.
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <div class="flex justify-between items-center">
+        <h3 class="text-sm font-bold">પ્રોસેસ બજવણી મુસાફરી પત્રક</h3>
+        <button type="button" onclick="addNewDayGroup()" class="no-print bg-sky-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow hover:bg-sky-800">+ નવી તારીખ / દિવસ ઉમેરો</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse border border-black">
+          <thead>
+            <tr class="bg-slate-200 font-bold text-center">
+              <th class="border border-black p-1 w-[12%]">તારીખ</th>
+              <th class="border border-black p-1 w-[14%]">ક્યા ગામથી નીકળ્યા</th>
+              <th class="border border-black p-1 w-[8.5%]">કેટલા વાગે નીકળ્યા</th>
+              <th class="border border-black p-1 w-[14%]">ક્યા ગામે પહોંચ્યા</th>
+              <th class="border border-black p-1 w-[8.5%]">કેટલા વાગે પહોંચ્યા</th>
+              <th class="border border-black p-1 w-[11%]">સાધન નં.</th>
+              <th class="border border-black p-1 w-[6%]">કિ. મી.</th>
+              <th class="border border-black p-1 w-[6%]">ટકા વારી</th>
+              <th class="border border-black p-1 w-[8.5%]">ભાડુ</th>
+              <th class="border border-black p-1 w-[8.5%]">ભથ્થુ</th>
+              <th class="border border-black p-1 w-[9%] bg-slate-300">કુલ</th>
+              <th class="border border-black p-1 w-8 no-print">ક્રિયા</th>
+            </tr>
+          </thead>
+          <tbody id="bailiff-tbody"></tbody>
+          <tfoot>
+            <tr class="bg-slate-200 font-bold text-sm">
+              <td colspan="6" class="border border-black p-1.5 text-right">કુલ સરવાળો (Total):</td>
+              <td id="bailiff-total-km" class="border border-black p-1.5 text-center">0</td>
+              <td id="bailiff-total-pct" class="border border-black p-1.5 text-center">-</td>
+              <td id="bailiff-total-fare" class="border border-black p-1.5 text-right">0.00</td>
+              <td id="bailiff-total-da" class="border border-black p-1.5 text-right">0.00</td>
+              <td id="bailiff-grand-total" class="border border-black p-1.5 text-right font-extrabold bg-slate-300">0.00</td>
+              <td class="border border-black no-print"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="pt-8 grid grid-cols-2 gap-8 text-center text-xs font-bold">
+      <div><p class="mb-8">તારીખ: _______________</p><p>તપાસનાર ક્લાર્ક ની સહી</p></div>
+      <div><p class="mb-8">સ્થળ: ગાંધીનગર</p><p>બેલીફની સહી</p></div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: COMBINED LANDSCAPE TA BILL -->
+  <section id="tab-ta" class="tab-content page-break print-container bg-white rounded-xl shadow-md border border-slate-300 p-3 sm:p-6 hidden space-y-3">
+    <div class="flex justify-between items-center border-b border-black pb-2">
+      <div>
+        <h2 class="text-sm font-bold">Travelling allowance Bill of the Establishment/Gazetted</h2>
+        <div class="flex flex-wrap gap-8 text-xs font-bold mt-1">
+          <div>*NAME : <span id="ta-emp-name" class="underline font-extrabold"></span></div>
+          <div>*DESIGNATION : <span class="underline">બેલીફ (Bailiff)</span></div>
+          <div>BASIC PAY : Rs. <span id="ta-emp-pay" class="underline"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-[11px] border-collapse border-2 border-black">
+        <thead>
+          <tr class="border-b border-black text-center font-bold bg-slate-100">
+            <th colspan="6" class="border border-black p-1">Particulars of Journeys and halts</th>
+            <th rowspan="3" class="border border-black p-1 w-[8%] align-bottom">Kind of<br>Journey<br>i.e. by Rail,<br>Steamer,<br>Road or<br>Trolley<br>7</th>
+            <th colspan="3" class="border border-black p-1">Railway / Road Fare</th>
+            <th colspan="2" class="border border-black p-1">Distance travelled by road / trolley</th>
+            <th colspan="2" class="border border-black p-1 bg-amber-50/60">Halts / Daily Allowance</th>
+            <th rowspan="3" class="border border-black p-1 w-[8%] align-bottom bg-amber-50/60">Purpose of<br>Journey<br>15</th>
+            <th rowspan="3" class="border border-black p-1 w-[8%] align-bottom bg-slate-200 font-extrabold">Total of<br>each line<br>16</th>
+          </tr>
+          <tr class="border-b border-black text-center font-semibold">
+            <th colspan="3" class="border border-black p-1">Departure</th>
+            <th colspan="3" class="border border-black p-1">Arrival</th>
+            <th rowspan="2" class="border border-black p-1 w-[3%] align-bottom">Class<br>8</th>
+            <th rowspan="2" class="border border-black p-1 w-[4%] align-bottom">No. of<br>Fares<br>9</th>
+            <th rowspan="2" class="border border-black p-1 w-[6%] align-bottom">Amount<br>10</th>
+            <th rowspan="2" class="border border-black p-1 w-[5%] align-bottom">Ordinary<br>rates<br>11</th>
+            <th rowspan="2" class="border border-black p-1 w-[3%] align-bottom">Other<br>rates<br>12</th>
+            <th rowspan="2" class="border border-black p-1 w-[4.5%] align-bottom bg-amber-50/60">D.A. %<br>13</th>
+            <th rowspan="2" class="border border-black p-1 w-[6%] align-bottom bg-amber-50/60">D.A. Rs.<br>14</th>
+          </tr>
+          <tr class="border-b-2 border-black font-semibold text-center">
+            <th class="border border-black p-1 w-[9%]"><span class="whitespace-nowrap">Station</span><br>1</th>
+            <th class="border border-black p-1 w-[6.5%]">Date<br>2</th>
+            <th class="border border-black p-1 w-[4.5%]">Hour<br>3</th>
+            <th class="border border-black p-1 w-[9%]"><span class="whitespace-nowrap">Station</span><br>4</th>
+            <th class="border border-black p-1 w-[6.5%]">Date<br>5</th>
+            <th class="border border-black p-1 w-[4.5%]">Hour<br>6</th>
+          </tr>
+        </thead>
+        <tbody id="ta-combined-tbody"></tbody>
+        <tfoot>
+          <tr class="bg-slate-200 font-extrabold text-xs border-t-2 border-black">
+            <td colspan="7" class="border border-black p-1.5 text-right">કુલ સરવાળો (Total):</td>
+            <td class="border border-black p-1.5 text-center">-</td>
+            <td class="border border-black p-1.5 text-center">-</td>
+            <td id="ta-sum-fare" class="border border-black p-1.5 text-right">0.00</td>
+            <td id="ta-sum-km" class="border border-black p-1.5 text-center">0</td>
+            <td class="border border-black p-1.5 text-center">-</td>
+            <td id="ta-sum-pct" class="border border-black p-1.5 text-center bg-amber-100/70">0%</td>
+            <td id="ta-sum-da" class="border border-black p-1.5 text-right bg-amber-100/70">0.00</td>
+            <td class="border border-black p-1.5 text-center">-</td>
+            <td id="ta-sum-grand" class="border border-black p-1.5 text-right bg-slate-300 text-sm">0.00</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="pt-1 text-[10px] leading-tight">
+      <p>*In the case of Gazetted Government Servant | Note: (1) In the case of Non-Gazetted Establishment similar particular of Name, Designation. (2) Please See, G.R.F.D., No. TJN-1071-2514-GH, Dated 15th June, 1971.</p>
+    </div>
+  </section>
+
+  <!-- PAGE 3: CERTIFICATE PAGE -->
+  <section id="tab-cert" class="tab-content page-break print-container bg-white rounded-xl shadow-md border border-slate-300 p-4 sm:p-8 hidden space-y-2">
+    <div class="space-y-1.5 text-xs font-semibold">
+      <div class="flex items-center"><span class="font-bold text-sm">Government Servant For the Month of</span><span id="cert-month-disp" class="pdf-no-line flex-1 ml-2 px-2 font-bold"></span></div>
+      <div class="flex items-center"><span class="w-16">Pay</span><span id="cert-pay-disp" class="pdf-no-line w-48 text-center font-bold"></span><span class="ml-1 font-bold">₹</span></div>
+      <div class="flex items-center"><span class="w-16">P. T. A.</span><span class="border-b border-black w-48"></span></div>
+      <div class="flex items-center"><span class="w-16">C. A.</span><span class="border-b border-black w-48"></span><span class="ml-4 font-bold">Head Quarter :</span><span class="pdf-no-line w-40 text-center font-bold ml-1">ગાંધીનગર</span></div>
+    </div>
+
+    <div class="border-2 border-black mt-2">
+      <table class="w-full text-[11px] border-collapse border-b-2 border-black text-center">
+        <thead>
+          <tr>
+            <th colspan="3" class="border border-black p-1">Distance travelled by road or by trolley</th>
+            <th rowspan="3" class="border border-black p-1 w-[14%]">No. of days<br>for which<br>daily<br>allowance<br>is claimed</th>
+            <th rowspan="3" class="border border-black p-1 w-[14%]">Purpose of<br>journey/<br>Halt</th>
+            <th rowspan="3" colspan="2" class="border border-black p-1 w-[15%]">Total of<br>each<br>column</th>
+            <th rowspan="3" class="border border-black p-1 w-[16%]">Remarks</th>
+          </tr>
+          <tr>
+            <th colspan="2" class="border border-black p-1">For which mileage is<br>admissible</th>
+            <th rowspan="2" class="border border-black p-1 w-[14%]">For which<br>daily<br>allowance is<br>admissible</th>
+          </tr>
+          <tr>
+            <th class="border border-black p-1 w-[13.5%]">At ordinary<br>rates</th>
+            <th class="border border-black p-1 w-[13.5%]">At other<br>rates</th>
+          </tr>
+          <tr class="font-bold border-t border-black bg-slate-50">
+            <td class="border border-black p-0.5">11</td><td class="border border-black p-0.5">12</td><td class="border border-black p-0.5">13</td><td class="border border-black p-0.5">14</td><td class="border border-black p-0.5">15</td><td colspan="2" class="border border-black p-0.5">16</td><td class="border border-black p-0.5">17</td>
+          </tr>
+          <tr class="font-bold border-t border-black text-[10px]">
+            <td class="border border-black"></td><td class="border border-black"></td><td class="border border-black text-xs">પ્રમાણપત્ર</td><td class="border border-black"></td><td class="border border-black"></td><td class="border border-black w-[10%]">₹</td><td class="border border-black w-[5%]">Ps.</td><td class="border border-black"></td>
+          </tr>
+        </thead>
+      </table>
+
+      <div class="col-11-17-grid min-h-[500px] p-4 sm:p-6 space-y-5 text-sm leading-relaxed font-semibold">
+        <div class="flex gap-3"><span class="font-extrabold border border-black rounded-full w-6 h-6 flex items-center justify-center shrink-0">૧</span><p>આથી પ્રમાણપત્ર આપવામાં આવે છે કે સદરહુ બિલનો હુકમથી આ અગાઉ આકારવામાં આવેલ નથી કે ચુકવવામાં આવેલ નથી.</p></div>
+        <div class="flex gap-3"><span class="font-extrabold border border-black rounded-full w-6 h-6 flex items-center justify-center shrink-0">૨</span><p>આથી પ્રમાણપત્ર આપવામાં આવે છે કે સદરહુ બિલમાં નિયમ મુજબ ભાડુ - ભથ્થુ આકારવામાં આવેલ છે.</p></div>
+        <div class="flex gap-3"><span class="font-extrabold border border-black rounded-full w-6 h-6 flex items-center justify-center shrink-0">૩</span><p>આથી પ્રમાણપત્ર આપવામાં આવેલ છે કે સદરહુ બિલમાં તથા કોલમમાં સરવાળો મેં જાતે તપાસેલ છે. અને તે બરાબર માલુમ પડેલ છે.</p></div>
+        <div class="flex gap-3"><span class="font-extrabold border border-black rounded-full w-6 h-6 flex items-center justify-center shrink-0">૪</span><p>આથી પ્રમાણપત્ર આપવામાં આવે છે કે સદરહુ બિલમાં દર્શાવેલ તમામ એન્ટ્રીઓની નાજરશ્રીએ બેલીફ ડાયરી સાથે ચકાસેલ છે.</p></div>
+        <div class="flex gap-3">
+          <span class="font-extrabold border border-black rounded-full w-6 h-6 flex items-center justify-center shrink-0">૫</span>
+          <p><span id="cert-bailiff-name" class="underline font-extrabold"></span> ને માહે- <span id="cert-period" class="underline font-extrabold"></span> દરમિયાન કુલ <span id="cert-total-proc" class="underline font-extrabold px-1">0</span> પ્રોસેસ આવેલ છે જે પૈકી <span id="cert-served-proc" class="underline font-extrabold px-1">0</span> પ્રોસેસ બજવણી કરી તેમજ <span id="cert-unserved-proc" class="underline font-extrabold px-1">0</span> પ્રોસેસ વગર બજે રજુ કરેલ છે જે બજવણીની ટકાવારી <span id="cert-pct-proc" class="underline font-extrabold px-1">0%</span> થાય છે.</p>
+        </div>
+        <div class="flex gap-3"><span class="font-extrabold border border-black rounded-full w-6 h-6 flex items-center justify-center shrink-0">૬</span><p>આથી પ્રમાણપત્ર આપવામાં આવે છે કે સદરહુ કર્મચારીએ ૮ (આઠ) કિલોમીટર થી વધુ મુસાફરી કરેલ છે. જેથી તેઓને બિલ મળવા પાત્ર થાય છે.</p></div>
+      </div>
+    </div>
+    <div class="text-[10px] pt-1">No. TJN/1071/4774/GH, dated 24th January, 1974.</div>
+  </section>
+
+  <!-- PAGE 4: CLOSING SUMMARY, STAMP & SUB-TREASURY -->
+  <section id="tab-closing" class="tab-content page-break print-container bg-white rounded-xl shadow-md border border-slate-300 p-2 sm:p-4 hidden">
+    <div class="grid grid-cols-2 border-2 border-black text-xs">
+      <!-- LEFT HALF -->
+      <div class="border-r-2 border-black flex flex-col justify-between">
+        <div class="p-1.5 space-y-2 border-b border-black">
+          <p class="text-[11px] leading-relaxed text-justify">CERTIFIED that the facts mentioned in the T.A. Bill are true and that the claims made in this T.A. Bill are correct, on the basis of the assumptions referred to in G. R. F. D. No. TJN-1071/2514/GH, dated 15th June, 1971 as amended from time to time.</p>
+          <div class="text-right pt-6 pr-2 font-bold">(Government Servant)</div>
+        </div>
+        <div class="p-1.5 space-y-1.5 border-b border-black">
+          <div>PASSED for Rs. (In words) : <input type="text" id="passed-words" autocomplete="off" class="underline-input border-b border-black w-full font-bold mt-1"></div>
+          <div class="flex justify-between pt-3"><span>Dated ______________ 202</span><span class="font-bold pr-4">Head of Office.</span></div>
+          <div class="text-right pt-6 pr-4 font-bold">(Controlling Officer.)</div>
+        </div>
+        <div class="p-1.5 space-y-2 border-b border-black">
+          <div>Pay Rupees. (in words and figures) <input type="text" id="pay-words-fig" autocomplete="off" class="underline-input border-b border-black w-full font-bold mt-1"></div>
+          <div class="flex justify-between items-end pt-5">
+            <span>Date ______________</span>
+            <div class="text-center"><p class="border-b border-black pb-0.5 font-semibold">Accountant/Treasury Officer/P.A.O.</p><p class="font-semibold pt-0.5">Sub-Treasury Officer.</p></div>
+          </div>
+        </div>
+        <div class="p-1.5 space-y-1">
+          <div class="flex justify-between"><span>*From ____________________</span><span>Sub-Treasury</span></div>
+          <div>Examined and entered</div>
+          <div>Accountant.</div>
+          <div>Dated ______________ 202</div>
+          <div class="flex justify-between pt-1"><span>Incorporated in the District Accounts on</span><span class="font-bold pr-4">Accountant.</span></div>
+        </div>
+      </div>
+
+      <!-- RIGHT HALF -->
+      <div class="flex flex-col justify-between">
+        <table class="w-full border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-black"><th class="p-1.5 w-[72%]"></th><th class="border-l border-black p-1 text-center w-[18%]">₹</th><th class="border-l border-black p-1 text-center w-[10%]">Ps.</th></tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-slate-300"><td class="p-1.5">Railway and Steamer Fare (Col. 10)</td><td id="close-col10-rs" class="border-l border-black p-1.5 text-right font-bold">0</td><td class="border-l border-black p-1.5 text-center">00</td></tr>
+            <tr class="border-b border-slate-300"><td class="p-1.5">Road Mileage Kmts by road at <span id="close-rate-disp" class="font-bold underline">2.50</span> paise per Kms (Cols., 11 and 12)</td><td class="border-l border-black p-1.5"></td><td class="border-l border-black p-1.5"></td></tr>
+            <tr class="border-b border-slate-300"><td class="p-1.5">Days for which daily Allowance is "Claimed" (Col. 14)</td><td id="close-col14-rs" class="border-l border-black p-1.5 text-right font-bold">0</td><td class="border-l border-black p-1.5 text-center">00</td></tr>
+            <tr class="border-b border-black"><td class="p-1.5">Incidental expenses____________________</td><td class="border-l border-black p-1.5"></td><td class="border-l border-black p-1.5"></td></tr>
+            <tr class="border-b border-black font-bold"><td class="p-1.5 flex justify-between"><span><i>Deduct</i> :</span><span>Total :</span></td><td id="close-total-rs" class="border-l border-black p-1.5 text-right">0</td><td class="border-l border-black p-1.5 text-center">00</td></tr>
+            <tr class="border-b border-slate-300"><td class="p-1.5">1. Amount of T. A. advance on transfer/tour</td><td class="border-l border-black p-1.5 text-right">0</td><td class="border-l border-black p-1.5 text-center">00</td></tr>
+            <tr class="border-b border-black"><td class="p-1.5">2. Single/Double P.T.A. for ( &nbsp;&nbsp;&nbsp;&nbsp; ) days G.C.S.R. 20, 21, 22, 24</td><td class="border-l border-black p-1.5"></td><td class="border-l border-black p-1.5"></td></tr>
+            <tr class="border-b border-black font-extrabold bg-slate-100"><td class="p-1.5 text-right">Net Claimed ...</td><td id="close-net-rs" class="border-l border-black p-1.5 text-right text-sm">0</td><td class="border-l border-black p-1.5 text-center">00</td></tr>
+            <tr class="border-b-2 border-black text-[11px]"><td class="p-1 font-semibold">(For the use of Gazetted Government Servants only)</td><td class="border-l border-black"></td><td class="border-l border-black"></td></tr>
+          </tbody>
+        </table>
+
+        <div class="p-1.5 space-y-1.5 border-b-2 border-black">
+          <div class="text-right font-semibold">Received Payment</div>
+          <div class="flex items-center justify-between">
+            <div class="pt-4">Signature of officer who travelled</div>
+            <div class="w-14 h-16 border-2 border-black flex items-center justify-center font-bold text-xs">STAMP</div>
+          </div>
+          <div class="flex justify-between items-end pt-2 text-[11px]">
+            <div>Office<br>Memo</div>
+            <div class="text-right"><p>Cheque to be made payable to the Order of_______________</p><p class="text-center">(Name of Bankers)</p></div>
+          </div>
+        </div>
+
+        <div>
+          <table class="w-full border-collapse text-xs">
+            <thead><tr class="border-b border-black"><th class="p-1 w-[72%]"></th><th class="border-l border-black p-1 text-center w-[18%]">₹</th><th class="border-l border-black p-1 text-center w-[10%]">Ps.</th></tr></thead>
+            <tbody>
+              <tr class="border-b border-slate-300"><td class="p-1">Allotment for 202 &nbsp;&nbsp; - 202</td><td class="border-l border-black p-1.5"></td><td class="border-l border-black p-1.5"></td></tr>
+              <tr class="border-b border-slate-300"><td class="p-1">Expenditure including this bill</td><td class="border-l border-black p-1.5"></td><td class="border-l border-black p-1.5"></td></tr>
+              <tr class="border-b border-black"><td class="p-1">Balance ...</td><td class="border-l border-black p-1.5"></td><td class="border-l border-black p-1.5"></td></tr>
+            </tbody>
+          </table>
+          <div class="p-1.5 pt-2 flex justify-between font-bold text-xs"><span>Passed for Rupees.</span><span>Controlling Officer.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="text-[10px] pt-1">*To be filled up when payable from sub-Treasury</div>
+  </section>
+
+  <!-- PAGE 5: FORM G.T.R. No. 35 (OUTER) -->
+  <section id="tab-gtr" class="tab-content page-break print-container bg-white rounded-xl shadow-md border border-slate-300 p-4 sm:p-8 hidden space-y-3">
+    <div class="text-xs leading-snug">
+      <div class="flex justify-between font-bold"><span>(G.P.V.)-1036-2,00,000-6-2017 A4* YP-BI</span><span>Outer General 24 & 27 e.</span></div>
+      <div class="font-bold text-sm mt-0.5">ના.વિ.ના પત્ર ક્રમાંક : તજર-૧૦૨૦૦૪ ૧૨૨૬-ઝ.ઓ.૯૧ (૨૦૦૫) તા. ૨૯-૧-૨૦૦૫.</div>
+    </div>
+    <div class="text-center space-y-1">
+      <h2 class="text-lg font-extrabold">FORM G. T. R. No. 35</h2>
+      <p class="text-xs font-semibold">(See Rule 169 and 186)</p>
+      <div class="flex justify-end text-xs font-bold"><span>Bill Register No.</span><input type="text" id="bill-reg-no" autocomplete="off" class="underline-input border-b border-black w-32 ml-1 text-center"></div>
+      <div class="text-left text-xs font-semibold">Travelling Allowance Bill of the Establishment/Gazetted Government Servants. Office of the <input type="text" value="Principal Civil Judge Court, Gandhinagar" autocomplete="off" class="pdf-no-line font-bold w-72 px-1"></div>
+    </div>
+    <div class="border-t-2 border-b-2 border-black py-2 space-y-1.5 text-xs">
+      <div class="text-center font-bold underline">(For Use in Treasury)</div>
+      <div><span class="font-semibold">Name of the Treasury :</span> <input type="text" id="treasury-name" value="District Treasury Office, Gandhinagar" autocomplete="off" class="pdf-no-line w-72 px-1 font-bold"></div>
+      <div class="grid grid-cols-3 gap-2 pt-1"><div>Bill Transit Reg. Sr. No. _______ Date _______</div><div class="text-center">Token No. _______</div><div class="text-right">Date _______</div></div>
+    </div>
+    <div class="space-y-2 text-xs">
+      <div class="flex justify-between"><span class="w-1/3"></span><span class="font-bold underline text-center w-1/3">COMPUTER INPUT DATA</span><span class="text-right w-1/3">(To be filled in by Treasury)</span></div>
+      <div class="grid grid-cols-2 gap-4 items-center">
+        <div class="flex justify-between pr-8"><span class="font-semibold">1. District</span><div><input type="text" value="0" class="char-box"><input type="text" value="7" class="char-box"></div></div>
+        <div class="flex justify-between"><span class="font-semibold">2. Month & Year / 3. Voucher No.</span><div><input type="text" class="char-box"><input type="text" class="char-box"><input type="text" class="char-box"><input type="text" class="char-box"></div></div>
+      </div>
+      <div class="grid grid-cols-12 gap-3 pt-1">
+        <div class="col-span-5 space-y-1 border-t border-black pt-1">
+          <div class="flex justify-between"><span>4. Class of Expenditure</span><input type="text" class="char-box"></div>
+          <div class="flex justify-between"><span>5. Fund</span><input type="text" class="char-box"></div>
+          <div class="flex justify-between"><span>6. Drawing Officer</span><div><input type="text" class="char-box"><input type="text" class="char-box"><input type="text" class="char-box"></div></div>
+          <div class="flex justify-between"><span>7. Demand No.</span><div><input type="text" class="char-box"><input type="text" class="char-box"><input type="text" class="char-box"></div></div>
+          <div class="flex justify-between"><span>8. Type of Budget</span><input type="text" class="char-box"></div>
+          <div class="flex justify-between"><span>9. Scheme No.</span><div><input type="text" class="char-box"><input type="text" class="char-box"><input type="text" class="char-box"><input type="text" class="char-box"><input type="text" class="char-box"></div></div>
+          <div class="flex justify-between pt-2"><span>Detailed Head</span><div><input type="text" value="0" class="char-box"><input type="text" value="0" class="char-box"></div></div>
+        </div>
+        <div class="col-span-7">
+          <table class="w-full border-collapse border-2 border-black text-xs">
+            <thead>
+              <tr class="font-bold text-center border-b border-black">
+                <th class="border border-black p-1">Budget Code</th><th class="border border-black p-1">Object</th><th colspan="5" class="border border-black p-1">EDP Code</th><th class="border border-black p-1 w-24">Rs.</th><th class="border border-black p-1 w-10">Ps.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-black h-9"><td class="border border-black text-center">0105</td><td class="border border-black p-1">Leave Travel Concession (Net)</td><td class="edp-cell">0</td><td class="edp-cell">0</td><td class="edp-cell">1</td><td class="edp-cell">0</td><td class="edp-cell">5</td><td class="border border-black p-1"></td><td class="border border-black p-1"></td></tr>
+              <tr class="border-b border-black h-9 font-bold"><td class="border border-black text-center">1100</td><td class="border border-black p-1">Domestic Travel Expenses (Net)</td><td class="edp-cell">1</td><td class="edp-cell">1</td><td class="edp-cell">0</td><td class="edp-cell">0</td><td class="edp-cell">+</td><td id="gtr-dom-rs" class="border border-black p-1 text-right text-sm font-extrabold">0</td><td class="border border-black p-1 text-center">00</td></tr>
+              <tr class="border-b border-black h-9"><td class="border border-black text-center">1200</td><td class="border border-black p-1">Foreign Travel Exp. (Net)</td><td class="edp-cell">1</td><td class="edp-cell">2</td><td class="edp-cell">0</td><td class="edp-cell">0</td><td class="edp-cell">+</td><td class="border border-black p-1"></td><td class="border border-black p-1"></td></tr>
+              <tr class="h-9"><td class="border border-black text-center">1100</td><td class="border border-black p-1">T.A./D.A. to non Official Members</td><td class="edp-cell">1</td><td class="edp-cell">1</td><td class="edp-cell">0</td><td class="edp-cell">2</td><td class="edp-cell">+</td><td class="border border-black p-1"></td><td class="border border-black p-1"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="pt-3 space-y-2 text-xs">
+      <div class="text-center font-bold underline">For Use in A. G.'s OFFICE</div>
+      <div>Admitted for Rs. ____________________ | Objected for Rs. ____________________</div>
+      <div class="pt-4 flex justify-between font-bold"><span>AUDITOR</span><span>S. O.</span><span>G. O.</span></div>
+    </div>
+  </section>
+
+  <!-- SAVED BILLS TAB -->
+  <section id="tab-saved" class="tab-content no-print bg-white rounded-xl shadow-md border border-slate-200 p-4 hidden space-y-4">
+    <div class="flex justify-between items-center border-b pb-2">
+      <h2 class="text-lg font-bold">સેવ કરેલા તમામ બિલ</h2>
+      <button onclick="syncFromGoogleSheet(false)" class="bg-sky-700 hover:bg-sky-800 text-white rounded-lg px-3 py-1.5 text-xs font-bold shadow flex items-center gap-1">
+        <span>🔄</span> <span>ગૂગલ શીટમાંથી તાજા રેકોર્ડ લાવો</span>
+      </button>
+    </div>
+    <div class="flex flex-wrap gap-2 items-center">
+      <input id="saved-search" type="search" oninput="renderSavedBillsUI()" placeholder="નામ / મહિનો / તારીખથી શોધો..." class="border rounded-lg px-3 py-2 text-sm flex-1 min-w-[220px]">
+    </div>
+    <p id="sync-status" class="text-xs text-slate-500 font-semibold"></p>
+    <div id="saved-bills-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+  </section>
+
+</main>
+
+<script>
+let dayCounter = 0, currentBillId = null;
+
+// તમારી Google Apps Script Web App લિંક:
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBCW2JHltXHmRceZ345Z6OTGgAkbXD3MX2TJYOrSKg0GUdQGM9FMYrwwFn1NafVbRa/exec";
+
+// પેજ ખૂલતાં જ હંમેશા ફ્રેશ ફોર્મ શરૂ કરવું અને Google Sheet માંથી ઓટોમેટિક બિલ લાવી લેવા
+// Fresh form only initializes once on DOMContentLoaded
+
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+    initFreshPageEveryTime();
+    syncFromGoogleSheet(true); // background silent auto-sync
+  } catch (error) {
+    console.error("પેજ શરૂ કરવામાં સમસ્યા:", error);
+  }
+});
+
+function initFreshPageEveryTime() {
+  currentBillId = null;
+  dayCounter = 0;
+
+  const gujMonths = ["જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઓગસ્ટ", "સપ્ટેમ્બર", "ઓક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"];
+  const now = new Date();
+  const currentMonth = gujMonths[now.getMonth()] + "-" + now.getFullYear();
+
+  const bNameEl = document.getElementById('bailiff-name');
+  if (bNameEl) bNameEl.value = "";
+
+  const fMEl = document.getElementById('from-month');
+  if (fMEl) fMEl.value = currentMonth;
+
+  const tMEl = document.getElementById('to-month');
+  if (tMEl) tMEl.value = currentMonth;
+
+  const payEl = document.getElementById('basic-pay');
+  if (payEl) payEl.value = "";
+
+  const procTot = document.getElementById('proc-total');
+  if (procTot) procTot.value = "0";
+
+  const procSrv = document.getElementById('proc-served');
+  if (procSrv) procSrv.value = "0";
+
+  const tbody = document.getElementById('bailiff-tbody');
+  if (tbody) tbody.innerHTML = "";
+
+  const todayStr = now.toISOString().split('T')[0];
+  addNewDayGroup(todayStr, "30", null, []);
+
+  calcProcessPct();
+  recalculateAll();
+  switchTab('bailiff');
+}
+
+function switchTab(tabId) {
+  try {
+    document.body.classList.remove('print-all-mode');
+    
+    // Hide all sections
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+    
+    // Reset all tab button styles
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      if (btn.id === 'tab-btn-saved') {
+        btn.className = "tab-btn px-2.5 py-2 text-xs font-bold rounded-lg bg-amber-950/60 text-amber-300 border border-amber-500/50 hover:bg-amber-900/70 flex items-center justify-center gap-1 cursor-pointer transition select-none";
+      } else {
+        btn.className = "tab-btn px-2.5 py-2 text-xs font-bold rounded-lg bg-slate-700 text-slate-200 hover:bg-slate-600 flex items-center justify-center cursor-pointer transition select-none";
+      }
+    });
+
+    // Activate selected section
+    const targetSection = document.getElementById(`tab-${tabId}`);
+    if (targetSection) {
+      targetSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Highlight active button
+    const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+    if (activeBtn) {
+      if (tabId === 'saved') {
+        activeBtn.className = "tab-btn px-2.5 py-2 text-xs font-black rounded-lg bg-amber-500 text-slate-950 shadow-md border-2 border-white flex items-center justify-center gap-1 cursor-pointer transition select-none";
+      } else {
+        activeBtn.className = "tab-btn px-2.5 py-2 text-xs font-black rounded-lg bg-sky-600 text-white shadow-md border-2 border-white flex items-center justify-center cursor-pointer transition select-none";
+      }
+    }
+
+    // Refresh data
+    if (tabId === 'saved') {
+      renderSavedBillsUI();
+      syncFromGoogleSheet(false);
+    } else {
+      syncAllForms();
+    }
+  } catch (err) {
+    console.error("switchTab error:", err);
+  }
+}
+
+function syncPrintMirrors() {
+  document.querySelectorAll('#tab-bailiff table tr').forEach(row => {
+    row.querySelectorAll('input, select').forEach(el => {
+      let span = el.nextElementSibling;
+      if (!span || !span.classList.contains('print-mirror')) {
+        span = document.createElement('span');
+        span.className = 'print-mirror hidden print:inline-block w-full text-center';
+        el.parentNode.insertBefore(span, el.nextSibling);
+      }
+      if (el.type === 'date') {
+        span.textContent = el.value ? formatDateDDMMYYYY(el.value) : '';
+      } else if (el.tagName === 'SELECT') {
+        span.textContent = el.value === '0' ? '0%' : (el.value ? el.value + '%' : '-');
+      } else {
+        span.textContent = el.value || '';
+      }
+    });
+  });
+}
+
+window.addEventListener('beforeprint', () => {
+  syncAllForms();
+  syncPrintMirrors();
+});
+
+function getSafePdfFileName() {
+  const name = (document.getElementById('bailiff-name')?.value || 'Bailiff_Bill').trim();
+  const month = (document.getElementById('from-month')?.value || '').trim();
+  const raw = [name, month, 'TA_Bill'].filter(Boolean).join('_').replace(/[^\w\u0A80-\u0AFF-]+/g, '_');
+  return (raw || 'Bailiff_TA_Bill') + '.pdf';
+}
+
+async function shareOrDownloadFivePagePdf() {
+  const btn = document.querySelector('button[onclick="shareOrDownloadFivePagePdf()"]');
+  if (btn) { btn.disabled = true; btn.textContent = 'PDF બને છે...'; }
+  try {
+    syncAllForms();
+    syncPrintMirrors();
+    const base64 = await createFivePagePdfBase64();
+    const fileName = getSafePdfFileName();
+    if (window.AndroidBridge && typeof window.AndroidBridge.sharePdfBase64 === 'function') {
+      window.AndroidBridge.sharePdfBase64(base64, fileName);
+      return;
+    }
+    const byteChars = atob(base64);
+    const byteNums = new Array(byteChars.length);
+    for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
+    const blob = new Blob([new Uint8Array(byteNums)], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  } catch (e) {
+    alert('PDF બનાવવામાં સમસ્યા: ' + (e && e.message ? e.message : e));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '📤 PDF શેર / સેવ'; }
+  }
+}
+
+async function printAllPages() {
+  syncAllForms();
+  syncPrintMirrors();
+  if (window.AndroidBridge && typeof window.AndroidBridge.printPdfBase64 === 'function') {
+    const btn = document.querySelector('button[onclick="printAllPages()"]');
+    if (btn) { btn.disabled = true; btn.textContent = 'પ્રિન્ટ તૈયાર થાય છે...'; }
+    try {
+      const base64 = await createFivePagePdfBase64();
+      window.AndroidBridge.printPdfBase64(base64, getSafePdfFileName());
+    } catch (e) {
+      document.getElementById('page-orientation-style').innerHTML = '';
+      document.body.classList.add('print-all-mode');
+      window.AndroidBridge.printWebView('Bailiff_Bill_5_Pages', false);
+      setTimeout(() => document.body.classList.remove('print-all-mode'), 2000);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '🖨️ બધા 5 પેજ પ્રિન્ટ'; }
+    }
+    return;
+  }
+  document.getElementById('page-orientation-style').innerHTML = '';
+  document.body.classList.add('print-all-mode');
+  window.print();
+  setTimeout(() => document.body.classList.remove('print-all-mode'), 1000);
+}
+
+function printLandscapeCombined() {
+  switchTab('ta');
+  syncPrintMirrors();
+  document.getElementById('page-orientation-style').innerHTML = `@page { size: A4 landscape; margin: 6mm; }`;
+  if (window.AndroidBridge && typeof window.AndroidBridge.printWebView === 'function') {
+    setTimeout(() => window.AndroidBridge.printWebView('Bailiff_TA_Page2_Landscape', true), 150);
+    return;
+  }
+  window.print();
+}
+
+function printPortraitPage() {
+  const active = document.querySelector('.tab-content:not(.hidden)');
+  if (active && active.id === 'tab-ta') { printLandscapeCombined(); return; }
+  syncPrintMirrors();
+  document.getElementById('page-orientation-style').innerHTML = `@page { size: A4 portrait; margin: 8mm; }`;
+  document.body.classList.remove('print-all-mode');
+  if (window.AndroidBridge && typeof window.AndroidBridge.printWebView === 'function') {
+    setTimeout(() => window.AndroidBridge.printWebView('Bailiff_Bill_Page', false), 150);
+    return;
+  }
+  window.print();
+}
+
+function calcProcessPct() {
+  const total = parseInt(document.getElementById('proc-total').value) || 0;
+  const served = parseInt(document.getElementById('proc-served').value) || 0;
+  const unserved = Math.max(0, total - served);
+  const pct = total > 0 ? Math.round((served / total) * 100) : 0;
+  document.getElementById('proc-unserved-disp').innerText = unserved;
+  document.getElementById('proc-pct-disp').innerText = pct + "%";
+  document.getElementById('cert-total-proc').innerText = total;
+  document.getElementById('cert-served-proc').innerText = served;
+  document.getElementById('cert-unserved-proc').innerText = unserved;
+  document.getElementById('cert-pct-proc').innerText = pct + "%";
+}
+
+function addNewDayGroup(dateStr = "", pct = "30", customDa = null, journeys = []) {
+  dayCounter++;
+  const dayId = `day-${dayCounter}`;
+  const tbody = document.getElementById('bailiff-tbody');
+  const fullDa = parseFloat(document.getElementById('full-da-rate').value) || 300;
+  const calcDa = customDa !== null && customDa !== '' ? (parseFloat(customDa) || 0) : Math.round((fullDa * (parseInt(pct, 10) || 0)) / 100);
+
+  const allowanceTr = document.createElement('tr');
+  allowanceTr.id = `${dayId}-allowance`;
+  allowanceTr.dataset.dayid = dayId;
+  allowanceTr.className = "bg-amber-50/70 font-bold border-b-2 border-black";
+  allowanceTr.innerHTML = `
+    <td colspan="7" class="border border-black p-1 text-left">
+      <div class="flex items-center justify-between">
+        <div class="flex gap-1 no-print">
+          <button type="button" onclick="addJourneyRow('${dayId}')" class="bg-sky-100 text-sky-900 px-2 py-0.5 rounded text-[11px] font-bold hover:bg-sky-200">+ ગામ ઉમેરો</button>
+          <button type="button" onclick="addReturnGandhinagar('${dayId}')" class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded text-[11px] font-bold hover:bg-emerald-200">↩ રિટર્ન ગાંધીનગર</button>
+        </div>
+        <span class="text-[11px] font-bold ml-auto pr-1">દૈનિક ભથ્થું (D.A.):</span>
+      </div>
+    </td>
+    <td class="border border-black p-1">
+      <select onchange="onPctChange(this)" class="day-pct w-full text-center font-bold bg-transparent">
+        <option value="0" ${pct=="0"?"selected":""}>0%</option>
+        <option value="30" ${pct=="30"?"selected":""}>30%</option>
+        <option value="50" ${pct=="50"?"selected":""}>50%</option>
+        <option value="70" ${pct=="70"?"selected":""}>70%</option>
+        <option value="100" ${pct=="100"?"selected":""}>100%</option>
+      </select>
+    </td>
+    <td class="border border-black p-1 text-center">-</td>
+    <td class="border border-black p-1"><input type="number" value="${calcDa}" oninput="recalculateAll()" autocomplete="off" class="day-da-input w-full text-right font-bold bg-transparent"></td>
+    <td class="border border-black p-1 text-right font-extrabold day-da-total">${calcDa.toFixed(2)}</td>
+    <td class="border border-black p-1 text-center no-print"><button onclick="removeEntireDay('${dayId}')" class="text-rose-600 font-bold">✕</button></td>`;
+  tbody.appendChild(allowanceTr);
+
+  if (journeys.length > 0) {
+    journeys.forEach((j, idx) => addJourneyRow(dayId, j.from, j.out, j.to, j.in, j.veh, j.km, idx === 0 ? dateStr : ""));
+  } else {
+    addJourneyRow(dayId, "ગાંધીનગર", "10:00", "", "", "મોટર સાઈકલ", "", dateStr);
+  }
+  recalculateAll();
+}
+
+function addJourneyRow(dayId, from="", outTime="", to="", inTime="", veh="મોટર સાઈકલ", km="", dateVal="") {
+  const allowanceRow = document.getElementById(`${dayId}-allowance`);
+  const existingRows = document.querySelectorAll(`.${dayId}-row`);
+  const isFirst = existingRows.length === 0;
+  if (!from && existingRows.length > 0) {
+    const lastRow = existingRows[existingRows.length - 1];
+    from = lastRow.querySelector('.to-input').value || "";
+    outTime = lastRow.querySelector('.in-input').value || "";
+  }
+  const tr = document.createElement('tr');
+  tr.className = `journey-row ${dayId}-row`;
+  tr.innerHTML = `
+    <td class="border border-black p-1 text-center font-bold">${isFirst ? `<input type="date" value="${dateVal}" onchange="recalculateAll()" autocomplete="off" class="day-date w-full text-center font-bold bg-transparent">` : ''}</td>
+    <td class="border border-black p-1"><input type="text" list="village-list" value="${from}" oninput="recalculateAll()" autocomplete="off" class="from-input w-full px-1"></td>
+    <td class="border border-black p-1"><input type="time" value="${outTime}" oninput="recalculateAll()" autocomplete="off" class="out-input w-full text-center"></td>
+    <td class="border border-black p-1"><input type="text" list="village-list" value="${to}" oninput="recalculateAll()" autocomplete="off" class="to-input w-full px-1"></td>
+    <td class="border border-black p-1"><input type="time" value="${inTime}" oninput="recalculateAll()" autocomplete="off" class="in-input w-full text-center"></td>
+    <td class="border border-black p-1"><input type="text" value="${veh}" oninput="recalculateAll()" autocomplete="off" class="veh-input w-full text-center"></td>
+    <td class="border border-black p-1"><input type="number" value="${km}" oninput="recalculateAll()" autocomplete="off" class="km-input w-full text-center font-bold bg-yellow-50"></td>
+    <td class="border border-black p-1"></td>
+    <td class="border border-black p-1 text-right font-bold fare-cell"></td>
+    <td class="border border-black p-1"></td>
+    <td class="border border-black p-1 text-right font-bold total-cell"></td>
+    <td class="border border-black p-1 text-center no-print"><button onclick="removeJourneyRow(this, '${dayId}')" class="text-slate-400 hover:text-rose-600 font-bold">✕</button></td>`;
+  allowanceRow.parentNode.insertBefore(tr, allowanceRow);
+  recalculateAll();
+}
+
+function addReturnGandhinagar(dayId) {
+  const rows = document.querySelectorAll(`.${dayId}-row`);
+  let lastVillage = "", lastTime = "17:00";
+  if (rows.length > 0) {
+    const last = rows[rows.length - 1];
+    lastVillage = last.querySelector('.to-input').value;
+    lastTime = last.querySelector('.in-input').value || "17:00";
+  }
+  addJourneyRow(dayId, lastVillage, lastTime, "ગાંધીનગર", "18:00", "મોટર સાઈકલ", "");
+}
+
+function removeJourneyRow(btn, dayId) {
+  const rows = document.querySelectorAll(`.${dayId}-row`);
+  if (rows.length <= 1) { removeEntireDay(dayId); return; }
+  const row = btn.closest('tr');
+  const dateInput = row.querySelector('.day-date');
+  const savedDate = dateInput ? dateInput.value : (document.querySelector(`.${dayId}-row .day-date`)?.value || '');
+  const wasFirst = !!dateInput;
+  row.remove();
+  if (wasFirst) {
+    const newFirst = document.querySelector(`.${dayId}-row`);
+    if (newFirst) newFirst.cells[0].innerHTML = `<input type="date" value="${savedDate}" onchange="recalculateAll()" autocomplete="off" class="day-date w-full text-center font-bold bg-transparent">`;
+  }
+  recalculateAll();
+}
+
+function removeEntireDay(dayId) {
+  document.querySelectorAll(`.${dayId}-row`).forEach(r => r.remove());
+  document.getElementById(`${dayId}-allowance`)?.remove();
+  recalculateAll();
+}
+
+function onPctChange(selectEl) {
+  const fullDa = parseFloat(document.getElementById('full-da-rate').value) || 300;
+  const pct = parseInt(selectEl.value) || 0;
+  selectEl.closest('tr').querySelector('.day-da-input').value = Math.round((fullDa * pct) / 100);
+  recalculateAll();
+}
+
+function recalculateAll() {
+  const rate = parseFloat(document.getElementById('km-rate').value) || 2.5;
+  let totalKm = 0, totalFare = 0, totalDa = 0, totalPct = 0;
+  document.querySelectorAll('.journey-row').forEach(row => {
+    const km = parseFloat(row.querySelector('.km-input').value) || 0;
+    const fare = km * rate;
+    row.querySelector('.fare-cell').innerText = km > 0 ? fare.toFixed(2) : "";
+    row.querySelector('.total-cell').innerText = km > 0 ? fare.toFixed(2) : "";
+    totalKm += km; totalFare += fare;
+  });
+  document.querySelectorAll('tr[id$="-allowance"]').forEach(allowRow => {
+    const da = parseFloat(allowRow.querySelector('.day-da-input').value) || 0;
+    const pct = parseInt(allowRow.querySelector('.day-pct').value) || 0;
+    allowRow.querySelector('.day-da-total').innerText = da.toFixed(2);
+    totalDa += da; totalPct += pct;
+  });
+  const grand = totalFare + totalDa;
+  document.getElementById('bailiff-total-km').innerText = totalKm;
+  document.getElementById('bailiff-total-pct').innerText = "-";
+  document.getElementById('bailiff-total-fare').innerText = totalFare.toFixed(2);
+  document.getElementById('bailiff-total-da').innerText = totalDa.toFixed(2);
+  document.getElementById('bailiff-grand-total').innerText = grand.toFixed(2);
+  syncAllForms();
+}
+
+function syncAllForms() {
+  const bName = document.getElementById('bailiff-name').value || "____________________";
+  const fromM = document.getElementById('from-month').value || "";
+  const toM = document.getElementById('to-month').value || "";
+  const pay = document.getElementById('basic-pay').value || "";
+  const rate = parseFloat(document.getElementById('km-rate').value) || 2.5;
+  const totalKm = document.getElementById('bailiff-total-km').innerText;
+  const totalFare = parseFloat(document.getElementById('bailiff-total-fare').innerText) || 0;
+  const totalDa = parseFloat(document.getElementById('bailiff-total-da').innerText) || 0;
+  const grand = parseFloat(document.getElementById('bailiff-grand-total').innerText) || 0;
+
+  document.getElementById('gtr-dom-rs').innerText = Math.round(grand);
+  document.getElementById('ta-emp-name').innerText = bName;
+  document.getElementById('ta-emp-pay').innerText = pay;
+  document.getElementById('cert-month-disp').innerText = `${fromM} થી ${toM}`;
+  document.getElementById('cert-pay-disp').innerText = pay;
+  document.getElementById('cert-bailiff-name').innerText = bName;
+  document.getElementById('cert-period').innerText = `${fromM} થી ${toM}`;
+  calcProcessPct();
+
+  document.getElementById('close-col10-rs').innerText = Math.round(totalFare);
+  document.getElementById('close-rate-disp').innerText = rate.toFixed(2);
+  document.getElementById('close-col14-rs').innerText = Math.round(totalDa);
+  document.getElementById('close-total-rs').innerText = Math.round(grand);
+  document.getElementById('close-net-rs').innerText = Math.round(grand);
+  document.getElementById('pay-words-fig').value = `Rs. ${Math.round(grand)}/-`;
+
+  const taTbody = document.getElementById('ta-combined-tbody');
+  taTbody.innerHTML = "";
+  let totalPctSum = 0;
+
+  document.querySelectorAll('tr[id$="-allowance"]').forEach(allowRow => {
+    const dayId = allowRow.dataset.dayid;
+    const dateEl = document.querySelector(`.${dayId}-row .day-date`);
+    const rawDate = dateEl ? dateEl.value : "";
+    const dispDate = formatDateDDMMYYYY(rawDate);
+    document.querySelectorAll(`.${dayId}-row`).forEach((r, idx) => {
+      const from = r.querySelector('.from-input').value;
+      const outT = r.querySelector('.out-input').value;
+      const to = r.querySelector('.to-input').value;
+      const inT = r.querySelector('.in-input').value;
+      const veh = r.querySelector('.veh-input').value;
+      const km = parseFloat(r.querySelector('.km-input').value) || 0;
+      const fare = km * rate;
+      if (from || to || km > 0) {
+        taTbody.innerHTML += `
+          <tr class="border-b border-slate-400">
+            <td class="border border-black p-1 village-cell">${escapeHtml(from)}</td>
+            <td class="border border-black p-1 text-center">${idx===0?dispDate:',,'}</td>
+            <td class="border border-black p-1 text-center">${escapeHtml(outT)}</td>
+            <td class="border border-black p-1 village-cell">${escapeHtml(to)}</td>
+            <td class="border border-black p-1 text-center">${idx===0?dispDate:',,'}</td>
+            <td class="border border-black p-1 text-center">${escapeHtml(inT)}</td>
+            <td class="border border-black p-1 text-center">${idx===0?escapeHtml(veh):',,'}</td>
+            <td class="border border-black p-1 text-center font-bold">${km || ''}</td>
+            <td class="border border-black p-1 text-center">${idx===0?rate.toFixed(2):',,'}</td>
+            <td class="border border-black p-1 text-right font-bold">${fare.toFixed(2)}</td>
+            <td class="border border-black p-1 text-center font-bold">${km || ''}</td>
+            <td class="border border-black p-1 text-center">-</td>
+            <td class="border border-black p-1 text-center">-</td>
+            <td class="border border-black p-1 text-right">-</td>
+            <td class="border border-black p-1 text-center">પ્રોસેસ બજવણી</td>
+            <td class="border border-black p-1 text-right font-bold">${fare.toFixed(2)}</td>
+          </tr>`;
+      }
+    });
+    const da = parseFloat(allowRow.querySelector('.day-da-input').value) || 0;
+    const pct = parseInt(allowRow.querySelector('.day-pct').value) || 0;
+    totalPctSum += pct;
+    taTbody.innerHTML += `
+      <tr class="border-b-2 border-black font-bold bg-amber-50/60">
+        <td class="border border-black p-1" colspan="12">દૈનિક ભથ્થું (D.A.)</td>
+        <td class="border border-black p-1 text-center">${pct}%</td>
+        <td class="border border-black p-1 text-right">${da.toFixed(2)}</td>
+        <td class="border border-black p-1 text-center">પ્રોસેસ બજવણી</td>
+        <td class="border border-black p-1 text-right">${da.toFixed(2)}</td>
+      </tr>`;
+  });
+
+  document.getElementById('ta-sum-km').innerText = totalKm;
+  document.getElementById('ta-sum-fare').innerText = totalFare.toFixed(2);
+  document.getElementById('ta-sum-pct').innerText = "-";
+  document.getElementById('ta-sum-da').innerText = totalDa.toFixed(2);
+  document.getElementById('ta-sum-grand').innerText = grand.toFixed(2);
+}
+
+function collectBillObject() {
+  const rate = parseFloat(document.getElementById('km-rate').value) || 2.5;
+  const days = [];
+  document.querySelectorAll('tr[id$="-allowance"]').forEach(allowRow => {
+    const dayId = allowRow.dataset.dayid;
+    const dateEl = document.querySelector(`.${dayId}-row .day-date`);
+    const journeys = [];
+    document.querySelectorAll(`.${dayId}-row`).forEach(r => {
+      const km = parseFloat(r.querySelector('.km-input').value) || 0;
+      journeys.push({
+        date: r.querySelector('.day-date')?.value || (document.querySelector(`.${r.classList[1]} .day-date`)?.value || ''),
+        from: r.querySelector('.from-input').value, out: r.querySelector('.out-input').value,
+        to: r.querySelector('.to-input').value, in: r.querySelector('.in-input').value,
+        veh: r.querySelector('.veh-input').value, km: km, fare: (km * rate).toFixed(2)
+      });
+    });
+    days.push({ date: dateEl ? dateEl.value : "", pct: allowRow.querySelector('.day-pct').value, da: allowRow.querySelector('.day-da-input').value, journeys });
+  });
+  return {
+    id: currentBillId || 'bill_' + Date.now(), updatedAt: new Date().toLocaleString('gu-IN'),
+    courtTitle: document.getElementById('court-title').value, bailiffName: document.getElementById('bailiff-name').value || "અનામી બેલીફ",
+    fromMonth: document.getElementById('from-month').value, toMonth: document.getElementById('to-month').value,
+    basicPay: document.getElementById('basic-pay').value, procTotal: document.getElementById('proc-total').value,
+    procServed: document.getElementById('proc-served').value, totalKm: document.getElementById('bailiff-total-km').innerText,
+    totalFare: document.getElementById('bailiff-total-fare').innerText, totalDa: document.getElementById('bailiff-total-da').innerText,
+    grandTotal: document.getElementById('bailiff-grand-total').innerText, days
+  };
+}
+
+function getLocalBills() {
+  try { return JSON.parse(localStorage.getItem('bailiff_saved_bills') || '[]'); }
+  catch (e) { return []; }
+}
+
+function putLocalBill(bill) {
+  const list = getLocalBills();
+  const idx = list.findIndex(b => b.id === bill.id);
+  if (idx >= 0) list[idx] = bill; else list.unshift(bill);
+  localStorage.setItem('bailiff_saved_bills', JSON.stringify(list));
+}
+
+function setSyncStatus(message, isError=false) {
+  const el = document.getElementById('sync-status');
+  if (el) { el.textContent = message; el.className = 'text-xs ' + (isError ? 'text-rose-700' : 'text-slate-500'); }
+}
+
+function formatDateDDMMYYYY(value) {
+  if (!value) return '';
+  const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : String(value);
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+async function createFivePagePdfBase64() {
+  if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
+    throw new Error('PDF લાઇબ્રેરી લોડ થઈ નથી. ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.');
+  }
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const { jsPDF } = window.jspdf;
+  let pdf = null;
+  const ids = ['tab-bailiff', 'tab-ta', 'tab-cert', 'tab-closing', 'tab-gtr'];
+
+  for (let i = 0; i < ids.length; i++) {
+    const original = document.getElementById(ids[i]);
+    const clone = original.cloneNode(true);
+    clone.querySelectorAll('.no-print, .print-mirror').forEach(el => el.remove());
+    clone.classList.remove('hidden');
+    clone.classList.remove('shadow-md');
+    clone.style.display = 'block';
+    clone.style.position = 'static';
+    clone.style.width = ids[i] === 'tab-ta' ? '1500px' : '1050px';
+    clone.style.maxWidth = 'none';
+    clone.style.margin = '0';
+    clone.style.border = '0';
+    clone.style.borderRadius = '0';
+    clone.style.boxShadow = 'none';
+    clone.style.background = '#ffffff';
+    clone.style.padding = ids[i] === 'tab-ta' ? '18px' : '28px';
+    clone.querySelectorAll('input,select,textarea').forEach(el => {
+      const span = document.createElement('span');
+      const rawValue = el.tagName === 'SELECT' ? (el.options[el.selectedIndex]?.text || '') : (el.value || '');
+      if (el.type === 'date') {
+        span.textContent = formatDateDDMMYYYY(rawValue);
+      } else if (el.type === 'time' && !rawValue) {
+        span.textContent = '';
+      } else {
+        span.textContent = rawValue;
+      }
+      span.style.display = 'inline-block';
+      if (el.closest('td')) {
+        span.style.width = '100%';
+        span.style.minWidth = '0';
+        span.style.textAlign = el.style.textAlign || getComputedStyle(el).textAlign || 'center';
+      } else {
+        span.style.minWidth = getComputedStyle(el).width;
+      }
+      const isTableData = !!el.closest('td') && !el.classList.contains('underline-input');
+      const isCharBox = el.classList.contains('char-box');
+      const noPdfLine = el.classList.contains('pdf-no-line');
+      if (isCharBox) {
+        span.style.border = getComputedStyle(el).border || '1px solid #000';
+        span.style.width = getComputedStyle(el).width;
+        span.style.height = getComputedStyle(el).height;
+        span.style.textAlign = 'center';
+        span.style.boxSizing = 'border-box';
+      } else {
+        span.style.borderBottom = (isTableData || noPdfLine) ? '0' : (getComputedStyle(el).borderBottom || '1px solid #000');
+      }
+      span.style.textDecoration = (isTableData || noPdfLine) ? 'none' : getComputedStyle(el).textDecoration;
+      if (el.classList.contains('from-input') || el.classList.contains('to-input')) span.style.fontSize = '12.5px';
+      span.style.padding = '1px 3px';
+      el.replaceWith(span);
+    });
+    const host = document.createElement('div');
+    host.className = 'pdf-render-root';
+    host.style.position = 'fixed';
+    host.style.left = '-20000px';
+    host.style.top = '0';
+    host.style.width = clone.style.width;
+    host.appendChild(clone);
+    document.body.appendChild(host);
+
+    try {
+      const canvas = await html2canvas(clone, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        logging: false,
+        windowWidth: ids[i] === 'tab-ta' ? 1600 : 1100
+      });
+      const landscape = ids[i] === 'tab-ta';
+      if (!pdf) {
+        pdf = new jsPDF({ orientation: landscape ? 'landscape' : 'portrait', unit: 'mm', format: 'a4', compress: true });
+      } else {
+        pdf.addPage('a4', landscape ? 'landscape' : 'portrait');
+      }
+      const pageW = landscape ? 297 : 210;
+      const pageH = landscape ? 210 : 297;
+      const margin = 5;
+      const usableW = pageW - margin * 2;
+      const usableH = pageH - margin * 2;
+      const ratio = Math.min(usableW / canvas.width, usableH / canvas.height);
+      const imgW = canvas.width * ratio;
+      const imgH = canvas.height * ratio;
+      const x = (pageW - imgW) / 2;
+      const y = margin;
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', x, y, imgW, imgH, undefined, 'FAST');
+    } finally {
+      host.remove();
+    }
+  }
+  return pdf.output('datauristring').split(',')[1];
+}
+
+/**
+ * Universal Runner: Handles POST & GET requests to Google Apps Script
+ */
+async function runGoogleScript(method, ...args) {
+  if (typeof google !== 'undefined' && google?.script?.run) {
+    return new Promise((resolve, reject) => {
+      google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(reject)[method](...args);
+    });
+  }
+
+  const endpoint = GOOGLE_SCRIPT_URL;
+  if (!endpoint || endpoint.includes("AKfycbxxxx")) {
+    throw new Error("કૃપા કરીને પહેલા તમારી Google Apps Script Web App લિંક (GOOGLE_SCRIPT_URL) સેટ કરો.");
+  }
+
+  const payload = { action: method, args: args };
+  if (method === 'saveBill' && args[0]) {
+    payload.bill = args[0];
+    payload.id = args[0].id;
+  } else if (method === 'deleteBill' && args[0]) {
+    payload.billId = args[0];
+    payload.id = args[0];
+  }
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+
+  const result = await response.json();
+  if (!result || result.ok !== true) {
+    throw new Error(result?.message || 'Google Sheet તરફથી કોઈ યોગ્ય જવાબ મળ્યો નથી.');
+  }
+  return result;
+}
+
+async function saveBillData() {
+  const bill = collectBillObject();
+  if (!bill.bailiffName || bill.bailiffName === 'અનામી બેલીફ') {
+    alert('કૃપા કરીને બેલીફનું નામ દાખલ કરો.');
+    return;
+  }
+  const button = document.querySelector('button[onclick="saveBillData()"]');
+  if (button) { button.disabled = true; button.textContent = 'PDF બનાવી રહ્યા છે...'; }
+  setSyncStatus('પાંચેય પેજનું PDF તૈયાર થઈ રહ્યું છે...');
+  try {
+    bill.pdfBase64 = await createFivePagePdfBase64();
+    if (button) { button.textContent = 'Google Sheet માં સેવ થાય છે...'; }
+    const result = await runGoogleScript('saveBill', bill);
+    if (!result || result.ok !== true) throw new Error(result?.message || 'બિલ સેવ થયું નથી.');
+    bill.pdfUrl = result.pdfUrl || '';
+    bill.updatedAt = result.updatedAt || new Date().toLocaleString('gu-IN');
+    delete bill.pdfBase64;
+    currentBillId = bill.id;
+    putLocalBill(bill);
+    renderSavedBillsUI();
+    setSyncStatus('બિલ Google Sheet માં સેવ થયું અને પાંચ પેજનું PDF Google Drive માં સાચવાયું.');
+    alert('બિલ સફળતાપૂર્વક Google Sheet માં સેવ થયું છે અને PDF Google Drive માં સાચવાઈ છે.');
+  } catch (e) {
+    console.error(e);
+    setSyncStatus('સેવ કરવામાં ભૂલ: ' + e.message, true);
+    alert('બિલ સેવ થઈ શક્યું નથી: ' + e.message);
+  } finally {
+    if (button) { button.disabled = false; button.textContent = '💾 બિલ સેવ (Google Sheet)'; }
+  }
+}
+
+/**
+ * Fast Live Sync directly from Google Sheet (Accessible on Mobile & PC simultaneously)
+ */
+async function syncFromGoogleSheet(silent = false) {
+  if (!silent) setSyncStatus('Google Sheet માંથી તમામ બિલ લાવી રહ્યા છે...');
+  try {
+    // Fast GET request with cache-buster to prevent mobile caching
+    const fetchUrl = `${GOOGLE_SCRIPT_URL}?action=getBills&t=${Date.now()}`;
+    const response = await fetch(fetchUrl);
+    const payload = await response.json();
+
+    if (!payload || payload.ok !== true || !Array.isArray(payload.bills)) {
+      throw new Error(payload?.message || 'Google Sheet તરફથી યોગ્ય જવાબ મળ્યો નથી.');
+    }
+
+    // Save fetched bills to local memory of this device
+    localStorage.setItem('bailiff_saved_bills', JSON.stringify(payload.bills));
+    renderSavedBillsUI();
+    if (!silent) setSyncStatus(`Google Sheet માંથી ${payload.bills.length} બિલ સફળતાપૂર્વક મળ્યા.`);
+  } catch (e) {
+    console.error('Sync error:', e);
+    if (!silent) setSyncStatus('Google Sheet Sync નિષ્ફળ: ' + e.message, true);
+  }
+}
+
+function renderSavedBillsUI() {
+  const list = getLocalBills();
+  const query = (document.getElementById('saved-search')?.value || '').trim().toLocaleLowerCase();
+  const filtered = list.filter(b => [b.bailiffName, b.fromMonth, b.toMonth, b.updatedAt, b.id]
+    .some(v => String(v || '').toLocaleLowerCase().includes(query)));
+  
+  const badge = document.getElementById('saved-count');
+  if (badge) badge.innerText = list.length;
+
+  const container = document.getElementById('saved-bills-container');
+  if (!container) return;
+  container.innerHTML = "";
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="col-span-full text-sm text-slate-500 border rounded-lg p-4">${query ? 'આ શોધ મુજબ કોઈ બિલ મળ્યું નથી.' : 'હજુ કોઈ બિલ સેવ નથી. નવું બિલ બનાવી "બિલ સેવ" દબાવો અથવા ઉપરનું સિંક બટન દબાવો.'}</div>`;
+    return;
+  }
+
+  filtered.forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'border border-slate-300 rounded-xl p-4 bg-slate-50 space-y-2 shadow-sm';
+    const heading = document.createElement('h4'); heading.className = 'font-bold text-sm text-slate-900';
+    heading.textContent = b.bailiffName || 'નામ આપેલ નથી';
+    const sub = document.createElement('p'); sub.className = 'text-xs text-slate-500';
+    sub.textContent = `માસ: ${b.fromMonth || ''} થી ${b.toMonth || ''} | સેવ: ${b.updatedAt || '-'}`;
+    const amount = document.createElement('p'); amount.className = 'text-sm font-extrabold text-emerald-800';
+    amount.textContent = `કુલ ₹${b.grandTotal || '0.00'}`;
+    const actions = document.createElement('div'); actions.className = 'flex gap-2 pt-2';
+    
+    const open = document.createElement('button'); open.className = 'flex-1 bg-sky-600 hover:bg-sky-700 text-white py-1.5 rounded text-xs font-bold';
+    open.textContent = 'ખોલો'; open.onclick = () => openSavedBill(b.id);
+    
+    if (b.pdfUrl) {
+      const pdf = document.createElement('a');
+      pdf.className = 'bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded text-xs font-bold text-center flex items-center';
+      pdf.textContent = 'PDF';
+      pdf.href = b.pdfUrl;
+      pdf.target = '_blank';
+      pdf.rel = 'noopener';
+      actions.appendChild(pdf);
+    }
+    
+    const del = document.createElement('button'); del.className = 'bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-1.5 rounded text-xs font-bold';
+    del.textContent = 'ડિલીટ'; del.onclick = () => deleteSavedBill(b.id);
+    
+    actions.prepend(open);
+    actions.append(del); card.append(heading, sub, amount, actions); container.appendChild(card);
+  });
+}
+
+function openSavedBill(id) {
+  const bill = getLocalBills().find(b => b.id === id);
+  if (!bill) return;
+  currentBillId = bill.id;
+  document.getElementById('court-title').value = bill.courtTitle || '';
+  document.getElementById('bailiff-name').value = bill.bailiffName || '';
+  document.getElementById('from-month').value = bill.fromMonth || '';
+  document.getElementById('to-month').value = bill.toMonth || '';
+  document.getElementById('basic-pay').value = bill.basicPay || '';
+  document.getElementById('proc-total').value = bill.procTotal || 0;
+  document.getElementById('proc-served').value = bill.procServed || 0;
+  document.getElementById('bailiff-tbody').innerHTML = '';
+  dayCounter = 0;
+
+  if (Array.isArray(bill.days) && bill.days.length) {
+    bill.days.forEach(d => addNewDayGroup(d.date || '', d.pct ?? '30', d.da ?? null, d.journeys || []));
+  } else if (Array.isArray(bill.journeys) && bill.journeys.length) {
+    const grouped = new Map();
+    bill.journeys.forEach(j => {
+      const key = j.date || 'legacy-' + grouped.size;
+      if (!grouped.has(key)) grouped.set(key, { date: j.date || '', pct: j.pct ?? '100', da: 0, journeys: [] });
+      const day = grouped.get(key);
+      day.da += Number(j.da ?? ((Number(document.getElementById('full-da-rate').value) || 300) * Number(j.pct ?? 100) / 100));
+      day.journeys.push(j);
+    });
+    grouped.forEach(d => addNewDayGroup(d.date, String(d.pct), d.da, d.journeys));
+  } else {
+    addNewDayGroup();
+  }
+  calcProcessPct();
+  recalculateAll();
+  switchTab('bailiff');
+}
+
+async function deleteSavedBill(id) {
+  if (!confirm('આ બિલ Google Sheet અને Google Drive માંથી પણ કાઢી નાખવું છે?')) return;
+  try {
+    const result = await runGoogleScript('deleteBill', id);
+    if (result && result.ok === false) throw new Error(result.message || 'બિલ મળ્યું નથી.');
+    localStorage.setItem('bailiff_saved_bills', JSON.stringify(getLocalBills().filter(b => b.id !== id)));
+    renderSavedBillsUI();
+    setSyncStatus('બિલ Google Sheet અને Google Drive માંથી કાઢી નાખ્યું.');
+  } catch (e) {
+    setSyncStatus('બિલ કાઢી શકાયું નથી: ' + e.message, true);
+    alert('બિલ કાઢી શકાયું નથી: ' + e.message);
+  }
+}
+
+function resetNewBill() {
+  initFreshPageEveryTime();
+}
+</script>
+</body>
+</html>
