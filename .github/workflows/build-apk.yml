@@ -1,0 +1,44 @@
+name: Build Bailiff T.A. Bill APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build Debug APK (Installable on any Android phone)
+        run: gradle assembleDebug --no-daemon
+
+      - name: Rename APK for easy download
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Bailiff-TA-Bill.apk
+          ls -lh dist/Bailiff-TA-Bill.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bailiff-TA-Bill-APK
+          path: dist/Bailiff-TA-Bill.apk
+          retention-days: 90
