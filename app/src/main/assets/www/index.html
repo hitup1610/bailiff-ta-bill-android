@@ -2061,16 +2061,21 @@ function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
-async function createFivePagePdfBase64() {
+async function createFivePagePdfBase64(onProgress) {
   if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
     throw new Error('PDF લાઇબ્રેરી લોડ થઈ નથી. ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.');
   }
-  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  if (document.fonts && document.fonts.ready) {
+    // Cap font wait to 1.2s so slow mobile networks never freeze PDF saving
+    await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]);
+  }
   const { jsPDF } = window.jspdf;
   let pdf = null;
   const ids = ['tab-bailiff', 'tab-ta', 'tab-cert', 'tab-closing', 'tab-gtr'];
 
   for (let i = 0; i < ids.length; i++) {
+    if (typeof onProgress === 'function') onProgress(i + 1, ids.length);
+    await new Promise(r => setTimeout(r, 15));
     const original = document.getElementById(ids[i]);
     const clone = original.cloneNode(true);
     clone.querySelectorAll('.no-print, .print-mirror, .mobile-only-ui, #mobile-journeys-section, #mobile-view-toggle').forEach(el => el.remove());
@@ -2138,7 +2143,7 @@ async function createFivePagePdfBase64() {
 
     try {
       const canvas = await html2canvas(clone, {
-        scale: 2,
+        scale: 1.5,
         useCORS: true,
         backgroundColor: '#ffffff',
         logging: false,
@@ -2160,7 +2165,7 @@ async function createFivePagePdfBase64() {
       const imgH = canvas.height * ratio;
       const x = (pageW - imgW) / 2;
       const y = margin;
-      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', x, y, imgW, imgH, undefined, 'FAST');
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.78), 'JPEG', x, y, imgW, imgH, undefined, 'FAST');
     } finally {
       host.remove();
     }
@@ -2238,8 +2243,12 @@ async function saveBillData() {
   setSaveState(true, 'PDF બનાવી રહ્યા છે...', 'PDF...');
   setSyncStatus('પાંચેય પેજનું PDF તૈયાર થઈ રહ્યું છે...');
   try {
-    bill.pdfBase64 = await createFivePagePdfBase64();
-    setSaveState(true, 'Google Sheet માં સેવ થાય છે...', 'સેવ...');
+    bill.pdfBase64 = await createFivePagePdfBase64((cur, tot) => {
+      setSaveState(true, `PDF પેજ ${cur}/${tot} બને છે...`, `PDF ${cur}/${tot}`);
+      setSyncStatus(`પાંચેય પેજનું PDF તૈયાર થઈ રહ્યું છે (${cur}/${tot})...`);
+    });
+    setSaveState(true, 'Drive & Sheet માં સેવ થાય છે...', 'સેવ...');
+    setSyncStatus('બિલ અને PDF Google Drive માં અપલોડ થઈ રહ્યા છે...');
     const result = await runGoogleScript('saveBill', bill);
     if (!result || result.ok !== true) throw new Error(result?.message || 'બિલ સેવ થયું નથી.');
     bill.pdfUrl = result.pdfUrl || '';
