@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.BailiffTABill" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/primary_dark</item>
+    <style name="Theme.BailiffTABill" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#0369A1</item>
         <item name="colorPrimaryVariant">@color/primary_dark</item>
-        <item name="colorSecondary">@color/accent_sky</item>
+        <item name="colorSecondary">#059669</item>
         <item name="android:statusBarColor">@color/primary_dark</item>
         <item name="android:navigationBarColor">@color/primary_dark</item>
         <item name="android:windowBackground">@color/bg_light</item>
