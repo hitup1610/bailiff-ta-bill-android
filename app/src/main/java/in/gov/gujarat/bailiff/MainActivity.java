@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.CancellationSignal;
@@ -26,6 +27,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.Toast;
@@ -356,6 +358,22 @@ public class MainActivity extends AppCompatActivity {
                             year, month, day
                     );
                     dialog.setTitle("તારીખ પસંદ કરો");
+                    dialog.setOnShowListener(d -> {
+                        Button okBtn = dialog.getButton(DatePickerDialog.BUTTON_POSITIVE);
+                        Button cancelBtn = dialog.getButton(DatePickerDialog.BUTTON_NEGATIVE);
+                        if (okBtn != null) {
+                            okBtn.setText("ઓકે");
+                            okBtn.setTextColor(Color.parseColor("#0369A1"));
+                            okBtn.setBackgroundColor(Color.TRANSPARENT);
+                            okBtn.setAllCaps(false);
+                        }
+                        if (cancelBtn != null) {
+                            cancelBtn.setText("રદ કરો");
+                            cancelBtn.setTextColor(Color.parseColor("#475569"));
+                            cancelBtn.setBackgroundColor(Color.TRANSPARENT);
+                            cancelBtn.setAllCaps(false);
+                        }
+                    });
                     dialog.show();
                 } catch (Exception e) {
                     Toast.makeText(MainActivity.this, "તારીખ પસંદ કરવામાં ભૂલ: " + e.getMessage(), Toast.LENGTH_SHORT).show();
