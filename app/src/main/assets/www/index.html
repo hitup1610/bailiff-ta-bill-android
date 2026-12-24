@@ -16,7 +16,22 @@
 <script src="./vendor/html2canvas.min.js"></script>
 <script src="./vendor/jspdf.umd.min.js"></script>
 <style>
+:root {
+  --navy: #0F172A;
+  --navy-muted: #1E293B;
+  --primary: #0369A1;
+  --primary-soft: #E0F2FE;
+  --emerald: #047857;
+  --emerald-bright: #10B981;
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+  --km-bg: #FEF9C3;
+  --surface: #F1F5F9;
+  --outline: #CBD5E1;
+  --outline-soft: #E2E8F0;
+}
 body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
 .pdf-render-root .from-input, .pdf-render-root .to-input,
 .pdf-render-root .village-cell { font-size: 12.5px !important; }
 .pdf-render-root .out-input, .pdf-render-root .in-input,
@@ -33,7 +48,11 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 .pdf-render-root #bailiff-table-wrap { display: block !important; overflow: visible !important; }
 .pdf-render-root #tab-cert > div,
 .pdf-render-root #tab-closing > div,
-.pdf-render-root #tab-gtr > div { min-width: 0 !important; }
+.pdf-render-root #tab-gtr > div { min-width: 0 !important; display: block !important; }
+.pdf-render-root #tab-closing > .grid { display: grid !important; }
+.pdf-render-root #tab-cert > .space-y-1\.5 { display: block !important; }
+.pdf-render-root #tab-cert > .border-2 { display: block !important; }
+.pdf-render-root #tab-gtr > .gtr-official-wrap { display: block !important; }
 .pdf-render-root #tab-bailiff .bailiff-heading-inputs input {
   display: inline-block !important;
   width: auto !important;
@@ -51,6 +70,7 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
 /* Default visibility for mobile-only UI (hidden on PC/desktop >= 768px) */
 .mobile-only-ui { display: none; }
+.mobile-only-flex { display: none; }
 #mobile-bottom-nav { display: none; }
 #mobile-top-bar { display: none; }
 
@@ -62,7 +82,7 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
   #mobile-top-bar { display: flex !important; }
   #mobile-bottom-nav { display: grid !important; }
   .mobile-only-ui { display: block; }
-  .mobile-only-flex { display: flex; }
+  .mobile-only-flex { display: flex !important; }
   .mobile-only-grid { display: grid; }
 
   main { max-width: 100% !important; padding: 10px 10px 28px 10px !important; }
@@ -128,26 +148,44 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
     align-items: center;
     justify-content: center;
     gap: 2px;
-    padding: 6px 2px;
+    padding: 7px 2px 6px 2px;
     font-size: 10.5px;
     font-weight: 700;
-    color: #64748b;
-    border-radius: 10px;
+    color: #475569;
+    border-radius: 0;
+    border-top: 2.5px solid transparent;
     position: relative;
-    transition: all 0.15s ease;
+    transition: all 0.12s ease;
     -webkit-tap-highlight-color: transparent;
   }
   .mob-nav-btn.mob-active {
-    color: #0284c7;
-    background: #e0f2fe;
+    color: #0369A1;
+    background: #F0F9FF;
+    border-top-color: #0369A1;
   }
   .mob-nav-btn.mob-active-saved {
-    color: #b45309;
-    background: #fef3c7;
+    color: #B45309;
+    background: #FFFBEB;
+    border-top-color: #D97706;
   }
+  .mob-nav-btn svg { width: 20px; height: 20px; stroke-width: 2; }
   .mob-nav-icon { font-size: 18px; line-height: 1.1; }
+  /* Hide official A4 DOM on mobile when Stitch card preview is active */
+  body:not(.show-a4-cert) #tab-cert > .border-2 { display: none; }
+  body:not(.show-a4-cert) #tab-cert > .space-y-1\.5 { display: none; }
+  body.show-a4-cert #mob-cert-stitch { display: none; }
+  body:not(.show-a4-closing) #tab-closing > .grid { display: none; }
+  body.show-a4-closing #mob-closing-stitch { display: none; }
+  body:not(.show-a4-gtr) #tab-gtr > .gtr-official-wrap { display: none; }
+  body.show-a4-gtr #mob-gtr-stitch { display: none; }
   #tab-cert, #tab-closing, #tab-gtr { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  #tab-cert > div, #tab-closing > div, #tab-gtr > div { min-width: 640px; }
+  body.show-a4-cert #tab-cert > div,
+  body.show-a4-closing #tab-closing > div,
+  body.show-a4-gtr #tab-gtr > .gtr-official-wrap { min-width: 640px; }
+  #tab-ta { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* Show Quick Actions & Settings cleanly on Home tab only so Pages 2-5 & Saved fill the screen like Stitch */
+  body.non-home-tab #mobile-quick-actions,
+  body.non-home-tab #mobile-settings-card { display: none !important; }
 }
 .char-box { width: 20px; height: 22px; border: 1.5px solid #000; text-align: center; font-weight: 700; font-size: 11px; display: inline-block; margin-right: -1.5px; background: #fff; }
 .edp-cell { width: 20px; text-align: center; border-left: 1px solid #000; border-right: 1px solid #000; font-weight: 600; }
@@ -267,6 +305,14 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
   #tab-gtr > div {
     min-width: 0 !important;
   }
+  #tab-cert > .border-2,
+  #tab-cert > .space-y-1\.5,
+  #tab-gtr > .gtr-official-wrap {
+    display: block !important;
+  }
+  #tab-closing > .grid {
+    display: grid !important;
+  }
   .print-mirror {
     display: inline-block !important;
     font-size: 8.5pt !important;
@@ -323,16 +369,22 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 </head>
 <body class="h-full flex flex-col bg-slate-100">
 
-<!-- MOBILE APP TOP BAR (< 768px only) -->
-<div id="mobile-top-bar" class="no-print sticky top-0 z-50 bg-slate-900 text-white px-3 py-2.5 items-center justify-between gap-2 shadow-md">
-  <div class="min-w-0 flex-1">
-    <div class="text-sm font-extrabold truncate">⚖️ બેલીફ T.A. બિલ</div>
-    <div id="mob-auth-subtitle" class="text-[11px] text-amber-300 truncate">🔒 પ્રાઈવેટ લૉગિન જરૂરી</div>
+<!-- MOBILE APP TOP BAR (Stitch Deep Navy Material 3) -->
+<div id="mobile-top-bar" class="no-print sticky top-0 z-50 bg-[#0F172A] text-white px-3 py-2.5 items-center justify-between gap-2 shadow-md border-b border-slate-800">
+  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+    <div class="w-9 h-9 rounded-xl bg-[#1E293B] border border-slate-700 flex items-center justify-center shrink-0">
+      <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+    </div>
+    <div class="min-w-0 flex-1">
+      <div class="text-sm font-extrabold tracking-tight truncate">બેલીફ T.A. બિલ</div>
+      <div id="mob-auth-subtitle" class="text-[11px] text-amber-300 truncate font-medium">🔒 પ્રાઈવેટ લૉગિન જરૂરી</div>
+    </div>
   </div>
   <div class="flex items-center gap-1.5 shrink-0">
-    <button type="button" onclick="openAuthModal()" class="auth-status-btn bg-slate-700 active:bg-slate-600 text-amber-200 border border-slate-600 px-2.5 py-2 rounded-xl text-[11px] font-bold">🔒 લૉગિન</button>
-    <button type="button" onclick="saveBillData()" class="mobile-save-btn bg-emerald-600 active:bg-emerald-700 px-3 py-2 rounded-xl text-xs font-extrabold shadow flex items-center gap-1">
-      💾 સેવ
+    <button type="button" onclick="openAuthModal()" class="auth-status-btn bg-[#1E293B] active:bg-slate-700 text-amber-200 border border-slate-600 px-2.5 py-2 rounded-full text-[11px] font-bold flex items-center gap-1">🔒 લૉગિન</button>
+    <button type="button" onclick="saveBillData()" class="mobile-save-btn bg-[#059669] active:bg-[#047857] text-white px-3 py-2 rounded-full text-xs font-extrabold shadow flex items-center gap-1">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      સેવ
     </button>
   </div>
 </div>
@@ -372,25 +424,45 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
 <main class="flex-1 max-w-[98%] w-full mx-auto p-2 sm:p-4 space-y-4">
 
-  <!-- MOBILE QUICK PRINT / SHARE ACTIONS (< 768px only) -->
-  <div class="mobile-only-ui no-print bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 space-y-2">
-    <div class="grid grid-cols-2 gap-2">
-      <button type="button" onclick="printAllPages()" class="mobile-print-all-btn bg-indigo-600 active:bg-indigo-700 text-white py-2.5 px-2 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1">🖨️ બધા 5 પેજ પ્રિન્ટ</button>
-      <button type="button" onclick="shareOrDownloadFivePagePdf()" class="mobile-share-btn bg-teal-600 active:bg-teal-700 text-white py-2.5 px-2 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1">📤 PDF શેર / સેવ</button>
-      <button type="button" onclick="printLandscapeCombined()" class="bg-amber-600 active:bg-amber-700 text-white py-2.5 px-2 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1">📄 Page 2 (Landscape)</button>
-      <button type="button" onclick="printPortraitPage()" class="bg-sky-600 active:bg-sky-700 text-white py-2.5 px-2 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1">🧾 ચાલુ પેજ પ્રિન્ટ</button>
-    </div>
+  <!-- MOBILE QUICK PRINT / SHARE ACTIONS (Stitch clean hairline cards) -->
+  <div id="mobile-quick-actions" class="mobile-only-ui no-print grid grid-cols-2 gap-2">
+    <button type="button" onclick="printAllPages()" class="mobile-print-all-btn bg-white active:bg-sky-50 border border-slate-200 text-[#0F172A] min-h-[46px] px-2.5 rounded-2xl text-xs font-bold shadow-sm flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-[#0369A1] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>બધા 5 પેજ પ્રિન્ટ</span>
+    </button>
+    <button type="button" onclick="shareOrDownloadFivePagePdf()" class="mobile-share-btn bg-white active:bg-emerald-50 border border-slate-200 text-[#0F172A] min-h-[46px] px-2.5 rounded-2xl text-xs font-bold shadow-sm flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-[#047857] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+      <span>PDF શેર / સેવ</span>
+    </button>
+    <button type="button" onclick="printLandscapeCombined()" class="bg-white active:bg-amber-50 border border-slate-200 text-[#0F172A] min-h-[46px] px-2.5 rounded-2xl text-xs font-bold shadow-sm flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-[#0369A1] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
+      <span>Page 2 (Landscape)</span>
+    </button>
+    <button type="button" onclick="printPortraitPage()" class="bg-white active:bg-slate-50 border border-slate-200 text-[#0F172A] min-h-[46px] px-2.5 rounded-2xl text-xs font-bold shadow-sm flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-slate-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>ચાલુ પેજ પ્રિન્ટ</span>
+    </button>
   </div>
 
-  <div id="mobile-settings-card" class="no-print bg-white p-3 rounded-2xl shadow-sm border border-slate-300 flex flex-wrap items-center justify-between gap-2 text-xs">
-    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-      <label class="font-bold">કિ.મી. દર (₹): <input type="number" id="km-rate" value="2.50" step="0.5" oninput="recalculateAll()" autocomplete="off" class="w-14 border border-slate-400 rounded px-1 py-0.5 font-bold text-center"></label>
-      <label class="font-bold">૧૦૦% D.A. (₹): <input type="number" id="full-da-rate" value="300" step="10" oninput="recalculateAll()" autocomplete="off" class="w-16 border border-slate-400 rounded px-1 py-0.5 font-bold text-center"></label>
-      <label class="font-bold text-sky-900 bg-sky-50 px-2 py-1 rounded-lg border border-sky-200">કુલ પ્રોસેસ: <input type="number" id="proc-total" value="0" oninput="calcProcessPct()" autocomplete="off" class="w-14 border rounded px-1 font-bold text-center bg-white"></label>
-      <label class="font-bold text-emerald-900 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-200">બજાવેલ: <input type="number" id="proc-served" value="0" oninput="calcProcessPct()" autocomplete="off" class="w-14 border rounded px-1 font-bold text-center bg-white"></label>
-      <span class="font-bold col-span-2 sm:col-span-1 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 text-center sm:text-left">વગર બજે: <b id="proc-unserved-disp">0</b> | ટકાવારી: <b id="proc-pct-disp" class="text-emerald-700">0%</b></span>
+  <div id="mobile-settings-card" class="no-print bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+    <div class="mobile-only-flex w-full items-center justify-between pb-2 border-b border-slate-100">
+      <span class="font-extrabold text-sm text-[#0F172A] flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-[#0369A1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        બિલ સેટિંગ્સ
+      </span>
+      <span class="bg-[#FEF3C7] text-[#78350F] border border-amber-200 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tabular-nums">બજવણી: <b id="mob-top-pct-badge">0%</b></span>
     </div>
-    <button onclick="resetNewBill()" class="w-full sm:w-auto bg-rose-50 text-rose-700 border border-rose-300 px-3 py-2 sm:py-1 rounded-xl sm:rounded-lg font-bold">+ નવું કોરું ફોર્મ</button>
+    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+      <label class="font-bold text-slate-600">કિ.મી. દર (₹): <input type="number" id="km-rate" value="2.50" step="0.5" oninput="recalculateAll()" autocomplete="off" class="tabular-nums w-14 border border-slate-300 bg-slate-50 rounded-xl px-2 py-1 font-extrabold text-center text-[#0F172A]"></label>
+      <label class="font-bold text-slate-600">૧૦૦% D.A. (₹): <input type="number" id="full-da-rate" value="300" step="10" oninput="recalculateAll()" autocomplete="off" class="tabular-nums w-16 border border-slate-300 bg-slate-50 rounded-xl px-2 py-1 font-extrabold text-center text-[#0F172A]"></label>
+      <label class="font-bold text-slate-600 sm:text-sky-900 sm:bg-sky-50 sm:px-2 sm:py-1 sm:rounded-lg sm:border sm:border-sky-200">કુલ પ્રોસેસ: <input type="number" id="proc-total" value="0" oninput="calcProcessPct()" autocomplete="off" class="tabular-nums w-14 border border-slate-300 bg-slate-50 sm:bg-white rounded-xl sm:rounded px-2 py-1 font-extrabold text-center text-[#0F172A]"></label>
+      <label class="font-bold text-slate-600 sm:text-emerald-900 sm:bg-emerald-50 sm:px-2 sm:py-1 sm:rounded-lg sm:border sm:border-emerald-200">બજાવેલ: <input type="number" id="proc-served" value="0" oninput="calcProcessPct()" autocomplete="off" class="tabular-nums w-14 border border-slate-300 bg-slate-50 sm:bg-white rounded-xl sm:rounded px-2 py-1 font-extrabold text-center text-[#0F172A]"></label>
+      <span class="font-bold col-span-2 sm:col-span-1 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200 text-center sm:text-left tabular-nums">વગર બજે: <b id="proc-unserved-disp">0</b> | ટકાવારી: <b id="proc-pct-disp" class="text-[#047857]">0%</b></span>
+    </div>
+    <button onclick="resetNewBill()" class="w-full sm:w-auto bg-white active:bg-rose-50 text-slate-800 sm:text-rose-700 border border-slate-300 sm:border-rose-300 min-h-[42px] sm:min-h-0 px-3 py-2 sm:py-1 rounded-xl sm:rounded-lg font-bold flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-[#0369A1] sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      <span>નવું કોરું ફોર્મ</span>
+    </button>
   </div>
 
   <!-- PAGE 1: BAILIFF PROCESS REPORT -->
@@ -419,41 +491,46 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
         <button type="button" onclick="addNewDayGroup()" class="no-print bg-sky-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow hover:bg-sky-800">+ નવી તારીખ / દિવસ ઉમેરો</button>
       </div>
 
-      <!-- MOBILE VIEW MODE TOGGLE (< 768px only) -->
+      <!-- MOBILE VIEW MODE TOGGLE (Stitch pill segmented switch) -->
       <div id="mobile-view-toggle" class="mobile-only-ui no-print">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <h3 class="text-sm font-extrabold text-slate-800">મુસાફરી પત્રક</h3>
-          <div class="inline-flex rounded-xl bg-slate-200 p-0.5 text-[11px] font-bold">
-            <button type="button" id="btn-mode-cards" onclick="setMobileBailiffMode('cards')" class="px-2.5 py-1.5 rounded-lg bg-white text-sky-700 shadow-sm">📱 કાર્ડ વ્યૂ</button>
-            <button type="button" id="btn-mode-table" onclick="setMobileBailiffMode('table')" class="px-2.5 py-1.5 rounded-lg text-slate-600">📋 ટેબલ</button>
-          </div>
+        <div class="grid grid-cols-2 rounded-full bg-white border border-slate-200 p-1 text-xs font-extrabold shadow-sm">
+          <button type="button" id="btn-mode-cards" onclick="setMobileBailiffMode('cards')" class="py-2 rounded-full bg-[#0369A1] text-white shadow-sm flex items-center justify-center gap-1.5">
+            <span>📱 કાર્ડ વ્યૂ</span>
+          </button>
+          <button type="button" id="btn-mode-table" onclick="setMobileBailiffMode('table')" class="py-2 rounded-full text-slate-600 flex items-center justify-center gap-1.5">
+            <span>📋 ટેબલ</span>
+          </button>
         </div>
       </div>
 
       <!-- MOBILE JOURNEY CARDS (< 768px only, 2-way synced with real table) -->
       <div id="mobile-journeys-section" class="mobile-only-ui no-print space-y-3">
         <div id="mobile-journeys-container" class="space-y-3"></div>
-        <button type="button" onclick="addNewDayGroup()" class="w-full bg-sky-700 active:bg-sky-800 text-white py-3 rounded-xl text-sm font-extrabold shadow-md flex items-center justify-center gap-1.5">
-          ➕ નવી તારીખ / દિવસ ઉમેરો
+        <button type="button" onclick="addNewDayGroup()" class="w-full bg-[#0369A1] active:bg-sky-800 text-white py-3.5 rounded-2xl text-sm font-extrabold shadow-md flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>નવી તારીખ / દિવસ ઉમેરો</span>
         </button>
-        <div class="bg-slate-900 text-white rounded-2xl p-3.5 shadow-md">
-          <div class="grid grid-cols-3 gap-2 text-center pb-2.5 border-b border-slate-700">
+        <div class="bg-[#0F172A] text-white rounded-2xl p-4 shadow-lg border border-slate-800">
+          <div class="grid grid-cols-3 gap-2 text-center pb-3 border-b border-slate-700/80 tabular-nums">
             <div>
-              <div class="text-[10px] text-slate-400">કુલ કિ.મી.</div>
-              <div id="mob-sum-km" class="text-base font-extrabold">0</div>
+              <div class="text-[10px] font-bold text-slate-400">કુલ KM</div>
+              <div class="text-base font-extrabold text-white"><span id="mob-sum-km">0</span> <span class="text-[10px] text-slate-400 font-bold">KM</span></div>
             </div>
             <div>
-              <div class="text-[10px] text-slate-400">કુલ ભાડું</div>
-              <div class="text-base font-extrabold">₹<span id="mob-sum-fare">0.00</span></div>
+              <div class="text-[10px] font-bold text-slate-400">કુલ ભાડું</div>
+              <div class="text-base font-extrabold text-white">₹<span id="mob-sum-fare">0.00</span></div>
             </div>
             <div>
-              <div class="text-[10px] text-slate-400">કુલ ભથ્થું</div>
-              <div class="text-base font-extrabold">₹<span id="mob-sum-da">0.00</span></div>
+              <div class="text-[10px] font-bold text-slate-400">કુલ D.A.</div>
+              <div class="text-base font-extrabold text-amber-400">₹<span id="mob-sum-da">0.00</span></div>
             </div>
           </div>
-          <div class="pt-2.5 flex items-center justify-between">
-            <span class="text-xs font-bold text-emerald-300">કુલ સરવાળો (Total)</span>
-            <span class="text-xl font-black text-emerald-400">₹<span id="mob-sum-grand">0.00</span></span>
+          <div class="pt-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-white">કુલ ગ્રાન્ડ ટોટલ</div>
+              <div class="text-[10px] text-slate-400"><span id="mob-day-count">1</span> દિવસની મુસાફરી મુજબ</div>
+            </div>
+            <div class="text-2xl font-black text-[#10B981] tabular-nums">₹<span id="mob-sum-grand">0.00</span></div>
           </div>
         </div>
       </div>
@@ -568,6 +645,39 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
   <!-- PAGE 3: CERTIFICATE PAGE -->
   <section id="tab-cert" class="tab-content page-break print-container bg-white rounded-xl shadow-md border border-slate-300 p-4 sm:p-8 hidden space-y-2">
+    <!-- STITCH MOBILE PREVIEW CARD (Page 3 - Screen < 768px only) -->
+    <div id="mob-cert-stitch" class="mobile-only-ui no-print space-y-3">
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] font-extrabold text-[#0369A1] uppercase tracking-wide">PAGE 3 • નિયમ મુજબનું પ્રમાણપત્ર</div>
+          <div class="text-base font-extrabold text-[#0F172A] truncate">મુસાફરી ભથ્થા પ્રમાણપત્ર</div>
+          <div id="mob-cert-court" class="text-[11px] text-slate-500 truncate">ગાંધીનગર</div>
+        </div>
+        <button type="button" onclick="printPortraitPage()" class="bg-[#0369A1] text-white px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 shadow-sm">🖨️ પેજ 3</button>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+        <div class="text-xs font-extrabold text-[#0F172A] pb-1.5 border-b border-slate-100 flex items-center gap-1.5">✅ બેલીફ દ્વારા અપાતું પ્રમાણપત્ર</div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 flex gap-2"><span class="text-[#0369A1] font-black shrink-0">✓</span><span>૧. સદરહુ બિલનો હુકમથી આ અગાઉ આકારવામાં કે ચુકવવામાં આવેલ નથી.</span></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 flex gap-2"><span class="text-[#0369A1] font-black shrink-0">✓</span><span>૨. નિયમ મુજબ ભાડુ-ભથ્થુ અને અંતર (<b id="mob-cert-km" class="tabular-nums">0</b> KM) આકારવામાં આવેલ છે.</span></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 flex gap-2"><span class="text-[#0369A1] font-black shrink-0">✓</span><span>૩. તમામ એન્ટ્રીઓ નાજરશ્રીએ બેલીફ ડાયરી સાથે ચકાસેલ છે.</span></div>
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-xs text-sky-950 flex gap-2"><span class="text-[#0369A1] font-black shrink-0">✓</span><span>૪. કુલ <b id="mob-cert-proc-tot" class="tabular-nums">0</b> પ્રોસેસમાંથી <b id="mob-cert-proc-srv" class="tabular-nums">0</b> બજાવેલ અને <b id="mob-cert-proc-uns" class="tabular-nums">0</b> વગર બજે (<b id="mob-cert-proc-pct" class="tabular-nums">0%</b>).</span></div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 flex gap-2"><span class="text-[#0369A1] font-black shrink-0">✓</span><span>૫. કર્મચારીએ ૮ કિ.મી. થી વધુ મુસાફરી કરેલ છે.</span></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <div class="text-[10px] font-bold text-slate-500 border-b border-dashed border-slate-300 pb-1 mb-1.5">બેલીફની સહી</div>
+          <div id="mob-cert-bname" class="text-xs font-extrabold text-[#0F172A] truncate">—</div>
+          <div id="mob-cert-period" class="text-[10px] text-slate-500 mt-0.5 truncate">—</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <div class="text-[10px] font-bold text-slate-500 border-b border-dashed border-slate-300 pb-1 mb-1.5">નાઝીર / ક્લાર્ક</div>
+          <div class="text-xs font-extrabold text-[#047857]">ચકાસાયેલ</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">સિવિલ કોર્ટ</div>
+        </div>
+      </div>
+      <button type="button" onclick="toggleOfficialA4('cert')" class="w-full bg-white border border-slate-300 text-slate-700 py-2.5 rounded-xl text-xs font-bold">📄 અસલી સરકારી A4 ફોર્મ જુઓ</button>
+    </div>
+    <button type="button" onclick="toggleOfficialA4('cert')" class="mobile-only-ui no-print hidden mb-2 bg-[#0369A1] text-white px-3 py-1.5 rounded-xl text-xs font-bold" id="btn-back-cert-stitch">← મોબાઈલ કાર્ડ વ્યૂ</button>
     <div class="space-y-1.5 text-xs font-semibold">
       <div class="flex items-center"><span class="font-bold text-sm">Government Servant For the Month of</span><span id="cert-month-disp" class="pdf-no-line flex-1 ml-2 px-2 font-bold"></span></div>
       <div class="flex items-center"><span class="w-16">Pay</span><span id="cert-pay-disp" class="pdf-no-line w-48 text-center font-bold"></span><span class="ml-1 font-bold">₹</span></div>
@@ -619,6 +729,46 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
   <!-- PAGE 4: CLOSING SUMMARY, STAMP & SUB-TREASURY -->
   <section id="tab-closing" class="tab-content page-break print-container bg-white rounded-xl shadow-md border border-slate-300 p-2 sm:p-4 hidden">
+    <!-- STITCH MOBILE PREVIEW CARD (Page 4 - Screen < 768px only) -->
+    <div id="mob-closing-stitch" class="mobile-only-ui no-print space-y-3 p-1">
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] font-extrabold text-[#0369A1] uppercase tracking-wide">PAGE 4 • મંજૂરી આદેશ</div>
+          <div class="text-base font-extrabold text-[#0F172A] truncate">અધિકારી મંજૂરી (Sanction)</div>
+          <div id="mob-close-period" class="text-[11px] text-slate-500 truncate">—</div>
+        </div>
+        <button type="button" onclick="printPortraitPage()" class="bg-[#0369A1] text-white px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 shadow-sm">🖨️ પેજ 4</button>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-slate-500">માંગણી કરેલ રકમ</div>
+            <div class="text-2xl font-black text-[#0F172A] tabular-nums">₹<span id="mob-close-req">0.00</span></div>
+          </div>
+          <span class="bg-[#D1FAE5] text-[#064E3B] px-2.5 py-1 rounded-full text-[11px] font-extrabold">મંજૂરી માટે તૈયાર</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-slate-500">રોડ માઈલેજ / ભાડું</div>
+            <div class="text-sm font-extrabold text-[#0F172A] tabular-nums">₹<span id="mob-close-fare">0.00</span></div>
+          </div>
+          <div class="bg-[#D1FAE5]/60 border border-emerald-300 rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-[#064E3B]">દૈનિક ભથ્થું (D.A.)</div>
+            <div class="text-sm font-extrabold text-[#047857] tabular-nums">₹<span id="mob-close-da">0.00</span></div>
+          </div>
+        </div>
+        <div class="bg-[#F0F9FF] border border-sky-200 rounded-xl p-3 flex items-center justify-between">
+          <span class="text-xs font-extrabold text-[#0C4A6E]">ચોખ્ખી મંજૂરપાત્ર રકમ (Net)</span>
+          <span class="text-lg font-black text-[#047857] tabular-nums">₹<span id="mob-close-net">0.00</span></span>
+        </div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm space-y-2">
+        <div class="text-xs font-extrabold text-[#0F172A]">પ્રિન્સિપાલ સિવિલ જજ • Counter-Signature</div>
+        <div class="text-[11px] text-slate-500">STAMP બોક્સ અને સબ-ટ્રેઝરી સહીની જગ્યા અસલી A4 પ્રિન્ટમાં આવશે.</div>
+        <button type="button" onclick="toggleOfficialA4('closing')" class="w-full bg-white border border-slate-300 text-slate-700 py-2.5 rounded-xl text-xs font-bold">📄 અસલી સરકારી A4 ફોર્મ જુઓ</button>
+      </div>
+    </div>
+    <button type="button" onclick="toggleOfficialA4('closing')" class="mobile-only-ui no-print hidden mb-2 bg-[#0369A1] text-white px-3 py-1.5 rounded-xl text-xs font-bold" id="btn-back-closing-stitch">← મોબાઈલ કાર્ડ વ્યૂ</button>
     <div class="grid grid-cols-2 border-2 border-black text-xs">
       <!-- LEFT HALF -->
       <div class="border-r-2 border-black flex flex-col justify-between">
@@ -696,6 +846,44 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
 
   <!-- PAGE 5: FORM G.T.R. No. 35 (OUTER) -->
   <section id="tab-gtr" class="tab-content page-break print-container bg-white rounded-xl shadow-md border border-slate-300 p-4 sm:p-8 hidden space-y-3">
+    <!-- STITCH MOBILE PREVIEW CARD (Page 5 - Screen < 768px only) -->
+    <div id="mob-gtr-stitch" class="mobile-only-ui no-print space-y-3">
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] font-extrabold text-[#0369A1] uppercase tracking-wide">PAGE 5 • ગુજરાત ટ્રેઝરી નિયમ 35</div>
+          <div class="text-base font-extrabold text-[#0F172A] truncate">GTR 35 T.A. બિલ વાઉચર</div>
+          <div class="text-[11px] text-slate-500">સબ-ટ્રેઝરી / ટ્રેઝરી રજૂઆત ફોર્મ</div>
+        </div>
+        <button type="button" onclick="printPortraitPage()" class="bg-[#0369A1] text-white px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 shadow-sm">🖨️ પેજ 5</button>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+          <span class="text-xs font-extrabold text-[#0F172A]">ટ્રેઝરી હેડ વિગત</span>
+          <span class="bg-[#E0F2FE] text-[#0C4A6E] px-2 py-0.5 rounded-full text-[10px] font-extrabold">GTR-35</span>
+        </div>
+        <div class="text-xs text-slate-700 font-bold">EDP Code: <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">1100 / 1100+</span> (Domestic Travel Exp.)</div>
+        <div id="mob-gtr-office" class="text-[11px] text-slate-500">District Treasury Office, Gandhinagar</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="bg-[#0F172A] text-white px-3.5 py-2.5 flex items-center justify-between text-xs font-extrabold">
+          <span>બિલની રકમનું વર્ગીકરણ</span>
+          <span id="mob-gtr-month" class="text-slate-300 text-[11px]">—</span>
+        </div>
+        <div class="divide-y divide-slate-100 text-xs">
+          <div class="px-3.5 py-2.5 flex justify-between"><span>૧. રોડ માઈલેજ / મુસાફરી ભાડું (<b id="mob-gtr-km">0</b> KM)</span><b class="tabular-nums">₹<span id="mob-gtr-fare">0.00</span></b></div>
+          <div class="px-3.5 py-2.5 flex justify-between"><span>૨. દૈનિક ભથ્થું (D.A. <b id="mob-gtr-days">1</b> દિવસ)</span><b class="tabular-nums">₹<span id="mob-gtr-da">0.00</span></b></div>
+          <div class="px-3.5 py-2.5 flex justify-between"><span>૩. બાદ કપાત (Deductions)</span><b class="tabular-nums">₹0.00</b></div>
+          <div class="px-3.5 py-3 bg-[#D1FAE5]/60 flex items-center justify-between">
+            <span class="font-extrabold text-[#064E3B]">ચૂકવવાપાત્ર ચોખ્ખી રકમ (Net)</span>
+            <span class="text-lg font-black text-[#047857] tabular-nums">₹<span id="mob-gtr-net">0.00</span></span>
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="printAllPages()" class="w-full bg-[#0369A1] text-white py-3.5 rounded-2xl text-sm font-extrabold shadow-md">🖨️ બધા 5 પેજ પ્રિન્ટ / PDF બનાવો</button>
+      <button type="button" onclick="toggleOfficialA4('gtr')" class="w-full bg-white border border-slate-300 text-slate-700 py-2.5 rounded-xl text-xs font-bold">📄 અસલી સરકારી A4 ફોર્મ જુઓ</button>
+    </div>
+    <button type="button" onclick="toggleOfficialA4('gtr')" class="mobile-only-ui no-print hidden mb-2 bg-[#0369A1] text-white px-3 py-1.5 rounded-xl text-xs font-bold" id="btn-back-gtr-stitch">← મોબાઈલ કાર્ડ વ્યૂ</button>
+    <div class="gtr-official-wrap space-y-3">
     <div class="text-xs leading-snug">
       <div class="flex justify-between font-bold"><span>(G.P.V.)-1036-2,00,000-6-2017 A4* YP-BI</span><span>Outer General 24 & 27 e.</span></div>
       <div class="font-bold text-sm mt-0.5">ના.વિ.ના પત્ર ક્રમાંક : તજર-૧૦૨૦૦૪ ૧૨૨૬-ઝ.ઓ.૯૧ (૨૦૦૫) તા. ૨૯-૧-૨૦૦૫.</div>
@@ -749,52 +937,65 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
       <div>Admitted for Rs. ____________________ | Objected for Rs. ____________________</div>
       <div class="pt-4 flex justify-between font-bold"><span>AUDITOR</span><span>S. O.</span><span>G. O.</span></div>
     </div>
+    </div>
   </section>
 
-  <!-- SAVED BILLS TAB -->
-  <section id="tab-saved" class="tab-content no-print bg-white rounded-xl shadow-md border border-slate-200 p-4 hidden space-y-4">
-    <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
-      <h2 class="text-lg font-bold">સેવ કરેલા બિલ</h2>
-      <button onclick="syncFromGoogleSheet(false)" class="bg-sky-700 hover:bg-sky-800 text-white rounded-lg px-3 py-1.5 text-xs font-bold shadow flex items-center gap-1">
-        <span>🔄</span> <span>તાજા રેકોર્ડ લાવો</span>
-      </button>
-    </div>
-    <div id="saved-account-bar" class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <span id="saved-account-label" class="font-bold text-slate-700">🔒 બિલ જોવા માટે કૃપા કરીને લૉગિન કરો.</span>
-      <div class="flex gap-2">
-        <button type="button" id="btn-saved-login" onclick="openAuthModal()" class="bg-sky-600 text-white px-3 py-1.5 rounded-lg font-bold">લૉગિન કરો</button>
-        <button type="button" id="btn-saved-logout" onclick="logoutUser()" class="hidden bg-rose-100 text-rose-700 border border-rose-300 px-3 py-1.5 rounded-lg font-bold">લૉગઆઉટ</button>
+  <!-- SAVED BILLS TAB (Stitch Material 3 Design) -->
+  <section id="tab-saved" class="tab-content no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-5 hidden space-y-3.5">
+    <div id="saved-account-bar" class="bg-[#F0F9FF] border border-sky-200 rounded-2xl p-3 flex items-center justify-between gap-2.5 text-xs">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div class="w-9 h-9 rounded-full bg-[#0369A1] text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <span id="saved-account-label" class="font-extrabold text-[#0C4A6E] leading-snug">🔒 બિલ જોવા માટે કૃપા કરીને લૉગિન કરો.</span>
+      </div>
+      <div class="flex gap-1.5 shrink-0">
+        <button type="button" id="btn-saved-login" onclick="openAuthModal()" class="bg-[#0369A1] text-white px-3 py-2 rounded-full font-bold shadow-sm">લૉગિન</button>
+        <button type="button" id="btn-saved-logout" onclick="logoutUser()" class="hidden bg-white text-[#BA1A1A] border border-rose-200 px-3 py-2 rounded-full font-bold shadow-sm">Logout</button>
       </div>
     </div>
-    <div class="flex flex-wrap gap-2 items-center">
-      <input id="saved-search" type="search" oninput="renderSavedBillsUI()" placeholder="નામ / મહિનો / તારીખથી શોધો..." class="border rounded-lg px-3 py-2 text-sm flex-1 min-w-[220px]">
+    <div class="flex items-center gap-2">
+      <div class="relative flex-1 min-w-0">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="saved-search" type="search" oninput="renderSavedBillsUI()" placeholder="નામ અથવા માસ શોધો..." class="w-full border border-slate-300 bg-white rounded-full pl-9 pr-3 py-2.5 text-sm font-medium focus:outline-none focus:border-[#0369A1]">
+      </div>
+      <button onclick="syncFromGoogleSheet(false)" class="bg-[#0369A1] active:bg-sky-800 text-white rounded-xl px-3.5 py-2.5 text-xs font-extrabold shadow-sm flex items-center gap-1 shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <span>સિંક</span>
+      </button>
     </div>
     <p id="sync-status" class="text-xs text-slate-500 font-semibold"></p>
-    <div id="saved-bills-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    <div id="saved-bills-container" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
   </section>
 
 </main>
 
-<!-- MOBILE BOTTOM APP NAVIGATION BAR (< 768px only) -->
-<nav id="mobile-bottom-nav" class="no-print fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-300 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] grid-cols-6 gap-0.5 px-1 py-1.5">
+<!-- MOBILE BOTTOM APP NAVIGATION BAR (Stitch Material 3 - 100% Offline SVG Icons) -->
+<nav id="mobile-bottom-nav" class="no-print fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] grid-cols-6 gap-0">
   <button type="button" onclick="switchTab('bailiff')" id="mob-nav-bailiff" class="mob-nav-btn mob-active">
-    <span class="mob-nav-icon">📋</span><span>રીપોર્ટ</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span>રીપોર્ટ</span>
   </button>
   <button type="button" onclick="switchTab('ta')" id="mob-nav-ta" class="mob-nav-btn">
-    <span class="mob-nav-icon">📊</span><span>T.A. (2)</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+    <span>T.A. (2)</span>
   </button>
   <button type="button" onclick="switchTab('cert')" id="mob-nav-cert" class="mob-nav-btn">
-    <span class="mob-nav-icon">📜</span><span>પ્રમાણ.</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+    <span>પ્રમાણ.</span>
   </button>
   <button type="button" onclick="switchTab('closing')" id="mob-nav-closing" class="mob-nav-btn">
-    <span class="mob-nav-icon">🔏</span><span>મંજૂરી</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+    <span>મંજૂરી</span>
   </button>
   <button type="button" onclick="switchTab('gtr')" id="mob-nav-gtr" class="mob-nav-btn">
-    <span class="mob-nav-icon">🧾</span><span>GTR 35</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg>
+    <span>GTR 35</span>
   </button>
   <button type="button" onclick="switchTab('saved')" id="mob-nav-saved" class="mob-nav-btn">
-    <span class="mob-nav-icon">📁</span><span>સેવ</span>
-    <span id="mob-saved-count" class="absolute top-0.5 right-1 bg-amber-500 text-slate-950 text-[9px] font-black rounded-full min-w-[16px] h-[16px] px-1 flex items-center justify-center leading-none">0</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    <span>સેવ</span>
+    <span id="mob-saved-count" class="absolute top-0.5 right-1.5 bg-[#D97706] text-white text-[9px] font-black rounded-full min-w-[16px] h-[16px] px-1 flex items-center justify-center leading-none shadow-sm tabular-nums">0</span>
   </button>
 </nav>
 
@@ -833,60 +1034,72 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
   </div>
 </div>
 
-<!-- CUSTOM GUJARATI TIME PICKER BOTTOM SHEET (Zero WebView Bug!) -->
-<div id="custom-time-modal" class="no-print fixed inset-0 z-[100] hidden items-end sm:items-center justify-center bg-black/50 p-2 sm:p-4" onclick="if(event.target===this) closeTimeModal()">
-  <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-    <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between shrink-0">
-      <span id="ct-title" class="font-extrabold text-sm">🕒 સમય પસંદ કરો (24-Hour)</span>
-      <button type="button" onclick="closeTimeModal()" class="text-slate-300 font-bold text-lg leading-none px-1">✕</button>
+<!-- CUSTOM GUJARATI TIME PICKER BOTTOM SHEET (Stitch Material 3 - Zero WebView Bug!) -->
+<div id="custom-time-modal" class="no-print fixed inset-0 z-[100] hidden items-end sm:items-center justify-center bg-[#0F172A]/60 p-0 sm:p-4" onclick="if(event.target===this) closeTimeModal()">
+  <div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+    <div class="pt-2.5 flex justify-center sm:hidden"><div class="w-10 h-1 bg-slate-300 rounded-full"></div></div>
+    <div class="px-4 py-2.5 flex items-center justify-between shrink-0 border-b border-slate-100">
+      <div>
+        <div id="ct-title" class="font-extrabold text-base text-[#0F172A]">સમય પસંદ કરો (24-Hour)</div>
+        <div class="text-[11px] text-slate-500 font-medium">1-ટેપ કલાક અને મિનિટ પસંદ કરો</div>
+      </div>
+      <button type="button" onclick="closeTimeModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 font-bold text-base flex items-center justify-center">✕</button>
     </div>
     <div class="p-3.5 space-y-3 overflow-y-auto">
-      <div class="flex items-center justify-center gap-2 bg-slate-100 rounded-2xl p-2.5 border border-slate-200">
+      <div class="flex items-center justify-center gap-3 bg-[#F1F5F9] rounded-2xl p-3 border border-slate-200">
         <div class="text-center">
-          <label class="block text-[10px] font-bold text-slate-500">કલાક (00-23)</label>
-          <input type="number" id="ct-hour-inp" inputmode="numeric" min="0" max="23" oninput="syncTimeChipHighlight()" class="w-20 border-2 border-sky-400 bg-white rounded-xl py-2 text-center text-2xl font-black text-slate-900">
+          <label class="block text-[10px] font-bold text-slate-500 mb-1">કલાક (HH)</label>
+          <input type="number" id="ct-hour-inp" inputmode="numeric" min="0" max="23" oninput="syncTimeChipHighlight()" class="tabular-nums w-24 border-2 border-[#0369A1] bg-white rounded-xl py-2.5 text-center text-3xl font-black text-[#0369A1]">
         </div>
-        <span class="text-3xl font-black text-slate-400 pt-4">:</span>
+        <span class="text-3xl font-black text-slate-400 pt-5">:</span>
         <div class="text-center">
-          <label class="block text-[10px] font-bold text-slate-500">મિનિટ (00-59)</label>
-          <input type="number" id="ct-min-inp" inputmode="numeric" min="0" max="59" oninput="syncTimeChipHighlight()" class="w-20 border-2 border-sky-400 bg-white rounded-xl py-2 text-center text-2xl font-black text-slate-900">
+          <label class="block text-[10px] font-bold text-slate-500 mb-1">મિનિટ (MM)</label>
+          <input type="number" id="ct-min-inp" inputmode="numeric" min="0" max="59" oninput="syncTimeChipHighlight()" class="tabular-nums w-24 border border-slate-300 bg-white rounded-xl py-2.5 text-center text-3xl font-black text-[#0F172A]">
         </div>
       </div>
-      <div class="grid grid-cols-4 gap-1.5">
-        <button type="button" onclick="shiftModalTime(-30)" class="bg-slate-100 active:bg-slate-200 border border-slate-300 py-1.5 rounded-lg text-[11px] font-bold">-30 મિ</button>
-        <button type="button" onclick="shiftModalTime(-15)" class="bg-slate-100 active:bg-slate-200 border border-slate-300 py-1.5 rounded-lg text-[11px] font-bold">-15 મિ</button>
-        <button type="button" onclick="shiftModalTime(15)" class="bg-sky-50 active:bg-sky-100 border border-sky-300 text-sky-900 py-1.5 rounded-lg text-[11px] font-bold">+15 મિ</button>
-        <button type="button" onclick="shiftModalTime(30)" class="bg-sky-50 active:bg-sky-100 border border-sky-300 text-sky-900 py-1.5 rounded-lg text-[11px] font-bold">+30 મિ</button>
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" onclick="shiftModalTime(-30)" class="bg-slate-100 active:bg-slate-200 text-slate-800 py-2 rounded-full text-xs font-extrabold tabular-nums">-30m</button>
+        <button type="button" onclick="shiftModalTime(-15)" class="bg-slate-100 active:bg-slate-200 text-slate-800 py-2 rounded-full text-xs font-extrabold tabular-nums">-15m</button>
+        <button type="button" onclick="shiftModalTime(15)" class="bg-slate-100 active:bg-slate-200 text-slate-800 py-2 rounded-full text-xs font-extrabold tabular-nums">+15m</button>
+        <button type="button" onclick="shiftModalTime(30)" class="bg-slate-100 active:bg-slate-200 text-slate-800 py-2 rounded-full text-xs font-extrabold tabular-nums">+30m</button>
       </div>
       <div>
-        <div class="text-[10px] font-extrabold text-slate-500 mb-1">કલાક પસંદ કરો (1 ટેપ):</div>
-        <div id="ct-hour-grid" class="grid grid-cols-6 gap-1.5"></div>
+        <div class="text-[11px] font-bold text-slate-600 mb-1.5">કલાક પસંદ કરો (06 - 23)</div>
+        <div id="ct-hour-grid" class="grid grid-cols-6 gap-1.5 tabular-nums"></div>
       </div>
       <div>
-        <div class="text-[10px] font-extrabold text-slate-500 mb-1">મિનિટ પસંદ કરો (1 ટેપ):</div>
-        <div id="ct-min-grid" class="grid grid-cols-6 gap-1.5"></div>
+        <div class="text-[11px] font-bold text-slate-600 mb-1.5">મિનિટ પસંદ કરો (00 - 55)</div>
+        <div id="ct-min-grid" class="grid grid-cols-6 gap-1.5 tabular-nums"></div>
       </div>
-      <div class="grid grid-cols-3 gap-2 pt-1">
-        <button type="button" onclick="clearTimeModal()" class="bg-rose-50 text-rose-700 border border-rose-200 py-2.5 rounded-xl text-xs font-bold">સાફ કરો</button>
-        <button type="button" onclick="closeTimeModal()" class="bg-slate-200 text-slate-800 py-2.5 rounded-xl text-xs font-bold">રદ</button>
-        <button type="button" onclick="applyTimeModal()" class="bg-emerald-600 active:bg-emerald-700 text-white py-2.5 rounded-xl text-sm font-extrabold shadow">✓ સેટ કરો</button>
+      <div class="grid grid-cols-3 gap-2 pt-1 pb-2">
+        <button type="button" onclick="clearTimeModal()" class="bg-[#FEE2E2] text-[#BA1A1A] py-3 rounded-xl text-xs font-extrabold">Clear</button>
+        <button type="button" onclick="closeTimeModal()" class="bg-slate-100 border border-slate-300 text-slate-800 py-3 rounded-xl text-xs font-extrabold">Cancel</button>
+        <button type="button" onclick="applyTimeModal()" class="bg-[#0369A1] active:bg-sky-800 text-white py-3 rounded-xl text-sm font-extrabold shadow">Set</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- SECURE PIN LOGIN / REGISTER MODAL -->
-<div id="auth-modal" class="no-print fixed inset-0 z-[110] hidden items-end sm:items-center justify-center bg-black/60 p-2 sm:p-4" onclick="if(event.target===this) closeAuthModal()">
-  <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden">
-    <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
-      <span class="font-extrabold text-sm">🔒 પ્રાઈવેટ એકાઉન્ટ લૉગિન</span>
-      <button type="button" onclick="closeAuthModal()" class="text-slate-300 font-bold text-lg leading-none px-1">✕</button>
+<!-- SECURE PIN LOGIN / REGISTER MODAL (Stitch Material 3) -->
+<div id="auth-modal" class="no-print fixed inset-0 z-[110] hidden items-end sm:items-center justify-center bg-[#0F172A]/60 p-2 sm:p-4" onclick="if(event.target===this) closeAuthModal()">
+  <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden">
+    <div class="px-4 pt-4 pb-2 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-[#E0F2FE] text-[#0369A1] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-base text-[#0F172A] leading-tight">પ્રાઈવેટ PIN લૉગિન</div>
+          <div class="text-[11px] text-slate-500">Court Bailiff T.A. Bill Portal</div>
+        </div>
+      </div>
+      <button type="button" onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 font-bold text-base flex items-center justify-center">✕</button>
     </div>
-    <div class="p-4 space-y-3">
-      <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
-        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-sky-700 shadow-sm">બેલીફ લૉગિન</button>
-        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600">નવું એકાઉન્ટ</button>
-        <button type="button" id="auth-tab-admin" onclick="switchAuthTab('admin')" class="py-2 rounded-lg text-slate-600">👑 Admin</button>
+    <div class="p-4 pt-2 space-y-3">
+      <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-full text-[11px] font-bold">
+        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-full bg-[#0369A1] text-white shadow-sm">બેલીફ લૉગિન</button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-full text-slate-600">નવું એકાઉન્ટ</button>
+        <button type="button" id="auth-tab-admin" onclick="switchAuthTab('admin')" class="py-2 rounded-full text-slate-600">Admin</button>
       </div>
 
       <p id="auth-error-msg" class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-xl px-3 py-2 text-xs font-bold"></p>
@@ -894,42 +1107,54 @@ body { font-family: 'Noto Sans Gujarati', 'Inter', sans-serif; color: #000; }
       <!-- Bailiff Login Form -->
       <div id="auth-pane-login" class="space-y-2.5">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">મોબાઈલ નંબર / યુઝર ID</label>
-          <input type="text" id="login-userid" inputmode="tel" placeholder="દા.ત. 9876543210" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm">
+          <label class="block text-xs font-bold text-slate-700 mb-1">મોબાઈલ નંબર / યુઝર ID</label>
+          <input type="text" id="login-userid" inputmode="tel" placeholder="98765 43210" class="mobile-card-input tabular-nums border border-slate-300 bg-slate-50 rounded-xl w-full p-2.5 text-sm font-bold">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">તમારો PIN (4-6 અંક)</label>
-          <input type="password" id="login-pin" inputmode="numeric" maxlength="6" placeholder="••••" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm tracking-widest">
+          <label class="block text-xs font-bold text-slate-700 mb-1">4-6 અંકનો PIN</label>
+          <div class="relative">
+            <input type="password" id="login-pin" inputmode="numeric" maxlength="6" placeholder="••••" class="mobile-card-input tabular-nums border border-slate-300 bg-slate-50 rounded-xl w-full p-2.5 pr-11 text-sm font-bold tracking-widest">
+            <button type="button" onclick="togglePinEye('login-pin')" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-slate-500 text-base">👁</button>
+          </div>
         </div>
-        <button type="button" id="btn-do-login" onclick="submitUserLogin()" class="w-full bg-sky-600 active:bg-sky-700 text-white py-3 rounded-xl text-sm font-extrabold shadow">લૉગિન કરો</button>
-        <p class="text-[11px] text-slate-500 text-center">દરેક બેલીફને ફક્ત પોતાના જ બિલ દેખાશે.</p>
+        <button type="button" id="btn-do-login" onclick="submitUserLogin()" class="w-full bg-[#0369A1] active:bg-sky-800 text-white py-3 rounded-xl text-sm font-extrabold shadow">→ લૉગિન કરો</button>
       </div>
 
       <!-- Bailiff Register Form -->
       <div id="auth-pane-register" class="hidden space-y-2.5">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">તમારું પૂરું નામ</label>
-          <input type="text" id="reg-name" placeholder="દા.ત. શ્રી હરેશભાઈ રાઠોડ" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm">
+          <label class="block text-xs font-bold text-slate-700 mb-1">તમારું પૂરું નામ</label>
+          <input type="text" id="reg-name" placeholder="દા.ત. શ્રી હરેશભાઈ રાઠોડ" class="mobile-card-input border border-slate-300 bg-slate-50 rounded-xl w-full p-2.5 text-sm font-bold">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">મોબાઈલ નંબર (10 અંક)</label>
-          <input type="text" id="reg-userid" inputmode="tel" placeholder="દા.ત. 9876543210" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm">
+          <label class="block text-xs font-bold text-slate-700 mb-1">મોબાઈલ નંબર (10 અંક)</label>
+          <input type="text" id="reg-userid" inputmode="tel" placeholder="98765 43210" class="mobile-card-input tabular-nums border border-slate-300 bg-slate-50 rounded-xl w-full p-2.5 text-sm font-bold">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">નવો PIN બનાવો (4-6 અંક)</label>
-          <input type="password" id="reg-pin" inputmode="numeric" maxlength="6" placeholder="દા.ત. 4580" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm tracking-widest">
+          <label class="block text-xs font-bold text-slate-700 mb-1">નવો PIN બનાવો (4-6 અંક)</label>
+          <div class="relative">
+            <input type="password" id="reg-pin" inputmode="numeric" maxlength="6" placeholder="દા.ત. 4580" class="mobile-card-input tabular-nums border border-slate-300 bg-slate-50 rounded-xl w-full p-2.5 pr-11 text-sm font-bold tracking-widest">
+            <button type="button" onclick="togglePinEye('reg-pin')" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-slate-500 text-base">👁</button>
+          </div>
         </div>
-        <button type="button" id="btn-do-register" onclick="submitUserRegister()" class="w-full bg-emerald-600 active:bg-emerald-700 text-white py-3 rounded-xl text-sm font-extrabold shadow">નવું એકાઉન્ટ બનાવો</button>
+        <button type="button" id="btn-do-register" onclick="submitUserRegister()" class="w-full bg-[#059669] active:bg-[#047857] text-white py-3 rounded-xl text-sm font-extrabold shadow">નવું એકાઉન્ટ બનાવો</button>
       </div>
 
       <!-- Admin Login Form -->
       <div id="auth-pane-admin" class="hidden space-y-2.5">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Admin ગુપ્ત PIN</label>
-          <input type="password" id="admin-pin" inputmode="numeric" maxlength="10" placeholder="••••" class="mobile-card-input border border-slate-300 rounded-xl w-full p-2.5 text-sm tracking-widest">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Admin ગુપ્ત PIN</label>
+          <div class="relative">
+            <input type="password" id="admin-pin" inputmode="numeric" maxlength="10" placeholder="••••" class="mobile-card-input tabular-nums border border-slate-300 bg-slate-50 rounded-xl w-full p-2.5 pr-11 text-sm font-bold tracking-widest">
+            <button type="button" onclick="togglePinEye('admin-pin')" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-slate-500 text-base">👁</button>
+          </div>
         </div>
-        <button type="button" id="btn-do-admin" onclick="submitAdminLogin()" class="w-full bg-amber-600 active:bg-amber-700 text-white py-3 rounded-xl text-sm font-extrabold shadow">👑 Admin લૉગિન</button>
-        <p class="text-[11px] text-slate-500 text-center">Admin બધા બેલીફોના બિલ અને Google Drive PDF જોઈ શકે છે.</p>
+        <button type="button" id="btn-do-admin" onclick="submitAdminLogin()" class="w-full bg-[#B45309] active:bg-amber-800 text-white py-3 rounded-xl text-sm font-extrabold shadow">👑 Admin લૉગિન</button>
+      </div>
+
+      <div class="bg-[#D1FAE5]/60 border border-emerald-200 rounded-xl px-3 py-2 text-[11px] text-[#064E3B] font-semibold flex items-start gap-2">
+        <span class="shrink-0">🛡️</span>
+        <span>તમારો PIN અને T.A. બિલ ડેટા ખાનગી છે અને ફક્ત તમારા સુરક્ષિત Google Sheet એકાઉન્ટ સાથે જ સિંક થાય છે.</span>
       </div>
     </div>
   </div>
@@ -1023,14 +1248,27 @@ function showAuthError(msg) {
   errEl.textContent = msg;
   errEl.classList.remove('hidden');
 }
+function togglePinEye(inputId) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  el.type = (el.type === 'password') ? 'text' : 'password';
+}
+
+function toggleOfficialA4(page) {
+  const cls = `show-a4-${page}`;
+  const isShowing = document.body.classList.toggle(cls);
+  const backBtn = document.getElementById(`btn-back-${page}-stitch`);
+  if (backBtn) backBtn.classList.toggle('hidden', !isShowing);
+}
+
 function switchAuthTab(tab) {
   ['login', 'register', 'admin'].forEach(t => {
     document.getElementById(`auth-pane-${t}`)?.classList.toggle('hidden', t !== tab);
     const b = document.getElementById(`auth-tab-${t}`);
     if (b) {
       b.className = (t === tab)
-        ? 'py-2 rounded-lg bg-white text-sky-700 shadow-sm font-extrabold'
-        : 'py-2 rounded-lg text-slate-600 font-bold';
+        ? 'py-2 rounded-full bg-[#0369A1] text-white shadow-sm font-extrabold'
+        : 'py-2 rounded-full text-slate-600 font-bold';
     }
   });
   const errEl = document.getElementById('auth-error-msg');
@@ -1150,6 +1388,7 @@ function initFreshPageEveryTime() {
 function switchTab(tabId) {
   try {
     document.body.classList.remove('print-all-mode');
+    document.body.classList.toggle('non-home-tab', tabId !== 'bailiff');
     
     // Hide all sections
     document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
@@ -1323,6 +1562,12 @@ function calcProcessPct() {
   document.getElementById('cert-served-proc').innerText = served;
   document.getElementById('cert-unserved-proc').innerText = unserved;
   document.getElementById('cert-pct-proc').innerText = pct + "%";
+  const setM = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  setM('mob-top-pct-badge', pct + "%");
+  setM('mob-cert-proc-tot', total);
+  setM('mob-cert-proc-srv', served);
+  setM('mob-cert-proc-uns', unserved);
+  setM('mob-cert-proc-pct', pct + "%");
 }
 
 function formatLocalYMD(d) {
@@ -1494,14 +1739,14 @@ function syncTimeChipHighlight() {
   document.querySelectorAll('.ct-h-btn').forEach(b => {
     const active = parseInt(b.dataset.hour, 10) === h;
     b.className = active
-      ? 'ct-h-btn border-2 border-sky-600 bg-sky-600 text-white rounded-lg py-2 text-sm font-black shadow-sm'
-      : 'ct-h-btn border border-slate-300 bg-slate-50 text-slate-800 rounded-lg py-2 text-sm font-extrabold';
+      ? 'ct-h-btn border-2 border-[#0369A1] bg-[#0369A1] text-white rounded-xl py-2 text-sm font-black shadow-sm'
+      : 'ct-h-btn border border-slate-200 bg-slate-50 text-[#0F172A] rounded-xl py-2 text-sm font-extrabold';
   });
   document.querySelectorAll('.ct-m-btn').forEach(b => {
     const active = parseInt(b.dataset.min, 10) === mn;
     b.className = active
-      ? 'ct-m-btn border-2 border-emerald-600 bg-emerald-600 text-white rounded-lg py-2 text-sm font-black shadow-sm'
-      : 'ct-m-btn border border-slate-300 bg-slate-50 text-slate-800 rounded-lg py-2 text-sm font-extrabold';
+      ? 'ct-m-btn border-2 border-[#0369A1] bg-[#0369A1] text-white rounded-xl py-2 text-sm font-black shadow-sm'
+      : 'ct-m-btn border border-slate-200 bg-slate-50 text-[#0F172A] rounded-xl py-2 text-sm font-extrabold';
   });
 }
 function applyTimeModal() {
@@ -1676,14 +1921,16 @@ function onPctChange(selectEl) {
 function setMobileBailiffMode(mode) {
   const btnCards = document.getElementById('btn-mode-cards');
   const btnTable = document.getElementById('btn-mode-table');
+  const activeCls = 'py-2 rounded-full bg-[#0369A1] text-white shadow-sm flex items-center justify-center gap-1.5';
+  const idleCls = 'py-2 rounded-full text-slate-600 flex items-center justify-center gap-1.5';
   if (mode === 'table') {
     document.body.classList.add('show-mobile-table');
-    if (btnTable) btnTable.className = 'px-2.5 py-1.5 rounded-lg bg-white text-sky-700 shadow-sm';
-    if (btnCards) btnCards.className = 'px-2.5 py-1.5 rounded-lg text-slate-600';
+    if (btnTable) btnTable.className = activeCls;
+    if (btnCards) btnCards.className = idleCls;
   } else {
     document.body.classList.remove('show-mobile-table');
-    if (btnCards) btnCards.className = 'px-2.5 py-1.5 rounded-lg bg-white text-sky-700 shadow-sm';
-    if (btnTable) btnTable.className = 'px-2.5 py-1.5 rounded-lg text-slate-600';
+    if (btnCards) btnCards.className = activeCls;
+    if (btnTable) btnTable.className = idleCls;
     renderMobileJourneyCards();
   }
 }
@@ -1714,20 +1961,20 @@ function renderMobileJourneyCards() {
     card.className = 'mob-day-card bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden';
     card.dataset.dayid = dayId;
 
-    // Day Header (Easy Date Controls: Prev Day / Native-or-Modal Picker / Next Day)
+    // Day Header (Stitch Deep Navy Card Header)
     const header = document.createElement('div');
-    header.className = 'bg-slate-800 text-white px-2.5 py-2 flex items-center justify-between gap-1.5';
+    header.className = 'bg-[#0F172A] text-white px-2.5 py-2.5 flex items-center justify-between gap-1.5';
     const dispDate = dateVal ? formatDateDDMMYYYY(dateVal) : 'તારીખ પસંદ કરો';
     header.innerHTML = `
       <div class="flex items-center gap-1.5 min-w-0 flex-1">
-        <span class="bg-sky-500 text-white text-[11px] font-extrabold px-2 py-1 rounded-lg shrink-0">દિવસ ${dayIdx + 1}</span>
-        <button type="button" class="mob-prev-day bg-slate-700 active:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-black shrink-0" title="આગળનો દિવસ">◀</button>
-        <button type="button" class="mob-date-btn bg-white active:bg-sky-50 text-slate-900 rounded-lg px-2 py-1.5 text-xs font-extrabold flex-1 min-w-0 flex items-center justify-center gap-1 shadow-sm truncate">
+        <button type="button" class="mob-prev-day w-8 h-8 rounded-full bg-[#1E293B] active:bg-slate-600 text-white text-xs font-black shrink-0 flex items-center justify-center" title="આગળનો દિવસ">◀</button>
+        <span class="text-xs font-extrabold text-white px-1 shrink-0 whitespace-nowrap">દિવસ ${dayIdx + 1}</span>
+        <button type="button" class="mob-next-day w-8 h-8 rounded-full bg-[#1E293B] active:bg-slate-600 text-white text-xs font-black shrink-0 flex items-center justify-center" title="પછીનો દિવસ">▶</button>
+        <button type="button" class="mob-date-btn bg-white active:bg-sky-50 text-[#0F172A] rounded-full px-2.5 py-1.5 text-xs font-extrabold flex-1 min-w-0 flex items-center justify-center gap-1 shadow-sm truncate tabular-nums">
           <span>📅</span><span>${escapeHtml(dispDate)}</span>
         </button>
-        <button type="button" class="mob-next-day bg-slate-700 active:bg-slate-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-black shrink-0" title="પછીનો દિવસ">▶</button>
       </div>
-      <button type="button" class="mob-del-day bg-rose-600 active:bg-rose-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0" title="આખો દિવસ કાઢો">🗑</button>
+      <button type="button" class="mob-del-day w-8 h-8 rounded-full bg-[#1E293B] active:bg-rose-600 text-rose-300 text-sm font-bold shrink-0 flex items-center justify-center" title="આખો દિવસ કાઢો">🗑</button>
     `;
     header.querySelector('.mob-prev-day').addEventListener('click', () => shiftDayDate(dayId, -1));
     header.querySelector('.mob-next-day').addEventListener('click', () => shiftDayDate(dayId, 1));
@@ -1765,7 +2012,7 @@ function renderMobileJourneyCards() {
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">સમય (Out)</label>
-            <button type="button" class="mobile-card-input mob-out-btn flex items-center justify-center gap-1 font-extrabold ${outV ? 'text-slate-900' : 'text-slate-400'}">
+            <button type="button" class="mobile-card-input mob-out-btn flex items-center justify-center gap-1 font-extrabold tabular-nums bg-[#F0F9FF] border-sky-200 text-[#0369A1]">
               <span>🕒</span><span>${escapeHtml(outV || '--:--')}</span>
             </button>
           </div>
@@ -1777,7 +2024,7 @@ function renderMobileJourneyCards() {
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">સમય (In)</label>
-            <button type="button" class="mobile-card-input mob-in-btn flex items-center justify-center gap-1 font-extrabold ${inV ? 'text-slate-900' : 'text-slate-400'}">
+            <button type="button" class="mobile-card-input mob-in-btn flex items-center justify-center gap-1 font-extrabold tabular-nums bg-[#F0F9FF] border-sky-200 text-[#0369A1]">
               <span>🕒</span><span>${escapeHtml(inV || '--:--')}</span>
             </button>
           </div>
@@ -1817,12 +2064,12 @@ function renderMobileJourneyCards() {
       legsWrap.appendChild(leg);
     });
 
-    // Quick add leg buttons
+    // Quick add leg buttons (Stitch Pill Buttons)
     const addBtns = document.createElement('div');
-    addBtns.className = 'grid grid-cols-2 gap-2 pt-0.5';
+    addBtns.className = 'space-y-2 pt-0.5';
     addBtns.innerHTML = `
-      <button type="button" class="mob-add-leg bg-sky-100 active:bg-sky-200 text-sky-900 border border-sky-300 py-2.5 rounded-xl text-xs font-extrabold">+ ગામ ઉમેરો</button>
-      <button type="button" class="mob-ret-gnr bg-emerald-100 active:bg-emerald-200 text-emerald-900 border border-emerald-300 py-2.5 rounded-xl text-xs font-extrabold">↩ રિટર્ન ગાંધીનગર</button>
+      <button type="button" class="mob-add-leg w-full bg-[#E0F2FE] active:bg-sky-200 text-[#0C4A6E] py-2.5 rounded-full text-xs font-extrabold flex items-center justify-center gap-1">＋ ગામ ઉમેરો</button>
+      <button type="button" class="mob-ret-gnr w-full bg-[#F1F5F9] active:bg-slate-200 text-[#0F172A] border border-slate-300 py-2.5 rounded-full text-xs font-extrabold flex items-center justify-center gap-1">↩ રિટર્ન ગાંધીનગર</button>
     `;
     addBtns.querySelector('.mob-add-leg').addEventListener('click', () => addJourneyRow(dayId));
     addBtns.querySelector('.mob-ret-gnr').addEventListener('click', () => addReturnGandhinagar(dayId));
@@ -1891,6 +2138,9 @@ function updateMobileCardTotals() {
   setTxt('mob-sum-fare', document.getElementById('bailiff-total-fare')?.innerText || '0.00');
   setTxt('mob-sum-da', document.getElementById('bailiff-total-da')?.innerText || '0.00');
   setTxt('mob-sum-grand', document.getElementById('bailiff-grand-total')?.innerText || '0.00');
+  const dayCnt = document.querySelectorAll('tr[id$="-allowance"]').length || 0;
+  setTxt('mob-day-count', dayCnt);
+  setTxt('mob-gtr-days', dayCnt);
 }
 
 function recalculateAll() {
@@ -1945,6 +2195,24 @@ function syncAllForms() {
   document.getElementById('close-total-rs').innerText = Math.round(grand);
   document.getElementById('close-net-rs').innerText = Math.round(grand);
   document.getElementById('pay-words-fig').value = `Rs. ${Math.round(grand)}/-`;
+
+  // Keep Stitch Mobile Preview Cards for Pages 3, 4, 5 synced live
+  const setM = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const periodTxt = (fromM || toM) ? `${fromM} થી ${toM}` : '—';
+  setM('mob-cert-court', document.getElementById('court-title')?.value || 'ગાંધીનગર');
+  setM('mob-cert-km', totalKm);
+  setM('mob-cert-bname', bName);
+  setM('mob-cert-period', periodTxt);
+  setM('mob-close-period', periodTxt);
+  setM('mob-close-req', grand.toFixed(2));
+  setM('mob-close-fare', totalFare.toFixed(2));
+  setM('mob-close-da', totalDa.toFixed(2));
+  setM('mob-close-net', grand.toFixed(2));
+  setM('mob-gtr-month', fromM || '—');
+  setM('mob-gtr-km', totalKm);
+  setM('mob-gtr-fare', totalFare.toFixed(2));
+  setM('mob-gtr-da', totalDa.toFixed(2));
+  setM('mob-gtr-net', grand.toFixed(2));
 
   const taTbody = document.getElementById('ta-combined-tbody');
   taTbody.innerHTML = "";
@@ -2078,7 +2346,7 @@ async function createFivePagePdfBase64(onProgress) {
     await new Promise(r => setTimeout(r, 15));
     const original = document.getElementById(ids[i]);
     const clone = original.cloneNode(true);
-    clone.querySelectorAll('.no-print, .print-mirror, .mobile-only-ui, #mobile-journeys-section, #mobile-view-toggle').forEach(el => el.remove());
+    clone.querySelectorAll('.no-print, .print-mirror, .mobile-only-ui, #mobile-journeys-section, #mobile-view-toggle, #mob-cert-stitch, #mob-closing-stitch, #mob-gtr-stitch').forEach(el => el.remove());
     const tblWrap = clone.querySelector('#bailiff-table-wrap');
     if (tblWrap) { tblWrap.style.display = 'block'; tblWrap.style.overflow = 'visible'; }
     const desktopHead = clone.querySelector('.desktop-table-header-row');
@@ -2318,22 +2586,46 @@ function renderSavedBillsUI() {
 
   filtered.forEach(b => {
     const card = document.createElement('div');
-    card.className = 'border border-slate-300 rounded-xl p-4 bg-slate-50 space-y-2 shadow-sm';
-    const heading = document.createElement('h4'); heading.className = 'font-bold text-sm text-slate-900';
+    card.className = 'border border-slate-200 rounded-2xl p-3.5 bg-white space-y-2.5 shadow-sm';
+    const topRow = document.createElement('div');
+    topRow.className = 'flex items-start justify-between gap-2';
+    const infoCol = document.createElement('div');
+    infoCol.className = 'min-w-0 flex-1';
+    const heading = document.createElement('h4');
+    heading.className = 'font-extrabold text-sm text-[#0F172A] truncate';
     heading.textContent = b.bailiffName || 'નામ આપેલ નથી';
-    const sub = document.createElement('p'); sub.className = 'text-xs text-slate-500';
-    sub.textContent = `માસ: ${b.fromMonth || ''} થી ${b.toMonth || ''} | સેવ: ${b.updatedAt || '-'}`;
-    const amount = document.createElement('p'); amount.className = 'text-sm font-extrabold text-emerald-800';
-    amount.textContent = `કુલ ₹${b.grandTotal || '0.00'}`;
-    const actions = document.createElement('div'); actions.className = 'flex gap-2 pt-2';
-    
-    const open = document.createElement('button'); open.className = 'flex-1 bg-sky-600 hover:bg-sky-700 text-white py-1.5 rounded text-xs font-bold';
-    open.textContent = 'ખોલો'; open.onclick = () => openSavedBill(b.id);
+    const sub = document.createElement('p');
+    sub.className = 'text-[11px] text-slate-500 mt-0.5 tabular-nums';
+    sub.textContent = `${b.fromMonth || ''} • અપડેટ: ${b.updatedAt || '-'}`;
+    infoCol.append(heading, sub);
+    const amount = document.createElement('div');
+    amount.className = 'text-base font-black text-[#047857] tabular-nums shrink-0';
+    amount.textContent = `₹${b.grandTotal || '0.00'}`;
+    topRow.append(infoCol, amount);
+
+    const metaRow = document.createElement('div');
+    metaRow.className = 'flex items-center justify-between gap-2 text-[11px]';
+    const courtLbl = document.createElement('span');
+    courtLbl.className = 'text-slate-500 truncate';
+    courtLbl.textContent = b.courtTitle || 'સિવિલ કોર્ટ';
+    const daysCount = Array.isArray(b.days) ? b.days.length : 0;
+    const daysBadge = document.createElement('span');
+    daysBadge.className = 'bg-[#FEF3C7] text-[#78350F] font-extrabold px-2 py-0.5 rounded-full text-[10px] shrink-0 tabular-nums';
+    daysBadge.textContent = `${daysCount} દિવસ`;
+    metaRow.append(courtLbl, daysBadge);
+
+    const actions = document.createElement('div');
+    actions.className = 'flex gap-2 pt-1';
+    const open = document.createElement('button');
+    open.className = 'flex-1 bg-[#0369A1] active:bg-sky-800 text-white py-2 rounded-xl text-xs font-extrabold shadow-sm';
+    open.textContent = 'ખોલો';
+    open.onclick = () => openSavedBill(b.id);
+    actions.appendChild(open);
     
     const curSess = getAuthSession();
     if (b.pdfUrl && curSess && curSess.mode === 'admin') {
       const pdf = document.createElement('a');
-      pdf.className = 'bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded text-xs font-bold text-center flex items-center';
+      pdf.className = 'bg-[#E0F2FE] text-[#0C4A6E] px-3 py-2 rounded-xl text-xs font-extrabold text-center flex items-center';
       pdf.textContent = 'Drive PDF';
       pdf.href = b.pdfUrl;
       pdf.target = '_blank';
@@ -2342,20 +2634,21 @@ function renderSavedBillsUI() {
     }
     
     const canDelete = !curSess || curSess.mode === 'admin' || curSess.allowUserDelete !== false;
-    actions.prepend(open);
     if (canDelete) {
-      const del = document.createElement('button'); del.className = 'bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-1.5 rounded text-xs font-bold';
-      del.textContent = 'ડિલીટ'; del.onclick = () => deleteSavedBill(b.id);
+      const del = document.createElement('button');
+      del.className = 'bg-[#FEE2E2] text-[#BA1A1A] px-3 py-2 rounded-xl text-xs font-extrabold';
+      del.textContent = 'ડિલીટ';
+      del.onclick = () => deleteSavedBill(b.id);
       actions.append(del);
     }
+    card.append(topRow, metaRow);
     if (curSess && curSess.mode === 'admin' && b.ownerId) {
       const ownerTag = document.createElement('span');
-      ownerTag.className = 'inline-block text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full';
+      ownerTag.className = 'inline-block text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full';
       ownerTag.textContent = 'યુઝર: ' + b.ownerId;
-      card.append(heading, ownerTag, sub, amount, actions);
-    } else {
-      card.append(heading, sub, amount, actions);
+      card.append(ownerTag);
     }
+    card.append(actions);
     container.appendChild(card);
   });
 }
